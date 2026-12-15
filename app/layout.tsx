@@ -17,16 +17,16 @@ const dmSans = DM_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL('https://webelle.store'),
   title: {
-    default: 'WebElle - Business Starter Kits for Women',
+    default: 'WebElle | Websites, AI Agents & Custom Tools',
     template: '%s | WebElle',
   },
-  description: 'Personalized Business Starter Kits for women 35+ who want to start a side hustle. Launch your dream business this weekend.',
+  description: 'WebElle builds websites, AI assistants and custom tools for small businesses, with market research, branding and creative support.',
   icons: {
     icon: '/favicon.svg',
   },
   openGraph: {
-    title: 'WebElle - Business Starter Kits for Women',
-    description: 'Personalized Business Starter Kits for women 35+ who want to start a side hustle. Launch your dream business this weekend.',
+    title: 'WebElle | Websites, AI Agents & Custom Tools',
+    description: 'WebElle builds websites, AI assistants and custom tools for small businesses, with market research, branding and creative support.',
     url: 'https://webelle.store',
     siteName: 'WebElle',
     type: 'website',
@@ -34,8 +34,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'WebElle - Business Starter Kits for Women',
-    description: 'Personalized Business Starter Kits for women 35+ who want to start a side hustle. Launch your dream business this weekend.',
+    title: 'WebElle | Websites, AI Agents & Custom Tools',
+    description: 'WebElle builds websites, AI assistants and custom tools for small businesses, with market research, branding and creative support.',
   },
   alternates: {
     canonical: 'https://webelle.store',
