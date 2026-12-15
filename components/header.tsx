@@ -9,7 +9,7 @@ interface HeaderProps {
   currentView: ViewType
 }
 
-const navigationItems: Array<{ label: string; href: string; view: ViewType }> = [
+const kitNavigation: Array<{ label: string; href: string; view: ViewType }> = [
   { label: "Find Your Business", href: getViewPath("quiz"), view: "quiz" },
   { label: "Browse Kits", href: getViewPath("kits"), view: "kits" },
   { label: "The Starter", href: getViewPath("newsletter"), view: "newsletter" },
@@ -19,7 +19,13 @@ const navigationItems: Array<{ label: string; href: string; view: ViewType }> = 
 export function Header({ currentView }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false)
 
-  const navClassName = (view: ViewType) =>
+  const navigationItems = currentView === "home" ? [
+    { label: "Services", href: "/#services", view: "services" },
+    { label: "Project brief", href: "/#brief", view: "brief" },
+    { label: "Blog", href: getViewPath("blog"), view: "blog" },
+  ] : kitNavigation
+
+  const navClassName = (view: string) =>
     `px-5 py-2 rounded-full border text-sm font-medium transition-all hover:bg-primary hover:text-primary-foreground ${
       currentView === view ? "bg-primary text-primary-foreground" : "border-primary/30 hover:border-primary"
     }`
