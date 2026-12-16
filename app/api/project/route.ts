@@ -59,7 +59,6 @@ export async function POST(request: Request) {
         model: "openrouter/free",
         provider: { data_collection: "deny" },
         max_tokens: 800,
-        reasoning: { enabled: false },
         messages: [
           { role: "system", content: instructions },
           { role: "user", content: "Project brief\n" + brief },
@@ -71,10 +70,16 @@ export async function POST(request: Request) {
         ],
       }),
     })
-    if (!response.ok) return fail(response.status === 429 ? 429 : 502)
+    if (!response.ok) {
+      const code = response.status
+      console.warn("Project adviser upstream status", code)
+      if (code === 401 || code === 403 || code === 402) return fail(503)
+      if (code === 404) return fail(424)
+      return fail(code === 429 ? 429 : 502)
+    }
     const data = await response.json()
     const reply = data?.choices?.[0]?.message?.content
-    if (typeof reply !== "string" || !reply.trim() || reply.length > 1500) return fail(502)
+    if (typeof reply !== "string" || !reply.trim() || reply.length > 1500) return fail(422)
     return Response.json({ reply: reply.trim() }, { headers: { "Cache-Control": "no-store" } })
   } catch {
     return fail(502)

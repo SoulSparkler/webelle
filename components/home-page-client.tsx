@@ -104,6 +104,25 @@ function AgentDemo() {
   )
 }
 
+function guidedReply(brief: string, step: number) {
+  const sheets = /google sheets|spreadsheet/i.test(brief)
+  const suggestions = [
+    [/quote|estimate|follow.up|devis/i, "Quote Chaser", "Flag unanswered quotes after a set interval and draft a reminder for your approval.", "How many days should we wait before the first reminder?"],
+    [/inbox|email|faq|enquir/i, "Inbox Copilot", "Start with one common enquiry. Use your FAQ to draft a reply and flag missing information before you review it.", "Which question do customers ask most often?"],
+    [/lead|pipeline|crm|sheet/i, "Lead Desk", "Give each lead an owner, a stage and a next action date. Show overdue actions in a separate view.", "What are the stages from first contact to a sale?"],
+    [/website|booking|appointment/i, "a booking flow", "Map the shortest path from choosing a service to requesting an available slot.", "Where do you manage availability today?"],
+    [/research|data|supplier/i, "a research shortlist", "Start with a small sample and a source for each entry, then check it against your criteria.", "Which market should we cover first?"],
+    [/.*/, "a custom workflow", "Choose a recurring task. Start by drafting its output for human approval.", "Which tools do you use for this task?"],
+  ] as const
+  const [, name, action, question] = suggestions.find(([pattern]) => pattern.test(brief))!
+  return [
+    "I’d start with " + name + ". " + (sheets ? "Keep your existing spreadsheet. " : "") + action + " " + question,
+    "I’ve added your answer to the brief. Roughly how many items do you handle each week?",
+    "Let’s define a small test for " + name + ". What result would make the first week a success?",
+    "Your brief now includes your answers. Copy it below and share it with WebElle to discuss " + name + " and confirm pricing.",
+  ][step]
+}
+
 type Turn = { question: string, reply: string }
 
 function ProjectAgent({ brief, ready, onUpdate }: {
@@ -111,26 +130,31 @@ function ProjectAgent({ brief, ready, onUpdate }: {
 }) {
   const [turns, setTurns] = useState<Turn[]>([])
   const [answer, setAnswer] = useState("")
+  const [guided, setGuided] = useState(false)
   const [busy, setBusy] = useState(false)
-  const [error, setError] = useState("")
+
   const first = !turns.length
 
   async function ask() {
     if (busy || !ready || (!first && !answer.trim())) return
     const question = first ? "Suggest a first step for this project in the language of my brief." : answer.trim()
     setBusy(true)
-    setError("")
+
+    function addGuidedReply() {
+      setGuided(true)
+      const next = [...turns, { question, reply: guidedReply(brief, turns.length) }]
+      setTurns(next)
+      onUpdate(next.slice(1).map(t => t.question).join("\n"))
+      setAnswer("")
+    }
     try {
+      if (guided) return addGuidedReply()
       const result = await fetch("/api/project", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ brief, turns, question }),
         signal: AbortSignal.timeout(30000),
       })
-      if (result.status === 429) {
-        setError("Elle is busy. Please try again in a minute or copy your brief below.")
-        return
-      }
       if (!result.ok) throw new Error()
       const { reply } = await result.json()
       if (!reply) throw new Error()
@@ -139,7 +163,7 @@ function ProjectAgent({ brief, ready, onUpdate }: {
       onUpdate(next.slice(1).map(t => t.question).join("\n"))
       setAnswer("")
     } catch {
-      setError("Elle couldn’t reply. Try again or copy your brief below to share with WebElle.")
+      addGuidedReply()
     } finally {
       setBusy(false)
     }
@@ -149,13 +173,14 @@ function ProjectAgent({ brief, ready, onUpdate }: {
     <div className="bg-white rounded-2xl border-2 border-black p-5 grid gap-4 min-w-0">
       <h3 className="font-bold flex items-center gap-2"><Sparkles aria-hidden="true" size={20} /> Elle · AI project adviser</h3>
       <p className="text-sm">Ask me for a first step. I’ll reply here. Your brief and chat go to OpenRouter and its AI provider when you ask. Leave out personal or confidential details.</p>
+      {guided && <p className="text-sm font-bold">AI unavailable · Guided questions are active for this brief.</p>}
       <div aria-live="polite" className="grid gap-3 empty:hidden min-w-0">
         {turns.map((turn, i) => <div key={i} className="grid gap-3 whitespace-pre-wrap [overflow-wrap:anywhere]">
           {i > 0 && <p className="ml-5 bg-pink-light p-3 rounded-xl"><strong>You</strong><br />{turn.question}</p>}
           <p className="mr-3 bg-lavender-light p-3 rounded-xl"><strong>Elle</strong><br />{turn.reply}</p>
         </div>)}
         {busy && <p>Elle is reviewing your brief…</p>}
-        {error && <p>{error}</p>}
+
       </div>
       {turns.length < 4 ? <>
         {!first && <textarea aria-label="Reply to Elle" rows={2} placeholder="Reply to Elle…" maxLength={700}
