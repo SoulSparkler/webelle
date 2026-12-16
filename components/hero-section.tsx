@@ -2,10 +2,10 @@ import { ArrowUpRight, Play } from "lucide-react"
 
 const capabilities = ["AI agents", "Workflow automation", "Web design", "Custom tools", "Market research"]
 
-function ElleMark() {
+export function ElleMark({ avatar = false }: { avatar?: boolean }) {
   return (
-    <svg viewBox="0 0 200 200" aria-hidden="true" className="w-[1em] mx-[.055em] overflow-visible">
-      <g className="origin-center motion-safe:animate-[spin_48s_linear_infinite]">
+    <svg viewBox="0 0 200 200" aria-hidden="true" className={avatar ? "size-9 shrink-0" : "w-[1em] mx-[.055em] overflow-visible"}>
+      <g className={avatar ? "origin-center motion-safe:animate-[spin_12s_linear_infinite]" : "origin-center motion-safe:animate-[spin_48s_linear_infinite]"}>
         {Array.from({ length: 10 }, (_, i) => (
           <ellipse key={i} cx="100" cy="100" rx="39" ry="97" fill="var(--lavender)"
             stroke="black" strokeWidth="2" transform={`rotate(${i * 18} 100 100)`} />
@@ -16,7 +16,7 @@ function ElleMark() {
         <rect x="77" y="78" width="14" height="41" rx="7" fill="white" />
         <rect x="109" y="78" width="14" height="41" rx="7" fill="white" />
       </g>
-      <path d="M170 2 Q173 30 198 32 Q173 35 170 62 Q167 35 142 32 Q167 29 170 2Z" fill="var(--pink)" stroke="black" strokeWidth="2" />
+      {!avatar && <path d="M170 2 Q173 30 198 32 Q173 35 170 62 Q167 35 142 32 Q167 29 170 2Z" fill="var(--pink)" stroke="black" strokeWidth="2" />}
     </svg>
   )
 }

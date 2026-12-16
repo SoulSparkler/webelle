@@ -4,7 +4,7 @@ import { useState } from "react"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 
-import { HeroSection } from "@/components/hero-section"
+import { HeroSection, ElleMark } from "@/components/hero-section"
 import { ArrowDownRight, ArrowRight, Inbox, Sparkles, Sheet, MessagesSquare, CalendarClock } from "lucide-react"
 
 const services = [
@@ -171,7 +171,7 @@ function ProjectAgent({ brief, ready, onUpdate }: {
 
   return (
     <div className="bg-white rounded-2xl border-2 border-black p-5 grid gap-4 min-w-0">
-      <h3 className="font-bold flex items-center gap-2"><Sparkles aria-hidden="true" size={20} /> Elle · AI project adviser</h3>
+      <h3 className="font-bold flex items-center gap-2"><ElleMark avatar /> Elle · AI project adviser</h3>
       <p className="text-sm">Ask me for a first step. I’ll reply here. Your brief and chat go to OpenRouter and its AI provider when you ask. Leave out personal or confidential details.</p>
       {guided && <p className="text-sm font-bold">AI unavailable · Guided questions are active for this brief.</p>}
       <div aria-live="polite" className="grid gap-3 empty:hidden min-w-0">
