@@ -20,6 +20,7 @@ export function Header({ currentView }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false)
 
   const navigationItems = [
+    ...(currentView === "home" ? [{ label: "Agents & tools", href: "/#products", view: "products" }] : []),
     { label: "Services", href: "/#services", view: "services" },
     { label: "Agent demo", href: "/#demo", view: "demo" },
     ...(currentView === "home" ? kitNavigation.filter(item => item.view === "blog") : kitNavigation),

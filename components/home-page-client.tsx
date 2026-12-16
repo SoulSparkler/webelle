@@ -5,7 +5,7 @@ import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 
 import { HeroSection } from "@/components/hero-section"
-import { ArrowDownRight, ArrowRight, Inbox, Sparkles } from "lucide-react"
+import { ArrowDownRight, ArrowRight, Inbox, Sparkles, Sheet, MessagesSquare, CalendarClock } from "lucide-react"
 
 const services = [
   ["AI agents", "Give your team a first draft for every enquiry, with missing details flagged for review.", "bg-lavender"],
@@ -13,6 +13,36 @@ const services = [
   ["Websites & booking flows", "Help visitors choose a service, check availability and book from their phone.", "bg-mint"],
   ["Custom tools", "See open quotes, overdue invoices and today’s next steps in one dashboard.", "bg-peach"],
   ["Research & data", "Find distributors in a new market with a sourced shortlist and clear selection criteria.", "bg-lavender"],
+] as const
+
+const packages = [
+  {
+    name: "Quote Chaser",
+    type: "Follow-up agent",
+    icon: CalendarClock,
+    color: "bg-pink",
+    description: "See which quotes have gone quiet. Get a personalised follow-up draft for each one, ready for your approval.",
+    includes: ["One quote tracker", "Your follow-up schedule", "A daily list of drafts"],
+    question: "Where do you keep quotes, and when do you normally follow up?",
+  },
+  {
+    name: "Lead Desk",
+    type: "Google Sheets tool",
+    icon: Sheet,
+    color: "bg-mint",
+    description: "Keep every lead and next step in a spreadsheet your team can use without learning a new CRM.",
+    includes: ["Custom sales stages", "Overdue reminders in the sheet", "A weekly pipeline overview"],
+    question: "Where do leads come from, and which sales stages do you use?",
+  },
+  {
+    name: "Inbox Copilot",
+    type: "Enquiry agent",
+    icon: MessagesSquare,
+    color: "bg-lavender",
+    description: "Turn incoming enquiries into clear next steps. Review replies written in your voice before anything goes out.",
+    includes: ["One connected inbox", "Missing details flagged", "Replies based on your FAQs"],
+    question: "Which inbox do you use, and what questions do you answer most often?",
+  },
 ] as const
 
 const examples = [
@@ -79,7 +109,8 @@ export function HomePageClient() {
   const [goal, setGoal] = useState("")
   const [deadline, setDeadline] = useState("")
   const [status, setStatus] = useState("")
-  const brief = [service, goal.trim(), deadline.trim() && "Target date — " + deadline.trim()].filter(Boolean).join("\n")
+  const selected = packages.find(item => item.name === service)
+  const brief = [selected ? "I'd like a quote for " + selected.name + " (" + selected.type + ")." : service, goal.trim() && (selected ? "Notes — " : "") + goal.trim(), deadline.trim() && "Target date — " + deadline.trim()].filter(Boolean).join("\n")
 
   async function copyBrief() {
     try {
@@ -95,6 +126,30 @@ export function HomePageClient() {
       <Header currentView="home" />
       <main>
         <HeroSection />
+        <section id="products" className="scroll-mt-16 max-w-6xl mx-auto px-5 py-20 md:py-24">
+          <h2 className="font-display uppercase text-5xl md:text-7xl text-balance">Your own agents & tools</h2>
+          <p className="mt-5 text-lg max-w-2xl">Pick a starting point. We customise it for your business and quote the setup fee and any ongoing software costs before you commit.</p>
+          <div className="mt-9 grid lg:grid-cols-3 gap-5">
+            {packages.map(({ name, type, color, icon: Icon, description, includes }) => (
+              <article key={name} className={color + " flex flex-col rounded-3xl border-2 border-black p-6 sm:p-8"}>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-bold uppercase tracking-wider text-xs">{type}</span>
+                  <Icon aria-hidden="true" size={32} strokeWidth={1.7} />
+                </div>
+                <h3 className="font-display uppercase mt-7 text-4xl">{name}</h3>
+                <p className="mt-4 leading-relaxed">{description}</p>
+                <ul className="mt-6 mb-8 text-sm font-semibold">
+                  {includes.map(feature => <li key={feature} className="border-t border-black/25 py-3">{feature}</li>)}
+                </ul>
+                <a href="#brief" onClick={() => { setService(name); setStatus("") }}
+                  aria-label={"Prepare a quote request for " + name}
+                  className="mt-auto flex items-center justify-between gap-2 rounded-full bg-black text-white font-bold px-5 py-4 hover:bg-white hover:text-black">
+                  Prepare a quote request <ArrowDownRight aria-hidden="true" size={18} />
+                </a>
+              </article>
+            ))}
+          </div>
+        </section>
         <AgentDemo />
         <section id="services" className="scroll-mt-16 border-y bg-white">
           <div className="max-w-6xl mx-auto px-5 py-16">
@@ -114,7 +169,7 @@ export function HomePageClient() {
         <div className="bg-pink-light">
         <section id="brief" className="scroll-mt-16 max-w-6xl mx-auto grid md:grid-cols-2 gap-10 px-5 py-20">
           <div>
-            <h2 className="font-display text-4xl sm:text-6xl uppercase">Your project brief</h2>
+            <h2 className="font-display text-4xl sm:text-6xl uppercase">{selected ? selected.name + " quote request" : "Your project brief"}</h2>
             <p className="mt-5 leading-relaxed">What would you like to change in your business? Describe one task or result. We’ll agree on the scope, fee and timeline with you before work begins.</p>
             <p className="mt-4">Paste your brief into your conversation with WebElle. Your text stays in this browser until you share it.</p>
             <label className="block mt-6 font-semibold" htmlFor="preview">Preview</label>
@@ -123,14 +178,19 @@ export function HomePageClient() {
           <div className="grid gap-3 content-start" onChange={() => setStatus("")}>
             <label htmlFor="service">Service</label>
             <select id="service" className="p-3 border border-black/30 rounded-xl w-full bg-white" value={service} onChange={e => setService(e.target.value)}>
-              {services.map(([name]) => <option key={name}>{name}</option>)}
+              <optgroup label="Made to order">
+                {packages.map(({ name }) => <option key={name}>{name}</option>)}
+              </optgroup>
+              <optgroup label="Custom projects">
+                {services.map(([name]) => <option key={name}>{name}</option>)}
+              </optgroup>
             </select>
-            <label htmlFor="goal">What do you need?</label>
+            <label htmlFor="goal">{selected?.question ?? "What do you need?"}</label>
             <textarea id="goal" className="p-3 border border-black/30 rounded-xl w-full bg-white" rows={4} value={goal} onChange={e => setGoal(e.target.value)}
-              placeholder="We spend two hours a day sorting booking requests. We need a way to spot urgent enquiries." />
+              placeholder={selected ? "A few details about your current setup…" : "We spend two hours a day sorting booking requests."} />
             <label htmlFor="deadline">Target date (optional)</label>
             <input id="deadline" className="p-3 border border-black/30 rounded-xl w-full bg-white" value={deadline} onChange={e => setDeadline(e.target.value)} />
-            <button type="button" disabled={!goal.trim()} className="rounded-full bg-primary text-primary-foreground font-semibold py-4 cursor-pointer disabled:cursor-default disabled:opacity-50" onClick={copyBrief}>Copy project brief</button>
+            <button type="button" disabled={!goal.trim() && !selected} className="rounded-full bg-primary text-primary-foreground font-semibold py-4 cursor-pointer disabled:cursor-default disabled:opacity-50" onClick={copyBrief}>{selected ? "Copy quote request" : "Copy project brief"}</button>
             <p role="status">{status}</p>
           </div>
         </section>
