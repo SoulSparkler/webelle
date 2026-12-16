@@ -17,16 +17,16 @@ const dmSans = DM_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL('https://webelle.store'),
   title: {
-    default: 'WebElle | Websites, AI Agents & Custom Tools',
+    default: 'WebElle | AI Agency for Small Businesses',
     template: '%s | WebElle',
   },
-  description: 'WebElle builds websites, AI assistants and custom tools for small businesses, with market research, branding and creative support.',
+  description: 'WebElle is an independent AI agency building custom AI agents, workflow automations and websites for small businesses. Explore an example and plan your project.',
   icons: {
     icon: '/favicon.svg',
   },
   openGraph: {
-    title: 'WebElle | Websites, AI Agents & Custom Tools',
-    description: 'WebElle builds websites, AI assistants and custom tools for small businesses, with market research, branding and creative support.',
+    title: 'WebElle | AI Agency for Small Businesses',
+    description: 'WebElle is an independent AI agency building custom AI agents, workflow automations and websites for small businesses. Explore an example and plan your project.',
     url: 'https://webelle.store',
     siteName: 'WebElle',
     type: 'website',
@@ -34,8 +34,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'WebElle | Websites, AI Agents & Custom Tools',
-    description: 'WebElle builds websites, AI assistants and custom tools for small businesses, with market research, branding and creative support.',
+    title: 'WebElle | AI Agency for Small Businesses',
+    description: 'WebElle is an independent AI agency building custom AI agents, workflow automations and websites for small businesses. Explore an example and plan your project.',
   },
   alternates: {
     canonical: 'https://webelle.store',

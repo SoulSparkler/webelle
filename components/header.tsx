@@ -19,15 +19,16 @@ const kitNavigation: Array<{ label: string; href: string; view: ViewType }> = [
 export function Header({ currentView }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false)
 
-  const navigationItems = currentView === "home" ? [
+  const navigationItems = [
     { label: "Services", href: "/#services", view: "services" },
-    { label: "Project brief", href: "/#brief", view: "brief" },
-    { label: "Blog", href: getViewPath("blog"), view: "blog" },
-  ] : kitNavigation
+    { label: "Agent demo", href: "/#demo", view: "demo" },
+    ...(currentView === "home" ? kitNavigation.filter(item => item.view === "blog") : kitNavigation),
+    { label: "Plan a project ↗︎", href: "/#brief", view: "brief" },
+  ]
 
   const navClassName = (view: string) =>
-    `px-5 py-2 rounded-full border text-sm font-medium transition-all hover:bg-primary hover:text-primary-foreground ${
-      currentView === view ? "bg-primary text-primary-foreground" : "border-primary/30 hover:border-primary"
+    `px-4 py-2 rounded-full border text-sm font-medium transition-all hover:bg-primary hover:text-primary-foreground ${
+      view === "brief" || currentView === view ? "bg-primary text-primary-foreground" : "border-primary/30 hover:border-primary"
     }`
 
   return (
@@ -35,12 +36,12 @@ export function Header({ currentView }: HeaderProps) {
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         <Link
           href={getViewPath("home")}
-          className="font-[var(--font-anton)] text-2xl tracking-tight uppercase hover:opacity-70 transition-opacity"
+          className="font-display text-2xl tracking-tight uppercase hover:opacity-70 transition-opacity"
         >
           WebElle
         </Link>
 
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-3">
           {navigationItems.map((item) => (
             <Link key={item.view} href={item.href} className={navClassName(item.view)}>
               {item.label}
@@ -48,7 +49,7 @@ export function Header({ currentView }: HeaderProps) {
           ))}
         </div>
 
-        <button className="md:hidden p-2" onClick={() => setMobileOpen((open) => !open)} aria-label="Toggle menu">
+        <button aria-expanded={mobileOpen} className="lg:hidden p-2" onClick={() => setMobileOpen((open) => !open)} aria-label="Toggle menu">
           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
           </svg>
@@ -56,7 +57,7 @@ export function Header({ currentView }: HeaderProps) {
       </nav>
 
       {mobileOpen && (
-        <div className="md:hidden border-t border-border bg-background">
+        <div className="lg:hidden border-t border-border bg-background">
           <div className="px-4 py-4 flex flex-col gap-3">
             {navigationItems.map((item) => (
               <Link

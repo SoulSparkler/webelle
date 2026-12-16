@@ -1,57 +1,63 @@
-"use client"
+import { ArrowUpRight, Play } from "lucide-react"
 
-import type { ViewType } from "@/lib/site"
+const capabilities = ["AI agents", "Workflow automation", "Web design", "Custom tools", "Market research"]
 
-interface HeroSectionProps {
-  navigateTo: (view: ViewType) => void
+function ElleMark() {
+  return (
+    <svg viewBox="0 0 200 200" aria-hidden="true" className="w-[1em] mx-[.055em] overflow-visible">
+      <g className="origin-center motion-safe:animate-[spin_48s_linear_infinite]">
+        {Array.from({ length: 10 }, (_, i) => (
+          <ellipse key={i} cx="100" cy="100" rx="39" ry="97" fill="var(--lavender)"
+            stroke="black" strokeWidth="2" transform={`rotate(${i * 18} 100 100)`} />
+        ))}
+      </g>
+      <g transform="rotate(-12 100 100)">
+        <circle cx="100" cy="100" r="52" />
+        <rect x="77" y="78" width="14" height="41" rx="7" fill="white" />
+        <rect x="109" y="78" width="14" height="41" rx="7" fill="white" />
+      </g>
+      <path d="M170 2 Q173 30 198 32 Q173 35 170 62 Q167 35 142 32 Q167 29 170 2Z" fill="var(--pink)" stroke="black" strokeWidth="2" />
+    </svg>
+  )
 }
 
-export function HeroSection({ navigateTo }: HeroSectionProps) {
+export function HeroSection() {
   return (
-    <section className="min-h-screen flex flex-col justify-center pt-16">
-      {/* Hero content */}
-      <div className="flex-1 flex flex-col justify-center px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
-        {/* Massive hero text */}
-        <h1 className="font-[var(--font-anton)] text-[15vw] sm:text-[12vw] lg:text-[10vw] leading-[0.85] tracking-tight uppercase text-center mb-8">
-          WEB ELLE
+    <section className="flex flex-col pt-16 min-h-[min(100svh,960px)]">
+      <div className="flex-1 flex flex-col items-center justify-center text-center px-5 py-14 md:py-18">
+        <h1 className="flex flex-col items-center gap-8 md:gap-10">
+          <span className="flex items-center gap-3 uppercase text-xs sm:text-sm font-bold tracking-[.17em]">
+            <span className="size-3 rounded-full bg-mint border border-black" />
+            Independent AI agency
+          </span>
+          <span aria-label="WebElle" className="flex items-center font-display uppercase text-[min(20vw,14rem)] tracking-[-.035em] leading-none">
+            Web<ElleMark />Elle
+          </span>
         </h1>
-        
-        {/* Tagline with highlighted words */}
-        <p className="text-lg sm:text-xl lg:text-2xl text-center max-w-3xl mx-auto leading-relaxed mb-12">
-          We help women start{" "}
-          <span className="bg-pink px-2 py-0.5 rounded">real businesses</span>
-          {" "}&mdash; whether you&apos;re dreaming of a{" "}
-          <span className="bg-lavender px-2 py-0.5 rounded">side hustle</span>
-          , leaving corporate, or simply ready for{" "}
-          <span className="bg-mint px-2 py-0.5 rounded">something of your own</span>.
+        <p className="mt-8 md:mt-10 max-w-[34em] text-lg sm:text-xl lg:text-2xl leading-[1.65] text-balance">
+          We build <span className="bg-pink px-1.5 rounded whitespace-nowrap">AI agents</span> that follow up on leads,{" "}
+          <span className="bg-lavender px-1.5 rounded">automations</span> that keep your tools in sync and{" "}
+          <span className="bg-mint px-1.5 rounded">websites</span> that turn visits into bookings.
         </p>
-
-        {/* CTA Buttons */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <button
-            onClick={() => navigateTo("quiz")}
-            className="group flex items-center gap-2 bg-primary text-primary-foreground px-8 py-4 rounded-full font-semibold text-lg hover:scale-105 transition-transform"
-          >
-            <span className="group-hover:translate-x-1 transition-transform">&rarr;</span>
-            FIND MY PERFECT BUSINESS
-          </button>
-          <button
-            onClick={() => navigateTo("kits")}
-            className="px-8 py-4 rounded-full border-2 border-primary font-semibold text-lg hover:bg-primary hover:text-primary-foreground transition-all"
-          >
-            BROWSE ALL KITS
-          </button>
+        <div className="mt-9 flex flex-wrap justify-center gap-3 sm:gap-4 font-bold">
+          <a href="#brief" className="inline-flex items-center gap-4 rounded-full bg-black text-white px-7 py-4 transition-colors hover:bg-lavender hover:text-black">
+            Plan a project <ArrowUpRight size={20} aria-hidden="true" />
+          </a>
+          <a href="#demo" className="inline-flex items-center gap-3 rounded-full border-2 border-black px-7 py-4 hover:bg-pink transition-colors">
+            <Play size={16} fill="currentColor" aria-hidden="true" /> Try the agent demo
+          </a>
         </div>
       </div>
-
-      {/* Marquee strip */}
-      <div className="bg-pink py-4 overflow-hidden">
-        <div className="animate-marquee whitespace-nowrap flex">
-          {Array(10).fill(null).map((_, i) => (
-            <span key={i} className="text-foreground font-semibold text-lg mx-8 flex items-center gap-8">
-              START YOUR BUSINESS THIS WEEKEND
-              <span className="text-2xl">&#9733;</span>
-            </span>
+      <div aria-hidden="true" className="bg-pink border-y-2 border-black overflow-hidden">
+        <div className="flex w-max motion-safe:animate-[marquee_40s_linear_infinite] hover:[animation-play-state:paused]">
+          {[0, 1].map(n => (
+            <div key={n} className="flex items-center">
+              {[...capabilities, ...capabilities].map((item, i) => (
+                <span key={i} className="inline-flex items-center gap-8 pl-8 py-4 uppercase font-bold text-lg tracking-tight">
+                  {item} <span className="text-2xl">✳︎</span>
+                </span>
+              ))}
+            </div>
           ))}
         </div>
       </div>
