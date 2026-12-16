@@ -104,13 +104,82 @@ function AgentDemo() {
   )
 }
 
+type Turn = { question: string, reply: string }
+
+function ProjectAgent({ brief, ready, onUpdate }: {
+  brief: string, ready: boolean, onUpdate: (notes: string) => void
+}) {
+  const [turns, setTurns] = useState<Turn[]>([])
+  const [answer, setAnswer] = useState("")
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState("")
+  const first = !turns.length
+
+  async function ask() {
+    if (busy || !ready || (!first && !answer.trim())) return
+    const question = first ? "Suggest a first step for this project in the language of my brief." : answer.trim()
+    setBusy(true)
+    setError("")
+    try {
+      const result = await fetch("/api/project", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ brief, turns, question }),
+        signal: AbortSignal.timeout(30000),
+      })
+      if (result.status === 429) {
+        setError("Elle is busy. Please try again in a minute or copy your brief below.")
+        return
+      }
+      if (!result.ok) throw new Error()
+      const { reply } = await result.json()
+      if (!reply) throw new Error()
+      const next = [...turns, { question, reply }]
+      setTurns(next)
+      onUpdate(next.slice(1).map(t => t.question).join("\n"))
+      setAnswer("")
+    } catch {
+      setError("Elle couldn’t reply. Try again or copy your brief below to share with WebElle.")
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <div className="bg-white rounded-2xl border-2 border-black p-5 grid gap-4 min-w-0">
+      <h3 className="font-bold flex items-center gap-2"><Sparkles aria-hidden="true" size={20} /> Elle · AI project adviser</h3>
+      <p className="text-sm">Ask me for a first step. I’ll reply here. Your brief and chat go to OpenRouter and its AI provider when you ask. Leave out personal or confidential details.</p>
+      <div aria-live="polite" className="grid gap-3 empty:hidden min-w-0">
+        {turns.map((turn, i) => <div key={i} className="grid gap-3 whitespace-pre-wrap [overflow-wrap:anywhere]">
+          {i > 0 && <p className="ml-5 bg-pink-light p-3 rounded-xl"><strong>You</strong><br />{turn.question}</p>}
+          <p className="mr-3 bg-lavender-light p-3 rounded-xl"><strong>Elle</strong><br />{turn.reply}</p>
+        </div>)}
+        {busy && <p>Elle is reviewing your brief…</p>}
+        {error && <p>{error}</p>}
+      </div>
+      {turns.length < 4 ? <>
+        {!first && <textarea aria-label="Reply to Elle" rows={2} placeholder="Reply to Elle…" maxLength={700}
+          className="p-3 w-full rounded-xl border border-black/30" disabled={busy} value={answer} onChange={e => setAnswer(e.target.value)} />}
+        <button type="button" onClick={ask} disabled={busy || !ready || (!first && !answer.trim())}
+          className="rounded-full bg-lavender border-2 border-black font-bold py-3 cursor-pointer disabled:opacity-50 disabled:cursor-default hover:bg-mint">
+          {busy ? "Thinking…" : first ? "Ask Elle" : "Send reply"}
+        </button>
+        {!ready && <p className="text-sm">Add your project details above to start.</p>}
+      </> : <p>Your answers are in the brief. Copy it below to share with WebElle.</p>}
+    </div>
+  )
+}
+
 export function HomePageClient() {
   const [service, setService] = useState<string>(services[0][0])
   const [goal, setGoal] = useState("")
   const [deadline, setDeadline] = useState("")
   const [status, setStatus] = useState("")
   const selected = packages.find(item => item.name === service)
-  const brief = [selected ? "I'd like a quote for " + selected.name + " (" + selected.type + ")." : service, goal.trim() && (selected ? "Notes — " : "") + goal.trim(), deadline.trim() && "Target date — " + deadline.trim()].filter(Boolean).join("\n")
+  const [notes, setNotes] = useState({ source: "", text: "" })
+  const initialBrief = [selected ? "I'd like a quote for " + selected.name + " (" + selected.type + ")." : service, goal.trim() && (selected ? "Notes — " : "") + goal.trim(), deadline.trim() && "Target date — " + deadline.trim()].filter(Boolean).join("\n")
+
+  const brief = [initialBrief, notes.source === initialBrief && notes.text].filter(Boolean).join("\n")
 
   async function copyBrief() {
     try {
@@ -141,7 +210,7 @@ export function HomePageClient() {
                 <ul className="mt-6 mb-8 text-sm font-semibold">
                   {includes.map(feature => <li key={feature} className="border-t border-black/25 py-3">{feature}</li>)}
                 </ul>
-                <a href="#brief" onClick={() => { setService(name); setStatus("") }}
+                <a href="#brief" onClick={() => { setNotes({ source: "", text: "" }); setService(name); setStatus("") }}
                   aria-label={"Prepare a quote request for " + name}
                   className="mt-auto flex items-center justify-between gap-2 rounded-full bg-black text-white font-bold px-5 py-4 hover:bg-white hover:text-black">
                   Prepare a quote request <ArrowDownRight aria-hidden="true" size={18} />
@@ -156,7 +225,7 @@ export function HomePageClient() {
             <h2 className="font-display text-4xl sm:text-6xl uppercase mb-7">What we build</h2>
             <p className="mb-6">Select a service to add it to your project brief.</p>
             {services.map(([title, example, color], i) => (
-              <a key={title} href="#brief" onClick={() => { setService(title); setStatus("") }}
+              <a key={title} href="#brief" onClick={() => { setNotes({ source: "", text: "" }); setService(title); setStatus("") }}
                  className="group grid grid-cols-[auto_1fr_auto] md:grid-cols-[auto_2fr_3fr_auto] gap-x-5 gap-y-2 py-6 border-t border-black/20 items-center">
                 <span className={color + " rounded-full px-3 py-1 font-semibold text-sm"}>0{i + 1}</span>
                 <h3 className="font-bold text-xl sm:text-2xl group-hover:underline">{title}</h3>
@@ -171,13 +240,13 @@ export function HomePageClient() {
           <div>
             <h2 className="font-display text-4xl sm:text-6xl uppercase">{selected ? selected.name + " quote request" : "Your project brief"}</h2>
             <p className="mt-5 leading-relaxed">What would you like to change in your business? Describe one task or result. We’ll agree on the scope, fee and timeline with you before work begins.</p>
-            <p className="mt-4">Paste your brief into your conversation with WebElle. Your text stays in this browser until you share it.</p>
+            <p className="mt-4">Get a suggestion from Elle, then copy your brief into your conversation with WebElle for a human quote. This chat doesn’t notify the team. Changing the brief restarts the chat.</p>
             <label className="block mt-6 font-semibold" htmlFor="preview">Preview</label>
             <textarea id="preview" className="w-full mt-2 p-4 bg-white rounded-xl" readOnly value={brief} rows={5} />
           </div>
           <div className="grid gap-3 content-start" onChange={() => setStatus("")}>
             <label htmlFor="service">Service</label>
-            <select id="service" className="p-3 border border-black/30 rounded-xl w-full bg-white" value={service} onChange={e => setService(e.target.value)}>
+            <select id="service" className="p-3 border border-black/30 rounded-xl w-full bg-white" value={service} onChange={e => { setNotes({ source: "", text: "" }); setService(e.target.value) }}>
               <optgroup label="Made to order">
                 {packages.map(({ name }) => <option key={name}>{name}</option>)}
               </optgroup>
@@ -186,10 +255,12 @@ export function HomePageClient() {
               </optgroup>
             </select>
             <label htmlFor="goal">{selected?.question ?? "What do you need?"}</label>
-            <textarea id="goal" className="p-3 border border-black/30 rounded-xl w-full bg-white" rows={4} value={goal} onChange={e => setGoal(e.target.value)}
+            <textarea id="goal" maxLength={1500} className="p-3 border border-black/30 rounded-xl w-full bg-white" rows={4} value={goal} onChange={e => { setNotes({ source: "", text: "" }); setGoal(e.target.value) }}
               placeholder={selected ? "A few details about your current setup…" : "We spend two hours a day sorting booking requests."} />
             <label htmlFor="deadline">Target date (optional)</label>
-            <input id="deadline" className="p-3 border border-black/30 rounded-xl w-full bg-white" value={deadline} onChange={e => setDeadline(e.target.value)} />
+            <input id="deadline" maxLength={100} className="p-3 border border-black/30 rounded-xl w-full bg-white" value={deadline} onChange={e => { setNotes({ source: "", text: "" }); setDeadline(e.target.value) }} />
+            <ProjectAgent key={initialBrief} brief={initialBrief} ready={Boolean(goal.trim())}
+              onUpdate={text => { setNotes({ source: initialBrief, text }); setStatus("") }} />
             <button type="button" disabled={!goal.trim() && !selected} className="rounded-full bg-primary text-primary-foreground font-semibold py-4 cursor-pointer disabled:cursor-default disabled:opacity-50" onClick={copyBrief}>{selected ? "Copy quote request" : "Copy project brief"}</button>
             <p role="status">{status}</p>
           </div>
