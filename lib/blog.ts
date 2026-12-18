@@ -413,6 +413,7 @@ Every WebElle starter kit is designed so most women can begin with little or no 
     slug: "part-time-business-small-business-ideas-keeping-day-job",
     title: "Part-Time Business Ideas That Work While You Keep Your Day Job (Realistic Guide)",
     description: "You can build a business part-time without quitting your job. Here are realistic after-hours business models, how many hours to invest, and a schedule that won't burn you out.",
+    excerpt: "Build a part-time business around the hours you actually have, with practical business models and a sustainable schedule.",
     category: "Part-Time Business",
     publishedAt: "August 28, 2026",
     readingTime: "9 min read",

@@ -1,5 +1,7 @@
 # WebElle Revenue Roadmap — $500/Month Goal
 
+> **Historical kit-sales strategy.** For the agency site's technical implementation, see [AI Agency Change Set](docs/AI-AGENCY-CHANGESET.md). Kit pricing and checkout are unchanged.
+
 > **Status: UPDATED Aug 2026.** Supersedes the earlier Etsy volume strategy. WebElle now sells premium digital kits directly from webelle.store.
 
 ## Target Breakdown

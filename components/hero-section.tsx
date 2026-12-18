@@ -16,16 +16,15 @@ export function ElleMark({ avatar = false }: { avatar?: boolean }) {
         <rect x="77" y="78" width="14" height="41" rx="7" fill="white" />
         <rect x="109" y="78" width="14" height="41" rx="7" fill="white" />
       </g>
-      {!avatar && <path d="M170 2 Q173 30 198 32 Q173 35 170 62 Q167 35 142 32 Q167 29 170 2Z" fill="var(--pink)" stroke="black" strokeWidth="2" />}
     </svg>
   )
 }
 
-export function HeroSection() {
+export function HeroSection({ onPlan }: { onPlan: () => void }) {
   return (
     <section className="flex flex-col pt-16 min-h-[min(100svh,960px)]">
       <div className="flex-1 flex flex-col items-center justify-center text-center px-5 py-14 md:py-18">
-        <h1 className="flex flex-col items-center gap-8 md:gap-10">
+        <div className="flex flex-col items-center gap-8 md:gap-10">
           <span className="flex items-center gap-3 uppercase text-xs sm:text-sm font-bold tracking-[.17em]">
             <span className="size-3 rounded-full bg-mint border border-black" />
             Independent AI agency
@@ -33,18 +32,19 @@ export function HeroSection() {
           <span aria-label="WebElle" className="flex items-center font-display uppercase text-[min(20vw,14rem)] tracking-[-.035em] leading-none">
             Web<ElleMark />Elle
           </span>
-        </h1>
-        <p className="mt-8 md:mt-10 max-w-[34em] text-lg sm:text-xl lg:text-2xl leading-[1.65] text-balance">
-          We build <span className="bg-pink px-1.5 rounded whitespace-nowrap">AI agents</span> that follow up on leads,{" "}
+        </div>
+        <h1 className="mt-8 md:mt-10 max-w-[22em] text-3xl sm:text-4xl lg:text-5xl font-display uppercase text-balance leading-tight">Stop losing leads to busywork.</h1>
+        <p className="mt-4 max-w-[32em] text-lg sm:text-xl lg:text-2xl leading-[1.65] text-balance">
+          We build <span className="bg-pink px-1.5 rounded whitespace-nowrap">AI agents</span> that prepare follow-ups for your approval,{" "}
           <span className="bg-lavender px-1.5 rounded">automations</span> that keep your tools in sync and{" "}
-          <span className="bg-mint px-1.5 rounded">websites</span> that turn visits into bookings.
+          <span className="bg-mint px-1.5 rounded">websites</span> that make it easier for customers to book.
         </p>
         <div className="mt-9 flex flex-wrap justify-center gap-3 sm:gap-4 font-bold">
-          <a href="#brief" className="inline-flex items-center gap-4 rounded-full bg-black text-white px-7 py-4 transition-colors hover:bg-lavender hover:text-black">
-            Plan a project <ArrowUpRight size={20} aria-hidden="true" />
+          <a href="#brief" onClick={onPlan} className="inline-flex items-center gap-4 rounded-full bg-black text-white px-7 py-4 transition-colors hover:bg-lavender hover:text-black">
+            Request a project quote <ArrowUpRight size={20} aria-hidden="true" />
           </a>
           <a href="#demo" className="inline-flex items-center gap-3 rounded-full border-2 border-black px-7 py-4 hover:bg-pink transition-colors">
-            <Play size={16} fill="currentColor" aria-hidden="true" /> Try the agent demo
+            <Play size={16} fill="currentColor" aria-hidden="true" /> See a follow-up demo
           </a>
         </div>
       </div>

@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { newsletterEmailDraft } from "@/lib/intake"
 import type { BusinessType, ViewType } from "@/lib/site"
 import { kitCatalog } from "@/lib/kits"
 
@@ -10,36 +10,7 @@ interface ResultViewProps {
 }
 
 export function ResultView({ businessType, navigateTo }: ResultViewProps) {
-  const [email, setEmail] = useState("")
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle")
-  const [errorMessage, setErrorMessage] = useState("Please try again.")
   const kit = kitCatalog[businessType]
-
-  const handleNewsletterSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!email) return
-    setStatus("loading")
-    setErrorMessage("Please try again.")
-
-    try {
-      const response = await fetch("/api/newsletter/subscribe", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, source: "newsletter" }),
-      })
-
-      if (response.ok) {
-        setStatus("success")
-        setEmail("")
-      } else {
-        const data = await response.json().catch(() => null)
-        setErrorMessage(data?.error ?? "Please try again.")
-        setStatus("error")
-      }
-    } catch {
-      setStatus("error")
-    }
-  }
 
   return (
     <div className="min-h-screen pt-24 pb-16 px-4 sm:px-6 lg:px-8 animate-fade-in">
@@ -122,32 +93,9 @@ export function ResultView({ businessType, navigateTo }: ResultViewProps) {
             Not Sure Yet?
           </h3>
           <p className="text-muted-foreground mb-6">
-            Join The Starter newsletter for business ideas and launch tips. Free.
+            Online newsletter signups are paused. Ask to hear when updates return.
           </p>
-          <form onSubmit={handleNewsletterSubmit} className="flex flex-col sm:flex-row gap-4">
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="your@email.com"
-              className="flex-1 px-6 py-3 rounded-full border border-border bg-white focus:outline-none focus:ring-2 focus:ring-primary"
-              required
-            />
-            <button
-              type="submit"
-              disabled={status === "loading"}
-              className="group flex items-center justify-center gap-2 bg-primary text-primary-foreground px-8 py-3 rounded-full font-semibold hover:scale-105 transition-transform disabled:opacity-50"
-            >
-              <span className="group-hover:translate-x-1 transition-transform">&rarr;</span>
-              {status === "loading" ? "JOINING..." : "JOIN FREE"}
-            </button>
-          </form>
-          {status === "success" && (
-            <p className="mt-4 text-foreground font-medium">Welcome to The Starter!</p>
-          )}
-          {status === "error" && (
-            <p className="mt-4 font-medium text-red-600">{errorMessage}</p>
-          )}
+          <a href={newsletterEmailDraft} className="inline-flex bg-primary text-primary-foreground px-8 py-3 rounded-full font-semibold">Request updates by email</a>
         </div>
 
         <p className="text-sm text-muted-foreground text-center">

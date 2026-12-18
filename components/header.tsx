@@ -7,6 +7,7 @@ import type { ViewType } from "@/lib/site"
 
 interface HeaderProps {
   currentView: ViewType
+  onPlan?: () => void
 }
 
 const kitNavigation: Array<{ label: string; href: string; view: ViewType }> = [
@@ -16,15 +17,15 @@ const kitNavigation: Array<{ label: string; href: string; view: ViewType }> = [
   { label: "Blog", href: getViewPath("blog"), view: "blog" },
 ]
 
-export function Header({ currentView }: HeaderProps) {
+export function Header({ currentView, onPlan }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false)
 
   const navigationItems = [
-    ...(currentView === "home" ? [{ label: "Agents & tools", href: "/#products", view: "products" }] : []),
+    { label: "Agents & tools", href: "/#products", view: "products" },
     { label: "Services", href: "/#services", view: "services" },
     { label: "Agent demo", href: "/#demo", view: "demo" },
-    ...(currentView === "home" ? kitNavigation.filter(item => item.view === "blog") : kitNavigation),
-    { label: "Plan a project ↗︎", href: "/#brief", view: "brief" },
+    ...(currentView === "home" ? kitNavigation.filter(item => item.view === "blog") : kitNavigation.filter(item => item.view === currentView || item.view === "blog")),
+    { label: "Request a quote", href: "/#brief", view: "brief" },
   ]
 
   const navClassName = (view: string) =>
@@ -44,7 +45,7 @@ export function Header({ currentView }: HeaderProps) {
 
         <div className="hidden lg:flex items-center gap-3">
           {navigationItems.map((item) => (
-            <Link key={item.view} href={item.href} className={navClassName(item.view)}>
+            <Link key={item.view} href={item.href} className={navClassName(item.view)} onClick={item.view === "brief" ? onPlan : undefined}>
               {item.label}
             </Link>
           ))}
@@ -65,7 +66,7 @@ export function Header({ currentView }: HeaderProps) {
                 key={item.view}
                 href={item.href}
                 className="px-5 py-3 rounded-full border border-primary/30 text-sm font-medium text-center hover:bg-primary hover:text-primary-foreground transition-all"
-                onClick={() => setMobileOpen(false)}
+                onClick={() => { setMobileOpen(false); if (item.view === "brief") onPlan?.() }}
               >
                 {item.label}
               </Link>

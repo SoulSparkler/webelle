@@ -17,16 +17,16 @@ const dmSans = DM_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL('https://webelle.store'),
   title: {
-    default: 'WebElle | AI Agency for Small Businesses',
+    default: 'WebElle | AI Agents & Automation for Small Businesses',
     template: '%s | WebElle',
   },
-  description: 'WebElle is an independent AI agency building custom AI agents, workflow automations and websites for small businesses. Explore an example and plan your project.',
+  description: 'Turn enquiries into next steps with WebElle’s custom AI agents, workflow automations and business tools. Explore Quote Chaser, Lead Desk and Inbox Copilot and request a project quote.',
   icons: {
     icon: '/favicon.svg',
   },
   openGraph: {
-    title: 'WebElle | AI Agency for Small Businesses',
-    description: 'WebElle is an independent AI agency building custom AI agents, workflow automations and websites for small businesses. Explore an example and plan your project.',
+    title: 'WebElle | AI Agents & Automation for Small Businesses',
+    description: 'Turn enquiries into next steps with WebElle’s custom AI agents, workflow automations and business tools. Explore Quote Chaser, Lead Desk and Inbox Copilot and request a project quote.',
     url: 'https://webelle.store',
     siteName: 'WebElle',
     type: 'website',
@@ -34,8 +34,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'WebElle | AI Agency for Small Businesses',
-    description: 'WebElle is an independent AI agency building custom AI agents, workflow automations and websites for small businesses. Explore an example and plan your project.',
+    title: 'WebElle | AI Agents & Automation for Small Businesses',
+    description: 'Turn enquiries into next steps with WebElle’s custom AI agents, workflow automations and business tools. Explore Quote Chaser, Lead Desk and Inbox Copilot and request a project quote.',
   },
   alternates: {
     canonical: 'https://webelle.store',
