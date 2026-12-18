@@ -8,8 +8,14 @@ export function Footer() {
           WebElle
         </span>
         <p className="text-sm text-muted-foreground text-center">
-          © 2026 WebElle · webelle.store · All digital products are final sale.
+          © 2026 WebElle · Independent AI agency
         </p>
+        <div className="flex gap-4 flex-wrap justify-center text-sm">
+          <a className="underline underline-offset-4" href="mailto:hello@webelle.store">Contact</a>
+          <a className="underline underline-offset-4" href="/kits">Starter kits</a>
+          <a className="underline underline-offset-4" href="/quiz">Business quiz</a>
+          <a className="underline underline-offset-4" href="/newsletter">Newsletter</a>
+        </div>
       </div>
     </footer>
   )

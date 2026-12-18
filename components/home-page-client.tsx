@@ -1,11 +1,18 @@
 "use client"
 
-import { useState } from "react"
+import { useState, type FormEvent } from "react"
+import { track } from "@vercel/analytics"
+import { agencyEmail, type AgencyOffer, type IntakeSource } from "@/lib/agency"
+import { intakeSchema, projectEmailDraft } from "@/lib/intake"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 
 import { HeroSection, ElleMark } from "@/components/hero-section"
 import { ArrowDownRight, ArrowRight, Inbox, Sparkles, Sheet, MessagesSquare, CalendarClock } from "lucide-react"
+
+function record(event: string, offer: AgencyOffer, source: IntakeSource) {
+  try { track(event, { offer, source }) } catch { /* analytics must not affect intake */ }
+}
 
 const services = [
   ["AI agents", "Give your team a first draft for every enquiry, with missing details flagged for review.", "bg-lavender"],
@@ -18,30 +25,39 @@ const services = [
 const packages = [
   {
     name: "Quote Chaser",
+    outcome: "For service businesses sending estimates",
+    scope: "One tracker, one reminder cadence, one approval queue.",
     type: "Follow-up agent",
     icon: CalendarClock,
     color: "bg-pink",
     description: "See which quotes have gone quiet. Get a personalised follow-up draft for each one, ready for your approval.",
     includes: ["One quote tracker", "Your follow-up schedule", "A daily list of drafts"],
     question: "Where do you keep quotes, and when do you normally follow up?",
+    placeholder: "We send around 15 quotes a month and forget to follow up…",
   },
   {
     name: "Lead Desk",
+    outcome: "For teams losing track of enquiries",
+    scope: "One shared tracker, your sales stages and a weekly view.",
     type: "Google Sheets tool",
     icon: Sheet,
     color: "bg-mint",
     description: "Keep every lead and next step in a spreadsheet your team can use without learning a new CRM.",
     includes: ["Custom sales stages", "Overdue reminders in the sheet", "A weekly pipeline overview"],
     question: "Where do leads come from, and which sales stages do you use?",
+    placeholder: "Leads come through email and our website. We track them in a spreadsheet…",
   },
   {
     name: "Inbox Copilot",
+    outcome: "For businesses answering repetitive emails",
+    scope: "One inbox, your FAQs and a draft-only review step.",
     type: "Enquiry agent",
     icon: MessagesSquare,
     color: "bg-lavender",
     description: "Turn incoming enquiries into clear next steps. Review replies written in your voice before anything goes out.",
     includes: ["One connected inbox", "Missing details flagged", "Replies based on your FAQs"],
     question: "Which inbox do you use, and what questions do you answer most often?",
+    placeholder: "We get a lot of emails asking about availability and pricing…",
   },
 ] as const
 
@@ -66,15 +82,15 @@ const examples = [
   },
 ]
 
-function AgentDemo() {
-  const [index, setIndex] = useState(0)
+function AgentDemo({ onPlan }: { onPlan: () => void }) {
+  const [index, setIndex] = useState(1)
   const example = examples[index]
   return (
     <section id="demo" className="scroll-mt-16 bg-black text-white">
       <div className="max-w-6xl mx-auto px-5 py-20 md:py-28">
         <p className="text-pink text-sm font-bold uppercase tracking-widest">Interactive demo / Landscaping</p>
-        <h2 className="mt-4 font-display text-5xl md:text-7xl uppercase">Meet your inbox agent.</h2>
-        <p className="mt-5 text-lg text-white/80">Choose a sample scenario to see what the agent would prepare for your approval.</p>
+        <h2 className="mt-4 font-display text-5xl md:text-7xl uppercase">From quote to follow-up.</h2>
+        <p className="mt-5 text-lg text-white/80">See how an agent turns a forgotten quote or new enquiry into a next step for your approval.</p>
         <div className="flex flex-wrap gap-2 mt-8 mb-6">
           {examples.map(({ label }, i) => (
             <button type="button" key={label} aria-pressed={i === index} onClick={() => setIndex(i)}
@@ -99,6 +115,7 @@ function AgentDemo() {
           </div>
         </div>
         <p className="mt-5 text-sm text-white/70">Illustrative drafts only. This demo uses sample data and sends no messages.</p>
+        <a href="#brief" onClick={onPlan} className="mt-6 inline-flex items-center gap-3 rounded-full bg-lavender px-6 py-3 font-bold text-black hover:bg-white">Ask about Quote Chaser <ArrowDownRight aria-hidden="true" size={18} /></a>
       </div>
     </section>
   )
@@ -119,7 +136,7 @@ function guidedReply(brief: string, step: number) {
     "I’d start with " + name + ". " + (sheets ? "Keep your existing spreadsheet. " : "") + action + " " + question,
     "I’ve added your answer to the brief. Roughly how many items do you handle each week?",
     "Let’s define a small test for " + name + ". What result would make the first week a success?",
-    "Your brief now includes your answers. Copy it below and share it with WebElle to discuss " + name + " and confirm pricing.",
+    "Your brief now includes your answers. Open the email draft to discuss " + name + " and confirm pricing.",
   ][step]
 }
 
@@ -190,26 +207,63 @@ function ProjectAgent({ brief, ready, onUpdate }: {
           {busy ? "Thinking…" : first ? "Ask Elle" : "Send reply"}
         </button>
         {!ready && <p className="text-sm">Add your project details above to start.</p>}
-      </> : <p>Your answers are in the brief. Copy it below to share with WebElle.</p>}
+      </> : <p>Your answers are in the brief. Open your email draft when you’re ready.</p>}
     </div>
   )
 }
 
 export function HomePageClient() {
-  const [service, setService] = useState<string>(services[0][0])
+  const [service, setService] = useState<AgencyOffer>("Quote Chaser")
+  const [source, setSource] = useState<IntakeSource>("direct")
   const [goal, setGoal] = useState("")
   const [deadline, setDeadline] = useState("")
+  const [tools, setTools] = useState("")
+  const [email, setEmail] = useState("")
+  const [company, setCompany] = useState("")
+  const [error, setError] = useState("")
+  const [showBrief, setShowBrief] = useState(false)
   const [status, setStatus] = useState("")
   const selected = packages.find(item => item.name === service)
   const [notes, setNotes] = useState({ source: "", text: "" })
-  const initialBrief = [selected ? "I'd like a quote for " + selected.name + " (" + selected.type + ")." : service, goal.trim() && (selected ? "Notes — " : "") + goal.trim(), deadline.trim() && "Target date — " + deadline.trim()].filter(Boolean).join("\n")
+  const initialBrief = [selected ? "I'd like a quote for " + selected.name + " (" + selected.type + ")." : service, goal.trim() && (selected ? "Notes — " : "") + goal.trim(), tools.trim() && "Current tools — " + tools.trim(), deadline.trim() && "Target date — " + deadline.trim()].filter(Boolean).join("\n")
 
-  const brief = [initialBrief, notes.source === initialBrief && notes.text].filter(Boolean).join("\n")
+  const context = notes.source === initialBrief ? notes.text : ""
+  const fields = { offer: service, goal, tools, deadline, notes: context, email, company }
+  const draft = projectEmailDraft(fields)
+  const brief = draft.body
+
+  function plan(offer: AgencyOffer, where: IntakeSource) {
+    setSource(where)
+    setService(offer)
+    if (offer !== service) setNotes({ source: "", text: "" })
+    setStatus("")
+    setError("")
+    record("agency_quote_cta", offer, where)
+  }
+
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setError("")
+    setStatus("")
+    if (!intakeSchema.safeParse(fields).success) {
+      setError("Please describe your project in at least 10 characters and check your reply email if you entered one.")
+      return
+    }
+    if (draft.needsCopy) {
+      setShowBrief(true)
+      setStatus("Your brief is long. Copy the full text below and paste it into the email draft.")
+      return
+    }
+    record("agency_email_draft", service, source)
+    setShowBrief(true)
+    setStatus("Your email app can open the draft. Review it and press Send there. Nothing has been sent yet.")
+    window.location.href = draft.href
+  }
 
   async function copyBrief() {
     try {
       await navigator.clipboard.writeText(brief)
-      setStatus("Copied. Paste your brief into your conversation with WebElle.")
+      setStatus("Copied. Paste the full brief into your email to WebElle.")
     } catch {
       setStatus("Select the text in the preview and copy it manually.")
     }
@@ -217,42 +271,44 @@ export function HomePageClient() {
 
   return (
     <div className="min-h-screen bg-background">
-      <Header currentView="home" />
+      <Header currentView="home" onPlan={() => plan(service, "navigation")} />
       <main>
-        <HeroSection />
+        <HeroSection onPlan={() => plan("Quote Chaser", "hero")} />
         <section id="products" className="scroll-mt-16 max-w-6xl mx-auto px-5 py-20 md:py-24">
           <h2 className="font-display uppercase text-5xl md:text-7xl text-balance">Your own agents & tools</h2>
-          <p className="mt-5 text-lg max-w-2xl">Pick a starting point. We customise it for your business and quote the setup fee and any ongoing software costs before you commit.</p>
+          <p className="mt-5 text-lg max-w-2xl">Start with one repeatable job. We build a working solution around your tools and confirm the scope, setup fee and ongoing costs before you commit.</p>
           <div className="mt-9 grid lg:grid-cols-3 gap-5">
-            {packages.map(({ name, type, color, icon: Icon, description, includes }) => (
+            {packages.map(({ name, type, color, icon: Icon, description, includes, outcome, scope }) => (
               <article key={name} className={color + " flex flex-col rounded-3xl border-2 border-black p-6 sm:p-8"}>
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-bold uppercase tracking-wider text-xs">{type}</span>
                   <Icon aria-hidden="true" size={32} strokeWidth={1.7} />
                 </div>
                 <h3 className="font-display uppercase mt-7 text-4xl">{name}</h3>
-                <p className="mt-4 leading-relaxed">{description}</p>
+                <p className="mt-3 font-bold">{outcome}</p>
+                <p className="mt-3 leading-relaxed">{description}</p>
+                <p className="mt-3 text-sm">{scope}</p>
                 <ul className="mt-6 mb-8 text-sm font-semibold">
                   {includes.map(feature => <li key={feature} className="border-t border-black/25 py-3">{feature}</li>)}
                 </ul>
-                <a href="#brief" onClick={() => { setNotes({ source: "", text: "" }); setService(name); setStatus("") }}
+                <a href="#brief" onClick={() => plan(name, "offer")}
                   aria-label={"Prepare a quote request for " + name}
                   className="mt-auto flex items-center justify-between gap-2 rounded-full bg-black text-white font-bold px-5 py-4 hover:bg-white hover:text-black">
-                  Prepare a quote request <ArrowDownRight aria-hidden="true" size={18} />
+                  Request a quote <ArrowDownRight aria-hidden="true" size={18} />
                 </a>
               </article>
             ))}
           </div>
         </section>
-        <AgentDemo />
+        <AgentDemo onPlan={() => plan("Quote Chaser", "demo")} />
         <section id="services" className="scroll-mt-16 border-y bg-white">
           <div className="max-w-6xl mx-auto px-5 py-16">
             <h2 className="font-display text-4xl sm:text-6xl uppercase mb-7">What we build</h2>
             <p className="mb-6">Select a service to add it to your project brief.</p>
-            {services.map(([title, example, color], i) => (
-              <a key={title} href="#brief" onClick={() => { setNotes({ source: "", text: "" }); setService(title); setStatus("") }}
+            {services.map(([title, example, color]) => (
+              <a key={title} href="#brief" onClick={() => plan(title, "service")}
                  className="group grid grid-cols-[auto_1fr_auto] md:grid-cols-[auto_2fr_3fr_auto] gap-x-5 gap-y-2 py-6 border-t border-black/20 items-center">
-                <span className={color + " rounded-full px-3 py-1 font-semibold text-sm"}>0{i + 1}</span>
+                <span aria-hidden="true" className={color + " rounded-full size-4 border border-black"} />
                 <h3 className="font-bold text-xl sm:text-2xl group-hover:underline">{title}</h3>
                 <p className="col-start-2 md:col-start-3">{example}</p>
                 <span aria-hidden="true" className="row-start-1 col-start-3 md:col-start-4 "><ArrowDownRight /></span>
@@ -260,38 +316,71 @@ export function HomePageClient() {
             ))}
           </div>
         </section>
-        <div className="bg-pink-light">
-        <section id="brief" className="scroll-mt-16 max-w-6xl mx-auto grid md:grid-cols-2 gap-10 px-5 py-20">
-          <div>
-            <h2 className="font-display text-4xl sm:text-6xl uppercase">{selected ? selected.name + " quote request" : "Your project brief"}</h2>
-            <p className="mt-5 leading-relaxed">What would you like to change in your business? Describe one task or result. We’ll agree on the scope, fee and timeline with you before work begins.</p>
-            <p className="mt-4">Get a suggestion from Elle, then copy your brief into your conversation with WebElle for a human quote. This chat doesn’t notify the team. Changing the brief restarts the chat.</p>
-            <label className="block mt-6 font-semibold" htmlFor="preview">Preview</label>
-            <textarea id="preview" className="w-full mt-2 p-4 bg-white rounded-xl" readOnly value={brief} rows={5} />
-          </div>
-          <div className="grid gap-3 content-start" onChange={() => setStatus("")}>
-            <label htmlFor="service">Service</label>
-            <select id="service" className="p-3 border border-black/30 rounded-xl w-full bg-white" value={service} onChange={e => { setNotes({ source: "", text: "" }); setService(e.target.value) }}>
-              <optgroup label="Made to order">
-                {packages.map(({ name }) => <option key={name}>{name}</option>)}
-              </optgroup>
-              <optgroup label="Custom projects">
-                {services.map(([name]) => <option key={name}>{name}</option>)}
-              </optgroup>
-            </select>
-            <label htmlFor="goal">{selected?.question ?? "What do you need?"}</label>
-            <textarea id="goal" maxLength={1500} className="p-3 border border-black/30 rounded-xl w-full bg-white" rows={4} value={goal} onChange={e => { setNotes({ source: "", text: "" }); setGoal(e.target.value) }}
-              placeholder={selected ? "A few details about your current setup…" : "We spend two hours a day sorting booking requests."} />
-            <label htmlFor="deadline">Target date (optional)</label>
-            <input id="deadline" maxLength={100} className="p-3 border border-black/30 rounded-xl w-full bg-white" value={deadline} onChange={e => { setNotes({ source: "", text: "" }); setDeadline(e.target.value) }} />
-            <ProjectAgent key={initialBrief} brief={initialBrief} ready={Boolean(goal.trim())}
-              onUpdate={text => { setNotes({ source: initialBrief, text }); setStatus("") }} />
-            <button type="button" disabled={!goal.trim() && !selected} className="rounded-full bg-primary text-primary-foreground font-semibold py-4 cursor-pointer disabled:cursor-default disabled:opacity-50" onClick={copyBrief}>{selected ? "Copy quote request" : "Copy project brief"}</button>
-            <p role="status">{status}</p>
+        <section className="max-w-6xl mx-auto px-5 py-16">
+          <h2 className="font-display uppercase text-4xl sm:text-6xl">Start small. Make it work.</h2>
+          <div className="grid md:grid-cols-3 gap-6 mt-8">
+            {[
+              ["Tell us what gets in the way", "Share a real task and the tools you already use. No technical brief needed."],
+              ["Agree on a focused pilot", "We’ll review the fit and confirm the deliverables, setup fee, running costs and timeline in a human-reviewed proposal."],
+              ["Test together", "Start with sample data, check the outputs against your criteria and keep control of live customer actions."],
+            ].map(([title, detail]) => <div key={title} className="border-t-2 border-black pt-5"><h3 className="font-bold text-xl">{title}</h3><p className="mt-2 leading-relaxed">{detail}</p></div>)}
           </div>
         </section>
+        <div className="bg-pink-light">
+          <section id="brief" className="scroll-mt-16 max-w-6xl mx-auto grid md:grid-cols-[.8fr_1.2fr] gap-10 px-5 py-16 md:py-20">
+            <div>
+              <h2 className="font-display text-4xl sm:text-6xl uppercase">{selected ? selected.name + " quote request" : "Tell us about your project"}</h2>
+              <p className="mt-5 text-lg leading-relaxed">Let’s make one part of your business easier. Request a quote with no commitment. A member of WebElle will review your brief and discuss fit, pricing and next steps with you.</p>
+              {selected && <div className="mt-6 rounded-2xl bg-white border border-black/20 p-5"><p className="font-bold">Suggested first project</p><p className="mt-2">{selected.scope}</p></div>}
+              <p className="mt-6 text-sm">Or write directly to <a href={"mailto:" + agencyEmail} className="underline font-semibold">{agencyEmail}</a>.</p>
+              <p className="mt-4 text-sm">No automatic purchase, booking or customer messages. You approve the scope before work begins.</p>
+            </div>
+            <form onSubmit={submit} className="bg-white rounded-3xl border-2 border-black p-5 sm:p-8 min-w-0">
+              <fieldset className="grid gap-3 min-w-0">
+                <label htmlFor="service" className="font-bold">What would you like to build?</label>
+                <select id="service" className="p-3 border border-black/30 rounded-xl w-full bg-white" value={service} onChange={e => { setService(e.target.value as AgencyOffer); setNotes({ source: "", text: "" }); setError(""); setStatus("") }}>
+                  <optgroup label="Agents & tools">{packages.map(({ name }) => <option key={name}>{name}</option>)}</optgroup>
+                  <optgroup label="Custom projects">{services.map(([name]) => <option key={name}>{name}</option>)}</optgroup>
+                </select>
+                <label htmlFor="goal" className="font-bold">{selected?.question ?? "What task would you like to improve?"}</label>
+                <textarea id="goal" required minLength={10} maxLength={1500} className="p-3 border border-black/30 rounded-xl w-full bg-white" rows={4} value={goal}
+                  onChange={e => { setGoal(e.target.value); setNotes({ source: "", text: "" }); setError(""); setStatus("") }} placeholder={selected?.placeholder ?? "We spend two hours a day sorting booking requests…"} />
+                <label htmlFor="tools" className="font-semibold">Tools you use (optional)</label>
+                <input id="tools" maxLength={250} className="p-3 border border-black/30 rounded-xl w-full bg-white" value={tools} onChange={e => { setTools(e.target.value); setNotes({ source: "", text: "" }); setError(""); setStatus("") }} placeholder="Gmail, Google Sheets, CRM…" />
+                <label htmlFor="deadline" className="font-semibold">Target date (optional)</label>
+                <input id="deadline" maxLength={100} className="p-3 border border-black/30 rounded-xl w-full bg-white" value={deadline} onChange={e => { setDeadline(e.target.value); setNotes({ source: "", text: "" }); setError(""); setStatus("") }} placeholder="e.g. January, or flexible" />
+                <details className="rounded-xl border border-black/20 p-3 my-2">
+                  <summary className="cursor-pointer font-bold">Need help shaping your project? Ask Elle (optional)</summary>
+                  <div className="mt-3"><ProjectAgent key={initialBrief} brief={initialBrief} ready={goal.trim().length >= 10}
+                    onUpdate={text => setNotes({ source: initialBrief, text })} /></div>
+                </details>
+                <label htmlFor="company" className="font-semibold">Business name (optional)</label>
+                <input id="company" autoComplete="organization" maxLength={120} className="p-3 border border-black/30 rounded-xl w-full bg-white" value={company} onChange={e => setCompany(e.target.value)} />
+                <label htmlFor="email" className="font-semibold">Preferred reply email (optional)</label>
+                <input id="email" type="email" autoComplete="email" maxLength={254} className="p-3 border border-black/30 rounded-xl w-full bg-white" value={email} onChange={e => setEmail(e.target.value)} placeholder="you@business.com" />
+                <p className="text-sm mt-2">Your email app opens a draft addressed to {agencyEmail}. We only receive it when you choose to send it. Leave out passwords, customer details and other confidential data.</p>
+                <button type="submit" className="rounded-full bg-black text-white hover:bg-lavender hover:text-black font-bold py-4 cursor-pointer">Prepare email brief</button>
+              </fieldset>
+              {error && <p role="alert" className="mt-4 rounded-xl bg-peach-light p-3 text-sm font-semibold">{error}</p>}
+              {status && <p role="status" className="mt-4 text-sm">{status}</p>}
+              <details className="mt-4 text-sm" open={showBrief} onToggle={e => setShowBrief(e.currentTarget.open)}>
+                <summary className="cursor-pointer font-semibold">Preview or copy your brief</summary>
+                <label className="block mt-3 font-semibold" htmlFor="preview">Your brief</label>
+                <textarea id="preview" className="w-full mt-2 p-3 rounded-xl border border-black/20" readOnly value={brief} rows={5} />
+                <div className="flex flex-wrap gap-3 mt-2">
+                  <button type="button" onClick={copyBrief} className="underline font-semibold">Copy full brief</button>
+                  <a href={draft.href} onClick={e => {
+                    if (!intakeSchema.safeParse(fields).success) { e.preventDefault(); setError("Please describe your project and check your reply email."); return }
+                    record("agency_email_draft", service, source)
+                    if (draft.needsCopy) setStatus("Paste the copied full brief into the email before sending.")
+                    else setStatus("Review your draft and press Send in your email app.")
+                  }} className="rounded-full bg-lavender font-bold px-4 py-2">{draft.needsCopy ? "Open short email draft" : "Open email draft"}</a>
+                </div>
+                {draft.needsCopy && <p className="mt-2">This brief is too long to reliably prefill. Copy the full brief, then open the short draft and paste it in.</p>}
+              </details>
+            </form>
+          </section>
         </div>
-        <div className="px-5 py-6 text-center text-sm border-t">Starting on your own? <a href="/kits" className="underline underline-offset-4">Browse the starter kits</a></div>
       </main>
       <Footer />
     </div>
