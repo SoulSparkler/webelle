@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next'
-import { blogPosts } from '@/lib/blog'
+import { blogPosts, blogLanguageAlternates } from '@/lib/blog'
 import { getUseCases } from '@/lib/use-cases'
 import { languages, casePath, toolPath, alternates } from '@/lib/use-cases-types'
 import { promptCatalog } from '@/lib/prompts'
@@ -25,7 +25,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const blogRoutes: MetadataRoute.Sitemap = blogPosts.map((post) => ({
     url: `${BASE_URL}/blog/${post.slug}`,
-    lastModified: new Date(),
+    lastModified: post.publishedAtISO || new Date(),
+    ...(blogLanguageAlternates(post) ? { alternates: { languages: blogLanguageAlternates(post) } } : {}),
     changeFrequency: 'monthly',
     priority: 0.7,
   }))
