@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next'
 import { blogPosts, blogLanguageAlternates } from '@/lib/blog'
 import { getUseCases } from '@/lib/use-cases'
 import { languages, casePath, toolPath, alternates } from '@/lib/use-cases-types'
+import { paymentReminderPath } from '@/lib/payment-reminder'
 import { metaAdsPath } from '@/lib/meta-ads'
 import { promptCatalog } from '@/lib/prompts'
 
@@ -47,5 +48,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...languages.map(lang=>({url:BASE_URL+toolPath(lang),alternates:{languages:alternates(l=>BASE_URL+toolPath(l))}})),
   ]
   const adsRoutes: MetadataRoute.Sitemap = languages.map(lang => ({ url: BASE_URL+metaAdsPath(lang), alternates: { languages: alternates(l => BASE_URL+metaAdsPath(l)) } }))
-  return [...staticRoutes, ...resultRoutes, ...blogRoutes, ...promptRoutes, ...directoryRoutes, ...adsRoutes]
+  const reminderRoutes: MetadataRoute.Sitemap = languages.map(lang => ({ url: BASE_URL+paymentReminderPath(lang), alternates: { languages: alternates(l => BASE_URL+paymentReminderPath(l)) } }))
+  return [...staticRoutes, ...resultRoutes, ...blogRoutes, ...promptRoutes, ...directoryRoutes, ...adsRoutes, ...reminderRoutes]
 }
