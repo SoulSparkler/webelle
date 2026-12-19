@@ -14,6 +14,7 @@ export function Footer() {
           <a className="underline underline-offset-4" href="mailto:hello@webelle.store">Contact</a>
           <a className="underline underline-offset-4" href="/kits">Starter kits</a>
           <a className="underline underline-offset-4" href="/quiz">Business quiz</a>
+          <a className="underline underline-offset-4" href="/meta-ads">Meta Ads &amp; tracking</a>
           <a className="underline underline-offset-4" href="/use-cases">Use Cases</a>
           <a className="underline underline-offset-4" href="/tools/follow-up-generator">Free Tool</a>
           <a className="underline underline-offset-4" href="/newsletter">Newsletter</a>

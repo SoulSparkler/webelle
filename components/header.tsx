@@ -23,6 +23,7 @@ export function Header({ currentView, onPlan }: HeaderProps) {
   const navigationItems = [
     { label: "Agents & tools", href: "/#products", view: "products" },
     { label: "Services", href: "/#services", view: "services" },
+    { label: "Meta Ads", href: "/meta-ads", view: "meta-ads" },
     { label: "Use Cases", href: "/use-cases", view: "use-cases" },
     { label: "Free Tool", href: "/tools/follow-up-generator", view: "free-tool" },
     { label: "Agent demo", href: "/#demo", view: "demo" },
