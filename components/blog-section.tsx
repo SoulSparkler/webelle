@@ -19,7 +19,7 @@ export function BlogSection({ navigateTo }: { navigateTo: (view: ViewType) => vo
             Latest from the Blog
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Long-form guides built to answer the search terms your future customers are already typing in.
+            Practical guides to AI agents, customer enquiries and workflow automation for small businesses.
           </p>
         </div>
 

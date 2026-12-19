@@ -1,5 +1,6 @@
 import { getResultPath } from "@/lib/site"
 import type { BusinessType } from "@/lib/site"
+import { agencyBlogPosts } from "@/lib/agency-blog"
 
 export interface BlogLink {
   href: string
@@ -14,6 +15,9 @@ export interface BlogPost {
   excerpt: string
   category: string
   publishedAt: string
+  publishedAtISO?: string
+  locale?: "nl-NL" | "nl-BE" | "fr-FR" | "fr-BE"
+  translationKey?: string
   readingTime: string
   featured?: boolean
   businessType?: BusinessType
@@ -24,6 +28,7 @@ export interface BlogPost {
 }
 
 export const blogPosts: BlogPost[] = [
+  ...agencyBlogPosts,
   {
     slug: "start-business-at-40-no-experience",
     title: "How to Start a Business at 40 with No Experience (Step-by-Step, No Degree Needed)",
@@ -2206,4 +2211,14 @@ export function getRelatedBlogPosts(post: BlogPost) {
   return post.relatedSlugs
     .map((slug) => postsBySlug.get(slug))
     .filter((relatedPost): relatedPost is BlogPost => Boolean(relatedPost))
+}
+
+export function getBlogTranslations(post: BlogPost) {
+  return post.translationKey ? blogPosts.filter(p => p.translationKey === post.translationKey && p.locale) : []
+}
+
+export function blogLanguageAlternates(post: BlogPost): Record<string, string> | undefined {
+  const variants = getBlogTranslations(post)
+  if (variants.length < 2) return undefined
+  return Object.fromEntries(variants.map(p => [p.locale!, "https://webelle.store/blog/" + p.slug]))
 }
