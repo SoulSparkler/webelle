@@ -1,0 +1,92 @@
+{
+  "slug": "duplicate-booking-enquiry-triage",
+  "publishedAt": "2026-12-19",
+  "updatedAt": "2026-12-19",
+  "industry": "Clinics & Hospitality",
+  "problem": "Lead Tracking",
+  "regions": [
+    "NL",
+    "BE",
+    "FR"
+  ],
+  "timeSavedPerWeek": 0.5,
+  "estimatedSetupCostEur": 200,
+  "difficulty": "Easy",
+  "toolsUsed": [
+    "Shared inbox",
+    "Google Sheets"
+  ],
+  "relatedWebelleOffer": "lead-desk",
+  "en": {
+    "title": "Spot duplicate booking enquiries before you reply",
+    "metaDescription": "Flag duplicate booking enquiries in one shared list. Keep the final decision with your team.",
+    "summary": "One person asks about Saturday through the form, then emails. Your team sees one potential booking, not two.",
+    "localContext": "For small guesthouses in the Netherlands, Belgium and France, label each enquiry by language and keep arrival and departure dates separate.",
+    "theProblem": "When two people reply to separate copies of the same request, they can give different availability or double-count demand.",
+    "howTheWorkflowWorks": [
+      "Record the enquiry date, contact address, stay dates and channel in one shared list.",
+      "Flag an exact contact-and-date match as a possible duplicate. Keep different stays separate.",
+      "Give each open request one owner. Check the booking calendar before drafting a reply."
+    ],
+    "humanApprovalStep": "A team member decides whether records should be linked and sends the reply. Stop drafting if the stay is booked, declined or withdrawn.",
+    "exampleOutput": "Fictional example: form + email, 16–18 April, possible duplicate. Check availability and have one colleague reply.",
+    "faq": [
+      {
+        "question": "Does it merge enquiries automatically?",
+        "answer": "No. It flags matching records for review."
+      },
+      {
+        "question": "Can it reserve a room?",
+        "answer": "No. Check and update the booking calendar separately."
+      }
+    ]
+  },
+  "nl": {
+    "title": "Herken dubbele boekingsaanvragen vóór je antwoordt",
+    "metaDescription": "Markeer dubbele boekingsaanvragen in één gedeelde lijst. Je team beslist wat ermee gebeurt.",
+    "summary": "Een gast vraagt via het formulier naar zaterdag en stuurt daarna een mail. Je team ziet één mogelijke boeking, geen twee.",
+    "localContext": "Voor een B&B in Nederland of Vlaanderen: noteer de taal van de aanvraag en houd aankomst- en vertrekdatum apart.",
+    "theProblem": "Als twee collega’s afzonderlijk reageren, krijgt de gast soms twee verschillende antwoorden over de beschikbaarheid.",
+    "howTheWorkflowWorks": [
+      "Noteer ontvangstdatum, e-mailadres, verblijfsdata en kanaal in één gedeelde lijst.",
+      "Markeer dezelfde contactgegevens én verblijfsdata als mogelijk dubbel. Houd verschillende verblijven apart.",
+      "Wijs per open aanvraag één behandelaar aan. Controleer de boekingskalender vóór je een antwoord opstelt."
+    ],
+    "humanApprovalStep": "Een collega beslist of de aanvragen bij elkaar horen en verstuurt het antwoord. Stel geen nieuw antwoord op als de boeking rond is of de aanvraag is afgewezen of ingetrokken.",
+    "exampleOutput": "Fictief voorbeeld: formulier en mail, 16–18 april, mogelijk dubbel. Controleer de beschikbaarheid en laat één collega antwoorden.",
+    "faq": [
+      {
+        "question": "Worden aanvragen vanzelf samengevoegd?",
+        "answer": "Nee. Overeenkomsten worden gemarkeerd voor controle."
+      },
+      {
+        "question": "Kan dit een kamer vastleggen?",
+        "answer": "Nee. De boekingskalender blijft leidend."
+      }
+    ]
+  },
+  "fr": {
+    "title": "Repérer les demandes de réservation en double avant de répondre",
+    "metaDescription": "Repérez les demandes en double dans un tableau partagé. Votre équipe garde la main sur les réponses.",
+    "summary": "Un client remplit le formulaire puis envoie un e-mail. Pour votre équipe, c’est une seule demande, pas deux.",
+    "localContext": "Dans un gîte en France ou en Wallonie, ou une maison d’hôtes à Bruxelles, notez la langue de la demande et distinguez l’arrivée du départ.",
+    "theProblem": "Si deux collègues répondent séparément à la même demande, ils risquent d’annoncer des disponibilités différentes.",
+    "howTheWorkflowWorks": [
+      "Notez la date de réception, l’adresse e-mail, les dates de séjour et le canal dans un tableau partagé.",
+      "Signalez un doublon possible si l’adresse et les dates coïncident. Gardez une ligne par séjour distinct.",
+      "Attribuez chaque demande ouverte à une personne. Consultez le calendrier avant de rédiger la réponse."
+    ],
+    "humanApprovalStep": "Une personne décide de rapprocher ou non les demandes et envoie la réponse. Ne préparez pas de nouvelle réponse si la réservation est confirmée ou si la demande a été refusée ou retirée.",
+    "exampleOutput": "Exemple fictif : formulaire et e-mail, du 16 au 18 avril, doublon possible. Vérifier les disponibilités et confier la réponse à une seule personne.",
+    "faq": [
+      {
+        "question": "Les demandes sont-elles fusionnées automatiquement ?",
+        "answer": "Non. Les correspondances sont signalées pour vérification."
+      },
+      {
+        "question": "L’outil peut-il réserver une chambre ?",
+        "answer": "Non. Le calendrier de réservation reste la référence."
+      }
+    ]
+  }
+}
