@@ -169,7 +169,7 @@ Een fictief voorbeeld: iemand vraagt of je dakisolatie uitvoert in Antwerpen, ma
 
 ## Werkt dit naast Peppol?
 
-Je facturatieprogramma blijft de bron voor factuurreferenties en betaalstatus. Een status die zegt dat een e-factuur is afgeleverd, zegt niet automatisch dat ze betaald is. Laat een opvolgproces daarom eerst de administratie en de eventuele betaling controleren. De [praktijkcase voor openstaande facturen](/use-cases/nl/overdue-invoice-peppol-reminders) geeft een voorbeeld.
+Je facturatieprogramma blijft de bron voor factuurreferenties en betaalstatus. Een status die zegt dat een e-factuur is afgeleverd, zegt niet automatisch dat ze betaald is. Laat een opvolgproces daarom eerst de administratie en de eventuele betaling controleren. De [praktijkcase voor openstaande facturen](/use-cases/nl/overdue-invoice-peppol-reminders) geeft een voorbeeld. Voor één losse factuur kun je direct een [betalingsherinnering maken](/tools/betalingsherinnering).
 
 ## Test de automatisatie voor ze echt draait
 
@@ -225,7 +225,7 @@ Exemple fictif : un particulier demande si vous isolez des toitures à Namur, ma
 
 ## Est-ce compatible avec Peppol ?
 
-Votre logiciel de facturation reste la référence pour les numéros de facture et les paiements. La confirmation de réception d’une facture électronique ne signifie pas qu’elle a été réglée. Avant une relance, vérifiez l’état réel du règlement dans votre comptabilité. Consultez notre [cas pratique sur les factures impayées](/use-cases/fr/overdue-invoice-peppol-reminders).
+Votre logiciel de facturation reste la référence pour les numéros de facture et les paiements. La confirmation de réception d’une facture électronique ne signifie pas qu’elle a été réglée. Avant une relance, vérifiez l’état réel du règlement dans votre comptabilité. Consultez notre [cas pratique sur les factures impayées](/use-cases/fr/overdue-invoice-peppol-reminders). Pour une facture, essayez le [générateur de relance de facture impayée](/tools/relance-facture-impayee).
 
 ## Testez avant de mettre en service
 

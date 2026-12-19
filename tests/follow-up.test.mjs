@@ -22,3 +22,18 @@ test('tracker dates and spreadsheet formula injection safety',()=>{
  assert.equal(trackerRow({...base,days:'22'},now).split('\t').at(-1),'')
  assert.equal(trackerRow({...base,client:'=SUM(1,2)'},now).split('\t')[0],"'=SUM(1,2)")
 })
+
+test('localized invoice landing pages have stable distinct paths and matching editorial copy', async()=>{
+ const {paymentReminderSlugs,paymentReminderLanguage,paymentReminderPath,paymentReminderCopy}=await import('../lib/payment-reminder.ts')
+ assert.deepEqual(paymentReminderSlugs,{en:'payment-reminder',nl:'betalingsherinnering',fr:'relance-facture-impayee'})
+ const paths=['en','nl','fr'].map(lang=>{
+  const copy=paymentReminderCopy[lang]
+  assert.equal(paymentReminderLanguage(paymentReminderSlugs[lang]),lang)
+  assert.ok(copy.title&&copy.description&&copy.exampleBody&&copy.mailSubject&&copy.invoiceAsk)
+  assert.ok(copy.faq.length>=3&&copy.steps.length>=3)
+  return paymentReminderPath(lang)
+ })
+ assert.equal(new Set(paths).size,3)
+ assert.equal(paymentReminderLanguage('unknown'),undefined)
+ assert.deepEqual(paths,['/tools/payment-reminder','/tools/betalingsherinnering','/tools/relance-facture-impayee'])
+})

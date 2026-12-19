@@ -21,7 +21,7 @@ export function generate(input:Inputs,now=new Date()):Message[] {
  const day=q?[3,7,14]:[1,7,14]
  let subjects:string[], bodies:string[], shorts:string[], greeting:string, closing:string
  if(l==='nl'){
-  const you=formal?'u':'je',your=formal?'uw':'je',poss=style==='nl-BE'?'dossier':'aanvraag'
+  const you=formal?'u':'je',your=formal?'uw':'je',want=formal?'Wilt u':'Wil je',poss=style==='nl-BE'?'dossier':'aanvraag'
   greeting=(formal?'Beste':style==='nl-BE'?'Dag':'Hoi')+(client?' '+client:'')+','
   closing=formal?'Met vriendelijke groet,':style==='nl-BE'?'Vriendelijke groeten,':'Groet,'
   const item=(q?'offerte':'factuur')+ref+(project?' voor '+project:'')+cost
@@ -29,13 +29,13 @@ export function generate(input:Inputs,now=new Date()):Message[] {
   bodies=q?[
    'Ik wilde even vragen of '+you+' mijn '+item+' goed '+(formal?'heeft':'hebt')+' ontvangen. Zijn er vragen? Ik licht de offerte graag toe.',
    'Ik kom nog even terug op mijn '+item+'. Als '+your+' wensen of budget veranderd zijn, kunnen we bekijken of een andere aanpak of uitvoering in fases beter past. Laat gerust weten wat '+you+' nodig '+(formal?'heeft':'hebt')+'.',
-   'Ik wilde nog één keer informeren naar de '+item+'. Wil '+you+' ermee verder, of kan ik de '+poss+' voorlopig afsluiten? Geen probleem als het nu niet uitkomt.'
+   'Ik wilde nog één keer informeren naar de '+item+'. '+want+' ermee verder, of kan ik de '+poss+' voorlopig afsluiten? Geen probleem als het nu niet uitkomt.'
   ]:[
-   'Volgens mijn administratie staat de '+item+' nog open. De afgesproken vervaldatum was '+due+'. Misschien is de betaling aan '+your+' aandacht ontsnapt. Wil '+you+' dit even nakijken? Als de betaling al onderweg is, bedankt!',
-   'Ik heb nog geen betaling ontvangen voor de '+item+', vervallen op '+due+'. Wil '+you+' laten weten wanneer het bedrag wordt overgemaakt? Als er iets niet klopt of als '+you+' een kopie nodig '+(formal?'heeft':'hebt')+', hoor ik het graag.',
-   'De '+item+' met vervaldatum '+due+' staat volgens mijn administratie nog open. Wil '+you+' uiterlijk '+finalDate+' betalen of contact opnemen om een oplossing af te spreken? Bij uitblijven van een reactie bekijk ik welke vervolgstap passend is.'
+   'Volgens mijn administratie staat de '+item+' nog open. De afgesproken vervaldatum was '+due+'. Misschien is de betaling aan '+your+' aandacht ontsnapt. '+want+' dit even nakijken? Als de betaling al onderweg is, bedankt!',
+   'Ik heb nog geen betaling ontvangen voor de '+item+', vervallen op '+due+'. '+want+' laten weten wanneer het bedrag wordt overgemaakt? Als er iets niet klopt of als '+you+' een kopie nodig '+(formal?'heeft':'hebt')+', hoor ik het graag.',
+   'De '+item+' met vervaldatum '+due+' staat volgens mijn administratie nog open. '+want+' uiterlijk '+finalDate+' betalen of contact opnemen om een oplossing af te spreken? Bij uitblijven van een reactie bekijk ik welke vervolgstap passend is.'
   ]
-  shorts=q?['Is mijn '+item+' aangekomen? Ik beantwoord graag vragen.','Zullen we de '+item+' nog eens bekijken of aanpassen?','Wil '+you+' verder met de '+item+', of zal ik het dossier sluiten?']:['Wil '+you+' de openstaande '+item+' nakijken?','Wanneer kan ik de betaling van de '+item+' verwachten?','Wil '+you+' de '+item+' uiterlijk '+finalDate+' regelen of contact opnemen?']
+  shorts=q?['Is mijn '+item+' aangekomen? Ik beantwoord graag vragen.','Zullen we de '+item+' nog eens bekijken of aanpassen?',want+' verder met de '+item+', of zal ik het dossier sluiten?']:[want+' de openstaande '+item+' nakijken?','Wanneer kan ik de betaling van de '+item+' verwachten?',want+' de '+item+' uiterlijk '+finalDate+' regelen of contact opnemen?']
  } else if(l==='fr'){
   const you=formal?'vous':'tu',your=formal?'votre':'ton'
   const item=(q?'devis':'facture')+ref+(project?' pour '+project:'')+cost
