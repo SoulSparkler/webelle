@@ -1,0 +1,95 @@
+{
+  "slug": "draft-only-inbox-copilot-faqs",
+  "publishedAt": "2026-12-19",
+  "updatedAt": "2026-12-19",
+  "industry": "E-commerce & Retail",
+  "problem": "Inbox Overload",
+  "regions": [
+    "NL",
+    "BE",
+    "FR"
+  ],
+  "timeSavedPerWeek": 3,
+  "estimatedSetupCostEur": 200,
+  "difficulty": "Medium",
+  "toolsUsed": [
+    "Email drafts",
+    "Approved FAQ document"
+  ],
+  "relatedWebelleOffer": "inbox-copilot",
+  "en": {
+    "title": "Draft answers to five repeated customer questions",
+    "metaDescription": "An inbox workflow that drafts replies from five approved FAQs without sending messages automatically.",
+    "summary": "Start with opening hours, delivery, returns, booking and availability; draft only from answers you have approved.",
+    "localContext": "A small NL or Belgian webshop and French local business can maintain FAQs in the language of their customers. A clinic must keep patient information out of unapproved tools.",
+    "theProblem": "Repeating the same answers interrupts focused work and creates inconsistent promises.",
+    "howTheWorkflowWorks": [
+      "Collect five common questions and write one approved answer per topic.",
+      "Classify incoming mail against those topics; send uncertain cases to manual review.",
+      "Prepare a reply using only the FAQ and the customer’s question. Do not invent dates, stock or prices.",
+      "Check and approve each email; update the FAQ when an answer changes."
+    ],
+    "humanApprovalStep": "Only the owner sends the draft. Sensitive requests, complaints and unclear questions go to a person.",
+    "exampleOutput": "Hi Sophie, thanks for checking! You can collect your order during our opening hours. Please reply before making a special trip so we can confirm it is ready.",
+    "faq": [
+      {
+        "question": "Does the assistant send emails?",
+        "answer": "No, it prepares drafts only."
+      },
+      {
+        "question": "Can it answer medical questions?",
+        "answer": "No. Keep sensitive information out of this workflow and refer medical requests to qualified staff."
+      }
+    ]
+  },
+  "nl": {
+    "title": "Vijf terugkerende klantvragen sneller beantwoorden",
+    "metaDescription": "Laat conceptantwoorden maken op basis van vijf goedgekeurde veelgestelde vragen, zonder automatisch te mailen.",
+    "summary": "Begin met openingstijden, levering, retour, afspraken en beschikbaarheid. Laat alleen concepten maken vanuit je eigen antwoorden.",
+    "localContext": "Een kleine webshop in Nederland of Vlaanderen en een Franse zaak kunnen hun FAQ in de taal van de klant bijhouden. Gebruik geen patiëntgegevens in niet-goedgekeurde tools.",
+    "theProblem": "Steeds dezelfde vragen beantwoorden onderbreekt je werk en leidt al snel tot verschillende toezeggingen.",
+    "howTheWorkflowWorks": [
+      "Verzamel vijf terugkerende vragen en schrijf per onderwerp een goedgekeurd antwoord.",
+      "Koppel binnenkomende mails aan een onderwerp; zet twijfelgevallen apart.",
+      "Maak een concept met uitsluitend de vraag en de FAQ. Verzin geen datums, voorraad of prijzen.",
+      "Lees elke mail na, verstuur zelf en pas de FAQ aan wanneer iets verandert."
+    ],
+    "humanApprovalStep": "Alleen jij verstuurt het concept. Gevoelige vragen, klachten en twijfelgevallen gaan naar een medewerker.",
+    "exampleOutput": "Hoi Sophie, je kunt je bestelling tijdens onze openingstijden ophalen. Laat even weten wanneer je langskomt, dan kunnen we bevestigen dat ze klaarstaat.",
+    "faq": [
+      {
+        "question": "Verstuurt de assistent zelf mails?",
+        "answer": "Nee, hij maakt alleen concepten."
+      },
+      {
+        "question": "Kan dit medische vragen beantwoorden?",
+        "answer": "Nee. Houd gevoelige gegevens buiten deze workflow en verwijs medische vragen naar bevoegd personeel."
+      }
+    ]
+  },
+  "fr": {
+    "title": "Répondre plus vite aux cinq questions récurrentes",
+    "metaDescription": "Préparez des brouillons de réponse à partir de cinq FAQ validées, sans envoi automatique.",
+    "summary": "Commencez par les horaires, la livraison, les retours, les rendez-vous et les disponibilités.",
+    "localContext": "Une petite boutique en ligne belge ou néerlandaise et un commerce français peuvent tenir une FAQ dans la langue du client. Un cabinet doit exclure les données de santé des outils non autorisés.",
+    "theProblem": "Répondre sans cesse aux mêmes questions coupe la concentration et risque de créer des promesses contradictoires.",
+    "howTheWorkflowWorks": [
+      "Recensez cinq questions fréquentes et rédigez une réponse validée par sujet.",
+      "Classez les mails entrants par sujet, en isolant ceux qui restent ambigus.",
+      "Préparez un brouillon à partir de la FAQ et de la question, sans inventer de prix, de date ni de stock.",
+      "Relisez et envoyez chaque réponse vous-même ; actualisez la FAQ dès qu’une information change."
+    ],
+    "humanApprovalStep": "Vous seul validez l’envoi. Les demandes sensibles, les réclamations et les questions ambiguës sont traitées par une personne.",
+    "exampleOutput": "Bonjour Sophie, vous pouvez retirer votre commande pendant nos horaires d’ouverture. Prévenez-nous avant de vous déplacer pour que nous puissions confirmer qu’elle est prête.",
+    "faq": [
+      {
+        "question": "Les mails partent-ils automatiquement ?",
+        "answer": "Non, seuls des brouillons sont préparés."
+      },
+      {
+        "question": "Et les demandes médicales ?",
+        "answer": "Elles doivent être orientées vers le personnel compétent, sans données sensibles dans ce workflow."
+      }
+    ]
+  }
+}

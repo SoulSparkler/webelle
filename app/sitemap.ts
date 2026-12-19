@@ -1,5 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { blogPosts } from '@/lib/blog'
+import { getUseCases } from '@/lib/use-cases'
+import { languages, casePath, toolPath, alternates } from '@/lib/use-cases-types'
 import { promptCatalog } from '@/lib/prompts'
 
 const BASE_URL = 'https://webelle.store'
@@ -35,5 +37,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }))
 
-  return [...staticRoutes, ...resultRoutes, ...blogRoutes, ...promptRoutes]
+  const directoryRoutes: MetadataRoute.Sitemap = [
+    {url: BASE_URL+'/use-cases'},
+    ...languages.map(lang=>({url:BASE_URL+casePath(lang),alternates:{languages:alternates(l=>BASE_URL+casePath(l))}})),
+    ...getUseCases().flatMap(c=>languages.map(lang=>({url:BASE_URL+casePath(lang,c.slug),lastModified:c.updatedAt,alternates:{languages:alternates(l=>BASE_URL+casePath(l,c.slug))}}))),
+    {url:BASE_URL+'/tools/follow-up-generator'},
+    ...languages.map(lang=>({url:BASE_URL+toolPath(lang),alternates:{languages:alternates(l=>BASE_URL+toolPath(l))}})),
+  ]
+  return [...staticRoutes, ...resultRoutes, ...blogRoutes, ...promptRoutes, ...directoryRoutes]
 }

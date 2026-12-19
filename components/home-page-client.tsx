@@ -279,7 +279,7 @@ export function HomePageClient() {
           <p className="mt-5 text-lg max-w-2xl">Start with one repeatable job. We build a working solution around your tools and confirm the scope, setup fee and ongoing costs before you commit.</p>
           <div className="mt-9 grid lg:grid-cols-3 gap-5">
             {packages.map(({ name, type, color, icon: Icon, description, includes, outcome, scope }) => (
-              <article key={name} className={color + " flex flex-col rounded-3xl border-2 border-black p-6 sm:p-8"}>
+              <article key={name} id={name.toLowerCase().replaceAll(" ", "-")} className={color + " scroll-mt-24 flex flex-col rounded-3xl border-2 border-black p-6 sm:p-8"}>
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-bold uppercase tracking-wider text-xs">{type}</span>
                   <Icon aria-hidden="true" size={32} strokeWidth={1.7} />

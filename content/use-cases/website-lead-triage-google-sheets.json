@@ -1,0 +1,96 @@
+{
+  "slug": "website-lead-triage-google-sheets",
+  "publishedAt": "2026-12-19",
+  "updatedAt": "2026-12-19",
+  "industry": "Agencies & B2B",
+  "problem": "Lead Tracking",
+  "regions": [
+    "NL",
+    "BE",
+    "FR"
+  ],
+  "timeSavedPerWeek": 2,
+  "estimatedSetupCostEur": 180,
+  "difficulty": "Medium",
+  "toolsUsed": [
+    "Website form",
+    "Google Sheets",
+    "Email drafts"
+  ],
+  "relatedWebelleOffer": "lead-desk",
+  "en": {
+    "title": "Turn website enquiries into a Google Sheets lead desk",
+    "metaDescription": "Route website enquiries into a shared spreadsheet and prepare a reply draft without a complex CRM.",
+    "summary": "Give every incoming enquiry an owner, status and next action so it cannot disappear in an inbox.",
+    "localContext": "Use NL/BE/FR language preferences, collect only necessary business-contact details, and restrict spreadsheet access.",
+    "theProblem": "A contact form creates an email but not a follow-up task. The team forgets who is responsible.",
+    "howTheWorkflowWorks": [
+      "Collect name, contact, requested service and preferred language on your form.",
+      "Write each submission to a restricted Sheet with timestamp and unique ID; deduplicate repeated submissions.",
+      "Tag by service and missing information, then prepare a reply draft and suggested next action.",
+      "Assign a person to review, respond and update the status; archive according to your retention policy."
+    ],
+    "humanApprovalStep": "A person checks the enquiry and draft. Never automatically reject a lead or promise an appointment.",
+    "exampleOutput": "Hi Marc, thanks for asking about a website. Could you share your current URL and the main action visitors should take? We can then suggest a suitable scope.",
+    "faq": [
+      {
+        "question": "Do we need a CRM?",
+        "answer": "Not for a small volume: a shared Sheet with owners and statuses can be enough."
+      },
+      {
+        "question": "What about privacy?",
+        "answer": "Limit access, avoid unnecessary information, and set a retention period."
+      }
+    ]
+  },
+  "nl": {
+    "title": "Websiteaanvragen overzichtelijk maken in Google Sheets",
+    "metaDescription": "Zet aanvragen uit je websiteformulier in een gedeelde spreadsheet en maak conceptantwoorden, zonder uitgebreid CRM.",
+    "summary": "Geef elke aanvraag een verantwoordelijke, een status en een volgende stap. Zo raakt niemand zoek in de inbox.",
+    "localContext": "Vraag bij Nederlandse, Belgische en Franse klanten naar hun voorkeurstaal. Verzamel alleen nodige contactgegevens en beperk de toegang.",
+    "theProblem": "Een contactformulier levert een mail op, maar geen opvolgtaak. Wie zou er ook alweer antwoorden?",
+    "howTheWorkflowWorks": [
+      "Vraag naam, contactgegevens, gewenste dienst en voorkeurstaal in je formulier.",
+      "Schrijf elke inzending naar een afgeschermde Sheet met tijdstip en unieke ID; voorkom dubbels.",
+      "Label op dienst en ontbrekende informatie en maak een conceptantwoord met een voorgestelde volgende stap.",
+      "Wijs een verantwoordelijke toe die het antwoord naleest en de status bijwerkt; ruim gegevens op volgens je bewaarbeleid."
+    ],
+    "humanApprovalStep": "Iemand controleert de aanvraag en het concept. Wijs niemand automatisch af en beloof geen afspraak zonder controle.",
+    "exampleOutput": "Hoi Marc, bedankt voor je aanvraag voor een website. Heb je al een website en wat moeten bezoekers er vooral kunnen doen? Dan kunnen we gericht meedenken.",
+    "faq": [
+      {
+        "question": "Hebben we een CRM nodig?",
+        "answer": "Bij weinig aanvragen is een gedeelde Sheet met verantwoordelijken en statussen vaak genoeg."
+      },
+      {
+        "question": "Hoe zit het met privacy?",
+        "answer": "Beperk de toegang, vraag niet meer dan nodig en stel een bewaartermijn vast."
+      }
+    ]
+  },
+  "fr": {
+    "title": "Centraliser les demandes web dans Google Sheets",
+    "metaDescription": "Classez les demandes de votre site dans un tableau partagé et préparez une réponse sans CRM complexe.",
+    "summary": "Attribuez à chaque demande un responsable, un statut et une prochaine action pour éviter les oublis.",
+    "localContext": "Pour les clients français, belges et néerlandais, demandez la langue souhaitée et limitez les coordonnées aux informations nécessaires.",
+    "theProblem": "Le formulaire de contact génère un mail, mais pas de suivi. On ne sait plus qui devait répondre.",
+    "howTheWorkflowWorks": [
+      "Demandez le nom, les coordonnées, le service souhaité et la langue préférée.",
+      "Ajoutez chaque demande à un tableau à accès restreint, avec date et identifiant unique ; éliminez les doublons.",
+      "Classez par service et informations manquantes, puis préparez un brouillon et une prochaine action.",
+      "Désignez une personne pour relire, répondre et mettre à jour le statut ; appliquez votre durée de conservation."
+    ],
+    "humanApprovalStep": "Une personne vérifie la demande et le brouillon. Ne refusez pas automatiquement un prospect et ne promettez pas de rendez-vous sans validation.",
+    "exampleOutput": "Bonjour Marc, merci pour votre demande de site internet. Avez-vous déjà un site et quelle action souhaitez-vous que vos visiteurs réalisent ? Nous pourrons mieux cadrer votre projet.",
+    "faq": [
+      {
+        "question": "Faut-il un CRM ?",
+        "answer": "Pour un faible volume, un tableau partagé avec responsables et statuts peut suffire."
+      },
+      {
+        "question": "Comment protéger les données ?",
+        "answer": "Limitez les accès et les informations collectées, et fixez une durée de conservation."
+      }
+    ]
+  }
+}
