@@ -1,0 +1,96 @@
+{
+  "slug": "repeatable-admin-workflows-solo-consultants",
+  "publishedAt": "2026-12-19",
+  "updatedAt": "2026-12-19",
+  "industry": "Freelancers & Consultants",
+  "problem": "Admin & Proposals",
+  "regions": [
+    "NL",
+    "BE",
+    "FR"
+  ],
+  "timeSavedPerWeek": 3,
+  "estimatedSetupCostEur": 250,
+  "difficulty": "Medium",
+  "toolsUsed": [
+    "Document templates",
+    "Calendar",
+    "Spreadsheet"
+  ],
+  "relatedWebelleOffer": "workflow-automation",
+  "en": {
+    "title": "Turn scattered AI prompts into weekly admin workflows",
+    "metaDescription": "Create a repeatable routine for proposals, meeting follow-ups and quarterly VAT document preparation.",
+    "summary": "Use reusable templates and checklists instead of starting from a blank chat each week.",
+    "localContext": "Dutch and Belgian independent professionals and French indépendants can use local BTW/TVA document labels; their accountant remains responsible for advice and filings.",
+    "theProblem": "One-off prompts work once, but next week the context is lost and the outputs differ.",
+    "howTheWorkflowWorks": [
+      "Choose three recurring tasks: proposal preparation, meeting follow-up and quarterly document sorting.",
+      "Create a checklist and approved template for each task with inputs, outputs and missing-data flags.",
+      "Set calendar reminders; populate templates from verified notes and organize invoices by period.",
+      "Review all documents, assign next actions and hand the tax preparation folder to your accountant."
+    ],
+    "humanApprovalStep": "Check prices, obligations and dates yourself. Do not send proposals or submit tax returns automatically.",
+    "exampleOutput": "Meeting follow-up: Sophie to send the logo on Monday; consultant to prepare a draft scope after reviewing the brief. Budget: not yet agreed.",
+    "faq": [
+      {
+        "question": "Must I use an AI API?",
+        "answer": "No. Templates, rules and a checklist work without an AI service."
+      },
+      {
+        "question": "Can it file VAT returns?",
+        "answer": "No. It organizes source documents for review by you and your accountant."
+      }
+    ]
+  },
+  "nl": {
+    "title": "Van losse AI-prompts naar vaste administratieroutines",
+    "metaDescription": "Maak een vaste werkwijze voor voorstellen, gespreksverslagen en het verzamelen van je btw-documenten per kwartaal.",
+    "summary": "Gebruik herbruikbare sjablonen en checklists in plaats van elke week opnieuw een chat te beginnen.",
+    "localContext": "Nederlandse zzp’ers, Belgische zelfstandigen en Franse indépendants gebruiken hun eigen btw- of TVA-benamingen. Stem fiscale vragen af met je boekhouder.",
+    "theProblem": "Een losse prompt helpt vandaag, maar volgende week ontbreekt de context en ziet het resultaat er anders uit.",
+    "howTheWorkflowWorks": [
+      "Kies drie terugkerende taken: voorstellen voorbereiden, gesprekken opvolgen en kwartaalstukken verzamelen.",
+      "Maak per taak een checklist en een goedgekeurd sjabloon met invoer, uitvoer en ontbrekende gegevens.",
+      "Plan herinneringen; vul sjablonen met gecontroleerde notities en sorteer facturen op periode.",
+      "Controleer documenten, noteer vervolgacties en geef de btw-map aan je boekhouder."
+    ],
+    "humanApprovalStep": "Controleer zelf bedragen, verplichtingen en datums. Verstuur geen voorstellen en dien geen aangiften automatisch in.",
+    "exampleOutput": "Gesprek met Sophie: zij stuurt maandag het logo; ik maak na ontvangst een conceptvoorstel. Budget: nog niet afgesproken.",
+    "faq": [
+      {
+        "question": "Heb ik een betaalde AI-API nodig?",
+        "answer": "Nee, met sjablonen, regels en een checklist kom je al een heel eind."
+      },
+      {
+        "question": "Kan het mijn btw-aangifte indienen?",
+        "answer": "Nee, het verzamelt documenten voor controle door jou en je boekhouder."
+      }
+    ]
+  },
+  "fr": {
+    "title": "Structurer son administratif avec des routines hebdomadaires",
+    "metaDescription": "Des modèles réutilisables pour les propositions, les comptes rendus et la préparation des pièces de TVA.",
+    "summary": "Remplacez les demandes ponctuelles à un assistant IA par des modèles et des listes de contrôle réutilisables.",
+    "localContext": "Les indépendants français, belges et néerlandais adaptent les libellés de TVA/BTW à leur comptabilité. Le conseil fiscal et les déclarations restent à vérifier avec leur comptable.",
+    "theProblem": "Une consigne ponctuelle fonctionne une fois, mais la semaine suivante le contexte manque et le résultat change.",
+    "howTheWorkflowWorks": [
+      "Choisissez trois tâches récurrentes : préparer les propositions, suivre les réunions et rassembler les pièces du trimestre.",
+      "Créez une liste de contrôle et un modèle validé par tâche, avec les données nécessaires et les informations manquantes.",
+      "Programmez des rappels ; remplissez les modèles avec des notes vérifiées et classez les factures par période.",
+      "Relisez les documents, attribuez les actions et transmettez le dossier de TVA à votre comptable."
+    ],
+    "humanApprovalStep": "Vérifiez les tarifs, engagements et dates. N’envoyez aucune proposition et ne déposez aucune déclaration automatiquement.",
+    "exampleOutput": "Suite à la réunion : Sophie envoie le logo lundi ; je prépare ensuite un projet de périmètre. Budget : encore à confirmer.",
+    "faq": [
+      {
+        "question": "Faut-il une API IA payante ?",
+        "answer": "Non, les modèles, règles et listes de contrôle fonctionnent sans API."
+      },
+      {
+        "question": "Cela déclare-t-il la TVA ?",
+        "answer": "Non, les pièces sont organisées pour votre contrôle et celui de votre comptable."
+      }
+    ]
+  }
+}

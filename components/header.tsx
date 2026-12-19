@@ -23,13 +23,15 @@ export function Header({ currentView, onPlan }: HeaderProps) {
   const navigationItems = [
     { label: "Agents & tools", href: "/#products", view: "products" },
     { label: "Services", href: "/#services", view: "services" },
+    { label: "Use Cases", href: "/use-cases", view: "use-cases" },
+    { label: "Free Tool", href: "/tools/follow-up-generator", view: "free-tool" },
     { label: "Agent demo", href: "/#demo", view: "demo" },
     ...(currentView === "home" ? kitNavigation.filter(item => item.view === "blog") : kitNavigation.filter(item => item.view === currentView || item.view === "blog")),
     { label: "Request a quote", href: "/#brief", view: "brief" },
   ]
 
   const navClassName = (view: string) =>
-    `px-4 py-2 rounded-full border text-sm font-medium transition-all hover:bg-primary hover:text-primary-foreground ${
+    `px-3 py-2 rounded-full border text-sm font-medium transition-all hover:bg-primary hover:text-primary-foreground ${
       view === "brief" || currentView === view ? "bg-primary text-primary-foreground" : "border-primary/30 hover:border-primary"
     }`
 
@@ -43,7 +45,7 @@ export function Header({ currentView, onPlan }: HeaderProps) {
           WebElle
         </Link>
 
-        <div className="hidden lg:flex items-center gap-3">
+        <div className="hidden xl:flex items-center gap-2">
           {navigationItems.map((item) => (
             <Link key={item.view} href={item.href} className={navClassName(item.view)} onClick={item.view === "brief" ? onPlan : undefined}>
               {item.label}
@@ -51,7 +53,7 @@ export function Header({ currentView, onPlan }: HeaderProps) {
           ))}
         </div>
 
-        <button aria-expanded={mobileOpen} className="lg:hidden p-2" onClick={() => setMobileOpen((open) => !open)} aria-label="Toggle menu">
+        <button aria-expanded={mobileOpen} className="xl:hidden p-2" onClick={() => setMobileOpen((open) => !open)} aria-label="Toggle menu">
           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
           </svg>
@@ -59,7 +61,7 @@ export function Header({ currentView, onPlan }: HeaderProps) {
       </nav>
 
       {mobileOpen && (
-        <div className="lg:hidden border-t border-border bg-background">
+        <div className="xl:hidden border-t border-border bg-background">
           <div className="px-4 py-4 flex flex-col gap-3">
             {navigationItems.map((item) => (
               <Link

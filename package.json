@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "eslint .",
     "test:intake": "node --disable-warning=ExperimentalWarning --test tests/intake.test.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "validate:use-cases": "node scripts/validate-use-cases.mjs",
+    "test:follow-up": "node --disable-warning=ExperimentalWarning --test tests/follow-up.test.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.1",

@@ -1,28 +1,15 @@
 "use client"
 
-import { useRouter } from "next/navigation"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
-import { NewsletterView } from "@/components/newsletter-view"
-import { getViewPath } from "@/lib/site"
-import type { ViewType } from "@/lib/site"
+import { NewsletterBox } from "@/components/newsletter-box"
 
 export default function NewsletterPage() {
-  const router = useRouter()
-
-  const navigateTo = (view: ViewType) => {
-    if (view === "result") {
-      return
-    }
-
-    router.push(getViewPath(view))
-  }
-
   return (
     <div className="min-h-screen bg-background">
       <Header currentView="newsletter" />
       <main>
-        <NewsletterView navigateTo={navigateTo} />
+        <div className="max-w-3xl mx-auto pt-28 pb-16 px-5"><NewsletterBox lang="en" /></div>
       </main>
       <Footer />
     </div>

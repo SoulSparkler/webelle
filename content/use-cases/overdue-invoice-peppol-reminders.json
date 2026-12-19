@@ -1,0 +1,96 @@
+{
+  "slug": "overdue-invoice-peppol-reminders",
+  "publishedAt": "2026-12-19",
+  "updatedAt": "2026-12-19",
+  "industry": "Freelancers & Consultants",
+  "problem": "Unpaid Invoices",
+  "regions": [
+    "NL",
+    "BE",
+    "FR"
+  ],
+  "timeSavedPerWeek": 1.5,
+  "estimatedSetupCostEur": 120,
+  "difficulty": "Easy",
+  "toolsUsed": [
+    "Accounting export",
+    "Spreadsheet",
+    "Email"
+  ],
+  "relatedWebelleOffer": "custom-tools",
+  "en": {
+    "title": "Prepare polite overdue invoice reminders",
+    "metaDescription": "Track unpaid invoices and prepare reminders using your accounting export, including Peppol invoices where applicable.",
+    "summary": "Use payment status and due dates from your books to draft clear, courteous reminders.",
+    "localContext": "Dutch zzp owners, Belgian independents and SRLs using Peppol, and French micro-entrepreneurs should use their own invoicing system and check applicable rules with their accountant.",
+    "theProblem": "Checking payments and rewriting reminders takes time; a mistaken reminder can damage a good relationship.",
+    "howTheWorkflowWorks": [
+      "Export open invoices including reference, due date, balance and delivery status.",
+      "Reconcile recent bank payments and any disputed invoices. An e-invoice delivery receipt does not prove payment.",
+      "Prepare a gentle reminder, a firmer reminder and a final request for contact based on your agreed terms.",
+      "Record replies, payment plans and payments; stop reminders when resolved."
+    ],
+    "humanApprovalStep": "Verify the balance and actual due date before approving. Escalation, fees and formal legal notices require a separate check.",
+    "exampleOutput": "Hello Marc, invoice 88 for €450 appears unpaid in our records. Could you check whether payment has been arranged? Please let me know if you need a copy.",
+    "faq": [
+      {
+        "question": "Can I use a Peppol invoice?",
+        "answer": "Yes, use the reference and status from your invoicing software; the workflow does not replace electronic invoicing."
+      },
+      {
+        "question": "Does it calculate penalties?",
+        "answer": "No. It drafts ordinary reminders; check local requirements before adding fees or formal notices."
+      }
+    ]
+  },
+  "nl": {
+    "title": "Openstaande facturen vriendelijk herinneren",
+    "metaDescription": "Maak betalingsherinneringen op basis van je boekhouding, ook voor facturen die via Peppol zijn verstuurd.",
+    "summary": "Gebruik vervaldatums en de betaalstatus uit je boekhouding om heldere betalingsherinneringen voor te bereiden.",
+    "localContext": "Voor Nederlandse zzp’ers, Vlaamse zelfstandigen en Belgische vennootschappen met Peppol, en Franse micro-ondernemers: blijf werken vanuit je eigen facturatiesysteem.",
+    "theProblem": "Telkens betalingen nalopen en nieuwe mails schrijven kost tijd. Een onterechte herinnering schaadt het vertrouwen.",
+    "howTheWorkflowWorks": [
+      "Exporteer openstaande facturen met referentie, vervaldatum, saldo en afleverstatus.",
+      "Controleer bankbetalingen en betwiste facturen. Een ontvangstbevestiging van een e-factuur is geen betaalbewijs.",
+      "Maak een vriendelijke, een duidelijke en een laatste herinnering op basis van de afgesproken betaaltermijn.",
+      "Noteer reacties, betaalafspraken en betalingen; stop de herinneringen zodra het geregeld is."
+    ],
+    "humanApprovalStep": "Controleer zelf het saldo en de vervaldatum. Laat kosten, aanmaningen en juridische vervolgstappen apart beoordelen.",
+    "exampleOutput": "Beste Marc, volgens mijn administratie staat factuur 88 van € 450 nog open. Wilt u nakijken of de betaling is ingepland? Ik stuur gerust een kopie.",
+    "faq": [
+      {
+        "question": "Werkt dit met Peppol?",
+        "answer": "Ja, gebruik de referentie en status uit je facturatiesoftware. Het vervangt e-facturatie niet."
+      },
+      {
+        "question": "Rekent het kosten of rente uit?",
+        "answer": "Nee, het maakt gewone herinneringen. Controleer eerst welke regels gelden voordat je kosten toevoegt."
+      }
+    ]
+  },
+  "fr": {
+    "title": "Préparer des relances de factures impayées",
+    "metaDescription": "Préparez vos relances à partir des échéances et des soldes de votre logiciel de facturation, y compris via Peppol.",
+    "summary": "À partir de votre comptabilité, préparez des rappels de paiement clairs et courtois.",
+    "localContext": "Les indépendants et SRL belges utilisant Peppol, les micro-entrepreneurs français et les indépendants néerlandais conservent leur logiciel de facturation habituel.",
+    "theProblem": "Vérifier les règlements et réécrire les relances prend du temps. Une relance erronée peut abîmer la relation client.",
+    "howTheWorkflowWorks": [
+      "Exportez les factures ouvertes avec leur référence, échéance, solde et statut de transmission.",
+      "Rapprochez les paiements récents et les litiges. La réception d’une facture électronique ne prouve pas son règlement.",
+      "Préparez un rappel aimable, un rappel plus ferme puis une dernière demande de contact selon les conditions convenues.",
+      "Notez les réponses, échéanciers et règlements, puis arrêtez les relances lorsque le dossier est réglé."
+    ],
+    "humanApprovalStep": "Vérifiez vous-même le solde et l’échéance. Les frais, mises en demeure et suites juridiques nécessitent une vérification distincte.",
+    "exampleOutput": "Bonjour Marc, sauf erreur de ma part, la facture 88 de 450 € reste à régler. Pourriez-vous vérifier si le paiement est prévu ? Je peux vous transmettre une copie.",
+    "faq": [
+      {
+        "question": "Cela fonctionne-t-il avec Peppol ?",
+        "answer": "Oui, à partir de la référence et du statut de votre logiciel. Le suivi ne remplace pas la facturation électronique."
+      },
+      {
+        "question": "Les pénalités sont-elles calculées ?",
+        "answer": "Non. Vérifiez les règles applicables avant d’ajouter des frais ou une mise en demeure."
+      }
+    ]
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "localized": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "metaDescription": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "localContext": {
+          "type": "string",
+          "minLength": 1
+        },
+        "theProblem": {
+          "type": "string",
+          "minLength": 1
+        },
+        "howTheWorkflowWorks": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "humanApprovalStep": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exampleOutput": {
+          "type": "string",
+          "minLength": 1
+        },
+        "faq": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "question": {
+                "type": "string",
+                "minLength": 1
+              },
+              "answer": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "question",
+              "answer"
+            ]
+          }
+        }
+      },
+      "required": [
+        "title",
+        "metaDescription",
+        "summary",
+        "localContext",
+        "theProblem",
+        "howTheWorkflowWorks",
+        "humanApprovalStep",
+        "exampleOutput",
+        "faq"
+      ]
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "slug": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "publishedAt": {
+      "type": "string",
+      "minLength": 1,
+      "format": "date"
+    },
+    "updatedAt": {
+      "type": "string",
+      "minLength": 1,
+      "format": "date"
+    },
+    "industry": {
+      "type": "string",
+      "enum": [
+        "Trades & Local Services",
+        "Freelancers & Consultants",
+        "E-commerce & Retail",
+        "Agencies & B2B",
+        "Clinics & Hospitality"
+      ]
+    },
+    "problem": {
+      "type": "string",
+      "enum": [
+        "Quote Follow-Up",
+        "Unpaid Invoices",
+        "Inbox Overload",
+        "Lead Tracking",
+        "Admin & Proposals"
+      ]
+    },
+    "regions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "NL",
+          "BE",
+          "FR"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "timeSavedPerWeek": {
+      "type": "number",
+      "minimum": 0
+    },
+    "estimatedSetupCostEur": {
+      "type": "number",
+      "minimum": 0
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": [
+        "Easy",
+        "Medium"
+      ]
+    },
+    "toolsUsed": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "relatedWebelleOffer": {
+      "type": "string",
+      "enum": [
+        "quote-chaser",
+        "lead-desk",
+        "inbox-copilot",
+        "custom-tools",
+        "workflow-automation"
+      ]
+    },
+    "sourceInspirationUrl": {
+      "type": "string",
+      "minLength": 1,
+      "format": "uri",
+      "pattern": "^https?://"
+    },
+    "en": {
+      "$ref": "#/$defs/localized"
+    },
+    "nl": {
+      "$ref": "#/$defs/localized"
+    },
+    "fr": {
+      "$ref": "#/$defs/localized"
+    }
+  },
+  "required": [
+    "slug",
+    "publishedAt",
+    "updatedAt",
+    "industry",
+    "problem",
+    "regions",
+    "timeSavedPerWeek",
+    "estimatedSetupCostEur",
+    "difficulty",
+    "toolsUsed",
+    "relatedWebelleOffer",
+    "en",
+    "nl",
+    "fr"
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "slug": "quote-follow-up-local-services",
+  "publishedAt": "2026-12-19",
+  "updatedAt": "2026-12-19",
+  "industry": "Trades & Local Services",
+  "problem": "Quote Follow-Up",
+  "regions": [
+    "NL",
+    "BE",
+    "FR"
+  ],
+  "timeSavedPerWeek": 2,
+  "estimatedSetupCostEur": 150,
+  "difficulty": "Easy",
+  "toolsUsed": [
+    "Google Sheets",
+    "Email"
+  ],
+  "relatedWebelleOffer": "quote-chaser",
+  "en": {
+    "title": "Follow up quiet quotes in three steps",
+    "metaDescription": "A day 3, 7 and 14 quote follow-up workflow for local trades, with messages you approve before sending.",
+    "summary": "Turn a list of open quotes into a daily queue of friendly follow-up drafts. Stop chasing as soon as a client replies or books.",
+    "localContext": "A Dutch gardener, Flemish roofer or French artisan can use the same schedule with local greetings and quote terminology.",
+    "theProblem": "Quotes get buried while you are on a job. By the time you remember to follow up, the customer may have hired somebody else.",
+    "howTheWorkflowWorks": [
+      "Record each quote, sending date, contact and status in a spreadsheet.",
+      "On days 3, 7 and 14, prepare a receipt check, an offer to adjust the scope, and a polite close-or-continue question.",
+      "Before preparing another message, check whether the client replied, accepted, declined or booked. Stop the sequence if so.",
+      "Review drafts and send only the relevant ones. Record the outcome and next date."
+    ],
+    "humanApprovalStep": "Check the latest conversation, price and availability yourself. Nothing sends automatically.",
+    "exampleOutput": "Hi Sophie, did my quote for the garden redesign reach you? Happy to talk through the options if you have questions. Best, Jan",
+    "faq": [
+      {
+        "question": "Do I need a CRM?",
+        "answer": "No. A spreadsheet with quote status and dates is enough to start."
+      },
+      {
+        "question": "Will it keep emailing after a reply?",
+        "answer": "No. Mark the reply or booking and pause the sequence before reviewing any new draft."
+      }
+    ]
+  },
+  "nl": {
+    "title": "Stille offertes opvolgen in drie stappen",
+    "metaDescription": "Volg offertes op dag 3, 7 en 14 op met persoonlijke conceptberichten die je zelf goedkeurt.",
+    "summary": "Maak van openstaande offertes een dagelijks lijstje met vriendelijke opvolgberichten. Stop zodra de klant reageert of een afspraak maakt.",
+    "localContext": "Of je nu hovenier bent in Nederland of dakwerker in Vlaanderen: gebruik je eigen aanspreekvorm en de afspraken op je offerte.",
+    "theProblem": "Je bent aan het werk en vergeet die offerte die vorige week de deur uitging. Intussen kiest de klant misschien voor een ander.",
+    "howTheWorkflowWorks": [
+      "Noteer per offerte de klant, verzenddatum, het bedrag en de status in een spreadsheet.",
+      "Maak op dag 3, 7 en 14 een concept: is de offerte aangekomen, kunnen we iets aanpassen, of mag het dossier dicht?",
+      "Controleer vóór een nieuw concept of de klant heeft gereageerd, akkoord gegeven, afgewezen of geboekt. Stop dan de reeks.",
+      "Lees de berichten na, verstuur alleen wat past en noteer de uitkomst en volgende datum."
+    ],
+    "humanApprovalStep": "Controleer zelf de laatste mailwisseling, prijs en planning. Er wordt niets automatisch verstuurd.",
+    "exampleOutput": "Hoi Sophie, is mijn offerte voor de tuin bij je aangekomen? Als je vragen hebt, denk ik graag even mee. Groet, Jan",
+    "faq": [
+      {
+        "question": "Heb ik een CRM nodig?",
+        "answer": "Nee, een spreadsheet met offertestatus en datums is voldoende om te beginnen."
+      },
+      {
+        "question": "Wat als de klant al reageerde?",
+        "answer": "Markeer die reactie of afspraak en pauzeer de reeks voordat je een nieuw concept bekijkt."
+      }
+    ]
+  },
+  "fr": {
+    "title": "Relancer ses devis en trois étapes",
+    "metaDescription": "Un suivi de devis à J+3, J+7 et J+14 pour les artisans, avec des messages à valider avant envoi.",
+    "summary": "Transformez vos devis en attente en une liste quotidienne de relances à préparer. Arrêtez dès que le client répond ou prend rendez-vous.",
+    "localContext": "Un jardinier néerlandais, un couvreur belge ou un artisan français peut adapter la formule de politesse à sa clientèle.",
+    "theProblem": "Sur un chantier, on oublie vite de reprendre contact après un devis. Le client a parfois déjà choisi un autre prestataire.",
+    "howTheWorkflowWorks": [
+      "Inscrivez chaque devis, sa date d’envoi, son montant et son statut dans un tableau.",
+      "À J+3, J+7 et J+14, préparez un accusé de réception, une proposition d’ajustement, puis une question pour savoir s’il faut clore le dossier.",
+      "Vérifiez les réponses, acceptations, refus et rendez-vous avant chaque nouveau brouillon. Arrêtez la séquence si nécessaire.",
+      "Relisez, envoyez uniquement les messages utiles et notez la suite à donner."
+    ],
+    "humanApprovalStep": "Vérifiez vous-même les échanges récents, le tarif et vos disponibilités. Aucun envoi automatique.",
+    "exampleOutput": "Bonjour Sophie, avez-vous bien reçu mon devis pour votre jardin ? Je reste à votre disposition si vous souhaitez en discuter. Julien",
+    "faq": [
+      {
+        "question": "Faut-il un CRM ?",
+        "answer": "Non, un tableau avec les statuts et les dates suffit pour démarrer."
+      },
+      {
+        "question": "Et si le client a déjà répondu ?",
+        "answer": "Indiquez sa réponse ou son rendez-vous et mettez la séquence en pause."
+      }
+    ]
+  }
+}

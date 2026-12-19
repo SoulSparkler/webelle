@@ -1,4 +1,4 @@
-export type ViewType = "home" | "quiz" | "result" | "kits" | "newsletter" | "blog"
+export type ViewType = "home" | "quiz" | "result" | "kits" | "newsletter" | "blog" | "use-cases" | "free-tool"
 export type BusinessType = "curator" | "active" | "organizer" | "connector" | "ai"
 
 export interface QuizAnswers {
@@ -21,6 +21,10 @@ export function getViewPath(view: Exclude<ViewType, "result">) {
       return "/kits"
     case "newsletter":
       return "/newsletter"
+    case "use-cases":
+      return "/use-cases"
+    case "free-tool":
+      return "/tools/follow-up-generator"
     case "blog":
       return "/blog"
   }

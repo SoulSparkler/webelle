@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Anton, DM_Sans } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
+import Script from 'next/script'
 import './globals.css'
 
 const anton = Anton({ 
@@ -52,6 +53,7 @@ export default function RootLayout({
       <body className={`${anton.variable} ${dmSans.variable} font-sans antialiased`} suppressHydrationWarning>
         {children}
         <Analytics />
+        {process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN && <Script defer data-domain={process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN} src="https://plausible.io/js/script.js" strategy="afterInteractive" />}
       </body>
     </html>
   )
