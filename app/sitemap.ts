@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next'
 import { blogPosts, blogLanguageAlternates } from '@/lib/blog'
 import { getUseCases } from '@/lib/use-cases'
 import { languages, casePath, toolPath, alternates } from '@/lib/use-cases-types'
+import { metaAdsPath } from '@/lib/meta-ads'
 import { promptCatalog } from '@/lib/prompts'
 
 const BASE_URL = 'https://webelle.store'
@@ -45,5 +46,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {url:BASE_URL+'/tools/follow-up-generator'},
     ...languages.map(lang=>({url:BASE_URL+toolPath(lang),alternates:{languages:alternates(l=>BASE_URL+toolPath(l))}})),
   ]
-  return [...staticRoutes, ...resultRoutes, ...blogRoutes, ...promptRoutes, ...directoryRoutes]
+  const adsRoutes: MetadataRoute.Sitemap = languages.map(lang => ({ url: BASE_URL+metaAdsPath(lang), alternates: { languages: alternates(l => BASE_URL+metaAdsPath(l)) } }))
+  return [...staticRoutes, ...resultRoutes, ...blogRoutes, ...promptRoutes, ...directoryRoutes, ...adsRoutes]
 }

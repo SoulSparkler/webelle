@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, type FormEvent } from "react"
+import { useEffect, useState, type FormEvent } from "react"
 import { track } from "@vercel/analytics"
 import { agencyEmail, type AgencyOffer, type IntakeSource } from "@/lib/agency"
 import { intakeSchema, projectEmailDraft } from "@/lib/intake"
@@ -20,6 +20,7 @@ const services = [
   ["Websites & booking flows", "Help visitors choose a service, check availability and book from their phone.", "bg-mint"],
   ["Custom tools", "See open quotes, overdue invoices and today’s next steps in one dashboard.", "bg-peach"],
   ["Research & data", "Find distributors in a new market with a sourced shortlist and clear selection criteria.", "bg-lavender"],
+  ["Meta Ads & tracking", "Run Facebook and Instagram campaigns and measure enquiries, bookings or purchases with tested conversion tracking.", "bg-pink"],
 ] as const
 
 const packages = [
@@ -214,6 +215,9 @@ function ProjectAgent({ brief, ready, onUpdate }: {
 
 export function HomePageClient() {
   const [service, setService] = useState<AgencyOffer>("Quote Chaser")
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("offer") === "meta-ads") setService("Meta Ads & tracking")
+  }, [])
   const [source, setSource] = useState<IntakeSource>("direct")
   const [goal, setGoal] = useState("")
   const [deadline, setDeadline] = useState("")
@@ -303,10 +307,10 @@ export function HomePageClient() {
         <AgentDemo onPlan={() => plan("Quote Chaser", "demo")} />
         <section id="services" className="scroll-mt-16 border-y bg-white">
           <div className="max-w-6xl mx-auto px-5 py-16">
-            <h2 className="font-display text-4xl sm:text-6xl uppercase mb-7">What we build</h2>
-            <p className="mb-6">Select a service to add it to your project brief.</p>
+            <h2 className="font-display text-4xl sm:text-6xl uppercase mb-7">What we do</h2>
+            <p className="mb-6">Choose a service to learn more or add it to your project brief.</p>
             {services.map(([title, example, color]) => (
-              <a key={title} href="#brief" onClick={() => plan(title, "service")}
+              <a key={title} href={title === "Meta Ads & tracking" ? "/meta-ads" : "#brief"} onClick={title === "Meta Ads & tracking" ? undefined : () => plan(title, "service")}
                  className="group grid grid-cols-[auto_1fr_auto] md:grid-cols-[auto_2fr_3fr_auto] gap-x-5 gap-y-2 py-6 border-t border-black/20 items-center">
                 <span aria-hidden="true" className={color + " rounded-full size-4 border border-black"} />
                 <h3 className="font-bold text-xl sm:text-2xl group-hover:underline">{title}</h3>
@@ -342,9 +346,9 @@ export function HomePageClient() {
                   <optgroup label="Agents & tools">{packages.map(({ name }) => <option key={name}>{name}</option>)}</optgroup>
                   <optgroup label="Custom projects">{services.map(([name]) => <option key={name}>{name}</option>)}</optgroup>
                 </select>
-                <label htmlFor="goal" className="font-bold">{selected?.question ?? "What task would you like to improve?"}</label>
+                <label htmlFor="goal" className="font-bold">{selected?.question ?? (service === "Meta Ads & tracking" ? "What do you want to achieve with ads or tracking?" : "What task would you like to improve?")}</label>
                 <textarea id="goal" required minLength={10} maxLength={1500} className="p-3 border border-black/30 rounded-xl w-full bg-white" rows={4} value={goal}
-                  onChange={e => { setGoal(e.target.value); setNotes({ source: "", text: "" }); setError(""); setStatus("") }} placeholder={selected?.placeholder ?? "We spend two hours a day sorting booking requests…"} />
+                  onChange={e => { setGoal(e.target.value); setNotes({ source: "", text: "" }); setError(""); setStatus("") }} placeholder={selected?.placeholder ?? (service === "Meta Ads & tracking" ? "Website, campaign goal, existing tracking and indicative ad budget…" : "We spend two hours a day sorting booking requests…")} />
                 <label htmlFor="tools" className="font-semibold">Tools you use (optional)</label>
                 <input id="tools" maxLength={250} className="p-3 border border-black/30 rounded-xl w-full bg-white" value={tools} onChange={e => { setTools(e.target.value); setNotes({ source: "", text: "" }); setError(""); setStatus("") }} placeholder="Gmail, Google Sheets, CRM…" />
                 <label htmlFor="deadline" className="font-semibold">Target date (optional)</label>
