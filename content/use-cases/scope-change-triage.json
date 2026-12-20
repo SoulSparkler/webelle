@@ -1,0 +1,96 @@
+{
+  "slug": "scope-change-triage",
+  "publishedAt": "2026-12-20",
+  "updatedAt": "2026-12-20",
+  "industry": "Agencies & B2B",
+  "problem": "Admin & Proposals",
+  "regions": [
+    "NL",
+    "BE",
+    "FR"
+  ],
+  "timeSavedPerWeek": 1,
+  "estimatedSetupCostEur": 350,
+  "difficulty": "Medium",
+  "toolsUsed": [
+    "Shared inbox",
+    "Google Sheets",
+    "n8n"
+  ],
+  "relatedWebelleOffer": "workflow-automation",
+  "en": {
+    "title": "Flag scope changes before extra work starts",
+    "metaDescription": "Compare a client’s new request with the approved quote and send a short change brief to the project owner. Nothing goes to the client automatically.",
+    "summary": "Give the project owner a clear view of what changed before anyone starts extra work or promises a new deadline.",
+    "localContext": "Start with the approved quote and the project mailbox. If the team works in several languages, keep the exact wording of the original quote alongside a short summary in the team's working language.",
+    "theProblem": "A client asks for one extra item in an ongoing email thread. The delivery team sees a quick favour, while the person who priced the job may not see the message at all.",
+    "howTheWorkflowWorks": [
+      "Store the approved quote version and its agreed deliverables beside the project reference.",
+      "Match each new request to that reference. Compare it with the approved deliverables and quote the relevant line without rewriting it.",
+      "Create a review card with the requested change, what is already included, and any open questions about price or schedule. Mark uncertain matches as unknown.",
+      "Assign the card to the project owner. If there is no approved quote, the project match is unclear, or the source documents disagree, stop and ask the owner to check."
+    ],
+    "humanApprovalStep": "The project owner decides whether the request is included, needs clarification or needs a revised quote. The workflow never changes the quote or sends a client message on its own.",
+    "exampleOutput": "Fictional example: Quote V2 includes one product page. The client asks for a second language version. Status: possible scope change. Owner to confirm translation responsibilities and timing before replying.",
+    "faq": [
+      {
+        "question": "Does this work if we only have a PDF quote?",
+        "answer": "Yes, if your team can extract and confirm the approved deliverables. If the wording is unreadable or the approved version is unclear, stop for manual review."
+      },
+      {
+        "question": "Does it calculate the cost of the extra work?",
+        "answer": "No. It lists what changed. The project owner sets the price and checks availability."
+      }
+    ]
+  },
+  "nl": {
+    "title": "Herken meerwerk vóór je eraan begint",
+    "metaDescription": "Vergelijk een nieuwe klantvraag met de goedgekeurde offerte. De projectverantwoordelijke ziet wat afwijkt, zonder dat er automatisch een klantbericht uitgaat.",
+    "summary": "Zie wat er verandert voordat iemand extra werk oppakt of een nieuwe planning belooft.",
+    "localContext": "Gebruik de goedgekeurde offerte en de gezamenlijke projectmailbox. In Nederlandse en Vlaamse teams kan dezelfde vraag binnenkomen als ‘meerwerk’, ‘een bijkomende vraag’ of gewoon ‘kan dit er nog bij?’ Bewaar daarom de originele formulering.",
+    "theProblem": "In een lange mailwisseling vraagt de klant om iets extra’s. Voor de uitvoerder lijkt het een kleine gunst, terwijl degene die de offerte maakte de mail misschien niet ziet.",
+    "howTheWorkflowWorks": [
+      "Bewaar bij elk projectnummer de goedgekeurde versie van de offerte en de afgesproken opleveringen.",
+      "Koppel een nieuwe vraag aan het projectnummer. Vergelijk de vraag met de afspraken en neem de relevante offerteregel letterlijk over.",
+      "Maak een kort overzicht van de gevraagde wijziging, wat al inbegrepen is en welke vragen over prijs of planning nog openstaan. Benoem wat niet duidelijk is.",
+      "Wijs het overzicht toe aan de projectverantwoordelijke. Stop als er geen goedgekeurde offerte is, het project niet zeker is of de documenten elkaar tegenspreken."
+    ],
+    "humanApprovalStep": "De projectverantwoordelijke beslist of het werk inbegrepen is, of er uitleg nodig is of dat er een aangepaste offerte moet komen. De workflow wijzigt niets en mailt de klant niet automatisch.",
+    "exampleOutput": "Fictief voorbeeld: offerte V2 omvat één productpagina. De klant vraagt een tweede taalversie. Status: mogelijk meerwerk. Controleer eerst wie de vertaling levert en wat dit betekent voor de planning.",
+    "faq": [
+      {
+        "question": "Werkt dit als we alleen een pdf-offerte hebben?",
+        "answer": "Ja, als iemand de afspraken eruit kan halen en kan bevestigen dat het de juiste versie is. Bij twijfel stopt de workflow voor handmatige controle."
+      },
+      {
+        "question": "Berekent de workflow ook de prijs van het meerwerk?",
+        "answer": "Nee. Ze zet de wijziging op een rij. De projectverantwoordelijke bepaalt de prijs en controleert de planning."
+      }
+    ]
+  },
+  "fr": {
+    "title": "Repérer les demandes hors devis avant de commencer",
+    "metaDescription": "Comparez chaque nouvelle demande au devis validé et transmettez un bref récapitulatif au responsable du projet, sans envoi automatique au client.",
+    "summary": "Repérez ce qui change avant de commencer un travail supplémentaire ou de promettre un nouveau délai.",
+    "localContext": "Partez du devis validé et de la boîte mail du projet. Si l’équipe travaille en français et en néerlandais, à Bruxelles par exemple, conservez la formulation originale à côté du résumé interne.",
+    "theProblem": "Au milieu d’un échange de mails, le client demande un petit ajout. L’équipe de production peut y voir un service rapide, alors que la personne qui a chiffré le devis n’a pas forcément vu le message.",
+    "howTheWorkflowWorks": [
+      "Conservez la version validée du devis et les livrables convenus avec la référence du projet.",
+      "Rattachez la nouvelle demande à cette référence. Comparez les livrables et citez la ligne pertinente du devis sans la reformuler.",
+      "Préparez une note courte : ce qui est demandé, ce qui est déjà compris et les questions ouvertes sur le prix ou le délai. Signalez les points incertains.",
+      "Attribuez la note au responsable du projet. Sans devis validé, en cas de doute sur le projet ou si les documents se contredisent, arrêtez le traitement et demandez une vérification."
+    ],
+    "humanApprovalStep": "Le responsable décide si la demande est comprise dans le devis, si elle doit être précisée ou si un devis révisé est nécessaire. Le flux ne modifie pas le devis et n’envoie rien au client.",
+    "exampleOutput": "Exemple fictif : le devis V2 prévoit une fiche produit. Le client demande une version dans une deuxième langue. Statut : demande potentiellement hors devis. Vérifier qui fournit la traduction et à quelle échéance avant de répondre.",
+    "faq": [
+      {
+        "question": "Et si nous n’avons qu’un devis en PDF ?",
+        "answer": "Cela fonctionne si l’équipe peut en extraire les engagements et confirmer la version validée. Si le texte est illisible ou la version incertaine, passez à une vérification manuelle."
+      },
+      {
+        "question": "Le flux chiffre-t-il le travail supplémentaire ?",
+        "answer": "Non. Il récapitule la demande. Le responsable du projet fixe le prix et vérifie les disponibilités."
+      }
+    ]
+  }
+}
