@@ -1,0 +1,96 @@
+{
+  "slug": "pickup-order-readiness",
+  "publishedAt": "2026-12-21",
+  "updatedAt": "2026-12-21",
+  "industry": "E-commerce & Retail",
+  "problem": "Inbox Overload",
+  "regions": [
+    "NL",
+    "BE",
+    "FR"
+  ],
+  "timeSavedPerWeek": 1,
+  "estimatedSetupCostEur": 300,
+  "difficulty": "Medium",
+  "toolsUsed": [
+    "Order export",
+    "Google Sheets",
+    "n8n"
+  ],
+  "relatedWebelleOffer": "workflow-automation",
+  "en": {
+    "title": "Check pickup orders before saying they’re ready",
+    "metaDescription": "Turn pickup orders into a shop-floor checklist. Draft the pickup notice only after a staff member confirms the full order is on the shelf.",
+    "summary": "Give the shop team one list to pack from and avoid telling customers an order is ready too early.",
+    "localContext": "A shop can start with one pickup counter and its real collection hours. In multilingual shops, choose the notice language from the order instead of guessing.",
+    "theProblem": "An order marked paid can still be missing an item. If the pickup notice goes out first, the customer may make a wasted trip.",
+    "howTheWorkflowWorks": [
+      "Import open pickup orders and group them by location and order number. Keep delivery orders off the list.",
+      "List the items and quantities to pick. A staff member marks each item as packed and records where the completed order is stored.",
+      "Check the latest order status before drafting. Stop if anything is missing, cancelled, changed, or already collected, or if the latest order status is unavailable.",
+      "Draft a notice with the agreed pickup location and current collection hours. Leave it in the review queue and mark the order once a staff member sends it to prevent duplicate notices."
+    ],
+    "humanApprovalStep": "A staff member checks the packed order against the latest item list and confirms the location and hours before sending. The workflow never sends a notice automatically.",
+    "exampleOutput": "Fictional example: Order A-104, two mugs, both packed on shelf B. Pickup: studio counter, 14:00–18:00. Status: notice drafted; awaiting staff review.",
+    "faq": [
+      {
+        "question": "Can it handle orders collected from two shops?",
+        "answer": "Yes, if the order records the chosen pickup location. If it’s missing or conflicts with the packing location, stop and check."
+      },
+      {
+        "question": "What if only part of the order is ready?",
+        "answer": "Keep the order on the internal list and leave the ready notice unsent. A staff member decides what to tell the customer."
+      }
+    ]
+  },
+  "nl": {
+    "title": "Controleer afhaalbestellingen vóór je de klant bericht",
+    "metaDescription": "Maak een inpaklijst voor afhaalbestellingen. Zet pas een afhaalbericht klaar als een medewerker de volledige bestelling heeft gecontroleerd.",
+    "summary": "Geef je winkelteam één inpaklijst en voorkom dat klanten te vroeg naar de winkel komen.",
+    "localContext": "Begin met één afhaalpunt en de uren waarop klanten er echt terechtkunnen. Gebruik in een meertalige winkel de taal die bij de bestelling is vastgelegd.",
+    "theProblem": "Een betaalde bestelling ligt nog niet per se klaar. Als het afhaalbericht te vroeg vertrekt, staat de klant voor niets in de winkel.",
+    "howTheWorkflowWorks": [
+      "Haal open afhaalbestellingen op en groepeer ze per afhaalpunt en bestelnummer. Laat bezorgbestellingen buiten de lijst.",
+      "Zet de artikelen en aantallen op de inpaklijst. Een medewerker vinkt elk ingepakt artikel af en noteert waar de volledige bestelling staat.",
+      "Controleer de actuele bestelstatus vóór je een bericht opstelt. Stop als er iets ontbreekt, de bestelling is aangepast, geannuleerd of al opgehaald, of de status niet beschikbaar is.",
+      "Zet een concept klaar met het afgesproken afhaalpunt en de actuele afhaaluren. Houd bij of een medewerker het bericht heeft verstuurd, zodat er geen tweede bericht uitgaat."
+    ],
+    "humanApprovalStep": "Een medewerker vergelijkt de ingepakte bestelling met de laatste artikellijst en controleert het afhaalpunt en de uren. Pas daarna verstuurt die het bericht. De workflow verstuurt niets automatisch.",
+    "exampleOutput": "Fictief voorbeeld: bestelling A-104, twee mokken, beide ingepakt op plank B. Afhalen aan de atelierbalie van 14.00 tot 18.00 uur. Status: concept wacht op controle.",
+    "faq": [
+      {
+        "question": "Werkt dit met twee winkels?",
+        "answer": "Ja, als het gekozen afhaalpunt bij de bestelling staat. Controleer het handmatig als het ontbreekt of niet overeenkomt met de plek waar het pakket ligt."
+      },
+      {
+        "question": "Wat als maar een deel klaarstaat?",
+        "answer": "Laat de bestelling op de interne lijst staan en verstuur geen afhaalbericht. Een medewerker beslist wat die aan de klant doorgeeft."
+      }
+    ]
+  },
+  "fr": {
+    "title": "Vérifier les commandes avant d’annoncer leur retrait",
+    "metaDescription": "Préparez vos commandes à retirer en boutique. Le message de retrait reste en brouillon jusqu’à ce qu’une personne vérifie la commande complète.",
+    "summary": "Donnez à l’équipe une seule liste de préparation et évitez aux clients de se déplacer trop tôt.",
+    "localContext": "Commencez par un seul point de retrait et ses horaires réels. Dans un commerce bilingue, par exemple à Bruxelles, reprenez la langue indiquée dans la commande.",
+    "theProblem": "Une commande payée n’est pas forcément prête. Si le message part alors qu’il manque un article, le client risque de se déplacer pour rien.",
+    "howTheWorkflowWorks": [
+      "Importez les commandes à retirer et classez-les par point de retrait et numéro de commande. Excluez les commandes à livrer.",
+      "Affichez les articles et leurs quantités. Une personne coche chaque article emballé et note l’emplacement de la commande complète.",
+      "Vérifiez le dernier statut avant de rédiger un message. Arrêtez le traitement si un article manque, si la commande a été modifiée, annulée ou déjà retirée, ou si le statut est indisponible.",
+      "Préparez un brouillon avec le point de retrait convenu et les horaires à jour. Notez l’envoi après validation pour éviter un doublon."
+    ],
+    "humanApprovalStep": "Une personne compare le colis à la liste à jour et vérifie le lieu et les horaires avant d’envoyer le message. Aucun envoi n’est automatique.",
+    "exampleOutput": "Exemple fictif : commande A-104, deux tasses emballées sur l’étagère B. Retrait au comptoir de l’atelier de 14 h à 18 h. Statut : brouillon à vérifier.",
+    "faq": [
+      {
+        "question": "Et si nous avons deux boutiques ?",
+        "answer": "Cela fonctionne si le point de retrait choisi figure dans la commande. S’il manque ou ne correspond pas au lieu de stockage, vérifiez-le manuellement."
+      },
+      {
+        "question": "Que faire si une partie seulement est prête ?",
+        "answer": "Gardez la commande sur la liste interne sans annoncer son retrait. L’équipe décide du message à adresser au client."
+      }
+    ]
+  }
+}
