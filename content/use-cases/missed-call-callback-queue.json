@@ -1,0 +1,96 @@
+{
+  "slug": "missed-call-callback-queue",
+  "publishedAt": "2026-12-22",
+  "updatedAt": "2026-12-22",
+  "industry": "Trades & Local Services",
+  "problem": "Lead Tracking",
+  "regions": [
+    "NL",
+    "BE",
+    "FR"
+  ],
+  "timeSavedPerWeek": 1,
+  "estimatedSetupCostEur": 250,
+  "difficulty": "Medium",
+  "toolsUsed": [
+    "Business phone call log",
+    "Google Sheets",
+    "n8n"
+  ],
+  "relatedWebelleOffer": "lead-desk",
+  "en": {
+    "title": "Turn missed business calls into a callback list",
+    "metaDescription": "Collect missed calls from your business phone in one callback list. Your team checks the latest call status before returning a call.",
+    "summary": "Finish a job without losing track of who called. Review one list instead of scrolling through missed calls on several phones.",
+    "localContext": "A small trades business can start with one shared business number and its normal opening hours. If exported call times use UTC, convert them to the local time zone before sorting.",
+    "theProblem": "When you are on a job, the same customer might ring twice. Later, someone else in the team might call them back, but the missed-call indicator remains on your phone.",
+    "howTheWorkflowWorks": [
+      "Import missed incoming calls from an available business phone export or supported integration. Keep only the details needed for a callback.",
+      "Group repeat calls to the same business number from the same caller within a chosen review window. Preserve the latest call time and the number of attempts.",
+      "Check for a later successful conversation, a completed callback or a do-not-contact decision before adding a task. Stop for manual review if the number is hidden or the latest status is missing.",
+      "Assign each remaining task to one person. After checking who called, that person calls back or closes the task and records the outcome."
+    ],
+    "humanApprovalStep": "A team member decides whether the call needs a response and checks that nobody else has already handled it. The workflow makes no calls, sends no messages and never promises a visit or price.",
+    "exampleOutput": "Fictional example with no contact details: Callback C-017 | two missed calls, last at 10:15 | no confirmed callback | assigned to the office | awaiting review.",
+    "faq": [
+      {
+        "question": "Can I use my existing phone system?",
+        "answer": "Possibly. Start by checking whether it provides a call log export or a supported integration. If it does not, use a short manual list."
+      },
+      {
+        "question": "Does it know why someone called?",
+        "answer": "No. A missed call shows that someone tried to reach you, not why. Your team checks context before responding."
+      }
+    ]
+  },
+  "nl": {
+    "title": "Maak een terugbellijst van gemiste zakelijke oproepen",
+    "metaDescription": "Zet gemiste oproepen van je zakelijke telefoon op één terugbellijst. Controleer eerst of iemand de beller al heeft gesproken.",
+    "summary": "Rond je klus af zonder uit het oog te verliezen wie je heeft gebeld. Werk vanuit één lijst in plaats van losse oproepgeschiedenissen.",
+    "localContext": "Begin als zzp’er of kleine ploeg met één zakelijk nummer en je gebruikelijke bereikbaarheid. Zet tijden uit een telefoonexport zo nodig om naar de lokale tijd in Nederland of België.",
+    "theProblem": "Tijdens een klus belt iemand twee keer. Later belt een collega die persoon terug, maar op jouw telefoon staan nog altijd twee gemiste oproepen.",
+    "howTheWorkflowWorks": [
+      "Lees gemiste inkomende oproepen in via een beschikbare export of koppeling van de zakelijke telefoon. Bewaar alleen wat nodig is om terug te kunnen bellen.",
+      "Bundel herhaalde oproepen van dezelfde beller naar hetzelfde zakelijke nummer binnen een afgesproken periode. Noteer de laatste beltijd en het aantal pogingen.",
+      "Controleer of er daarna al een gesprek heeft plaatsgevonden, iemand heeft teruggebeld of is besloten geen contact op te nemen. Stop voor handmatige controle bij een anoniem nummer of een ontbrekende actuele status.",
+      "Wijs elke resterende terugbeltaak aan één medewerker toe. Die controleert wie er belde, belt zo nodig terug of sluit de taak en noteert de uitkomst."
+    ],
+    "humanApprovalStep": "Een medewerker beslist of terugbellen nodig is en controleert of een collega het al heeft afgehandeld. De workflow belt niet zelf, stuurt geen berichten en belooft geen bezoek of prijs.",
+    "exampleOutput": "Fictief voorbeeld zonder contactgegevens: terugbeltaak C-017 | twee gemiste oproepen, laatste om 10.15 uur | geen bevestigde terugbelactie | toegewezen aan kantoor | wacht op controle.",
+    "faq": [
+      {
+        "question": "Werkt dit met mijn huidige telefooncentrale?",
+        "answer": "Mogelijk. Kijk eerst of je telefooncentrale een export van de oproepgeschiedenis of een geschikte koppeling aanbiedt. Anders kun je met een korte handmatige lijst beginnen."
+      },
+      {
+        "question": "Weet de workflow waarvoor iemand belt?",
+        "answer": "Nee. Een gemiste oproep zegt alleen dat iemand je probeerde te bereiken. Je team controleert de context voordat iemand reageert."
+      }
+    ]
+  },
+  "fr": {
+    "title": "Créer une liste de rappels à partir des appels manqués",
+    "metaDescription": "Centralisez les appels manqués de votre ligne professionnelle. Votre équipe vérifie que l’appelant n’a pas déjà été rappelé avant d’agir.",
+    "summary": "Terminez vos interventions sans oublier les personnes qui ont essayé de vous joindre. Retrouvez les rappels à traiter dans une seule liste.",
+    "localContext": "Pour un artisan ou une petite équipe, commencez par une ligne professionnelle et vos horaires habituels. Convertissez les heures de l’export dans le fuseau local si nécessaire.",
+    "theProblem": "Sur un chantier, un client peut appeler deux fois. Un collègue le rappelle ensuite, mais les appels manqués restent affichés sur votre téléphone.",
+    "howTheWorkflowWorks": [
+      "Importez les appels entrants manqués depuis un export disponible ou une intégration compatible de la ligne professionnelle. Ne conservez que les informations nécessaires au rappel.",
+      "Regroupez les tentatives du même appelant vers le même numéro professionnel pendant la période définie. Notez l’heure du dernier appel et le nombre de tentatives.",
+      "Vérifiez si un échange a eu lieu depuis, si le rappel a été effectué ou si l’équipe a décidé de ne pas recontacter la personne. En cas de numéro masqué ou de statut non disponible, arrêtez le traitement pour vérification manuelle.",
+      "Attribuez chaque rappel restant à une seule personne. Elle vérifie l’origine de l’appel, rappelle si nécessaire ou clôture la tâche, puis note le résultat."
+    ],
+    "humanApprovalStep": "Une personne décide si le rappel est utile et vérifie qu’un collègue ne l’a pas déjà pris en charge. Le flux ne passe aucun appel, n’envoie aucun message et ne promet ni intervention ni tarif.",
+    "exampleOutput": "Exemple fictif, sans coordonnées : rappel C-017 | deux appels manqués, dernier à 10 h 15 | aucun rappel confirmé | attribué au secrétariat | à vérifier.",
+    "faq": [
+      {
+        "question": "Est-ce compatible avec mon système téléphonique actuel ?",
+        "answer": "Cela dépend de la présence d’un export du journal d’appels ou d’une intégration compatible. Sinon, commencez par une courte liste manuelle."
+      },
+      {
+        "question": "Le système sait-il pourquoi la personne appelle ?",
+        "answer": "Non. Un appel manqué indique uniquement une tentative de contact. L’équipe vérifie le contexte avant de rappeler."
+      }
+    ]
+  }
+}
