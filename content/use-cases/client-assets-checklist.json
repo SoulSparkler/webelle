@@ -1,0 +1,96 @@
+{
+  "slug": "client-assets-checklist",
+  "publishedAt": "2026-12-23",
+  "updatedAt": "2026-12-23",
+  "industry": "Agencies & B2B",
+  "problem": "Admin & Proposals",
+  "regions": [
+    "NL",
+    "BE",
+    "FR"
+  ],
+  "timeSavedPerWeek": 1,
+  "estimatedSetupCostEur": 300,
+  "difficulty": "Easy",
+  "toolsUsed": [
+    "Google Drive",
+    "Google Sheets",
+    "n8n"
+  ],
+  "relatedWebelleOffer": "workflow-automation",
+  "en": {
+    "title": "Check which client files are missing before a project starts",
+    "metaDescription": "Compare a client’s shared folder with an agreed list of project materials. Review missing items before asking the client for them.",
+    "summary": "Start a website project with the right logo, copy and images instead of hunting through old email threads. Keep one checklist for each project.",
+    "localContext": "For a small agency serving Dutch, Belgian or French clients, record the agreed file formats and content languages per project. A Dutch homepage and a French homepage may need different approved copy.",
+    "theProblem": "A client shares a folder with several versions of a logo and a draft of the homepage. The designer starts working, only to learn that the approved copy has not arrived.",
+    "howTheWorkflowWorks": [
+      "Create a checklist from the agreed project brief: required files, language, format and approval status. Use links to a folder the team is already authorised to access.",
+      "Compare available file names and metadata with the checklist. Mark a possible match separately from a confirmed, approved file; do not infer approval from a filename.",
+      "Stop for manual review if folder access fails, a file has conflicting versions or a required approval is missing. Do not copy restricted files to another service.",
+      "Prepare one internal list of missing or uncertain items with the project reference. Close each item only after a team member confirms the correct version."
+    ],
+    "humanApprovalStep": "The project owner verifies the files and versions and decides whether to request missing materials. The workflow never emails the client, changes folder permissions or promises a start date.",
+    "exampleOutput": "Fictional example: Project A-021 | logo SVG received, approval pending | Dutch homepage copy approved | French homepage copy missing | review before kickoff.",
+    "faq": [
+      {
+        "question": "Can it tell if a logo is the final version?",
+        "answer": "Not from the file name alone. It can identify possible matches, but a person confirms which version is approved."
+      },
+      {
+        "question": "What if a client sends files across several channels?",
+        "answer": "Use one agreed project folder or manually record links to the approved files. If the checklist cannot be matched reliably, leave the item open for review."
+      }
+    ]
+  },
+  "nl": {
+    "title": "Controleer welke klantbestanden ontbreken vóór de projectstart",
+    "metaDescription": "Vergelijk de projectmap met de afgesproken lijst van bestanden. Controleer ontbrekende en onduidelijke versies voordat je de klant iets vraagt.",
+    "summary": "Begin een websiteproject met het juiste logo, de juiste teksten en beelden. Zo hoef je niet telkens oude mails door te spitten: één checklist per project volstaat.",
+    "localContext": "Voor een klein bureau met klanten in Nederland, Vlaanderen of Frankrijk leg je per project vast welke bestandsformaten en talen zijn afgesproken. Een Nederlandse en een Franse homepage kunnen elk een apart goedgekeurde tekst nodig hebben.",
+    "theProblem": "Een klant deelt een map met verschillende versies van een logo en een concepttekst voor de homepage. De ontwerper begint alvast, maar later blijkt dat de definitieve tekst nog niet is aangeleverd.",
+    "howTheWorkflowWorks": [
+      "Maak vanuit de afgesproken projectbrief een checklist met benodigde bestanden, taal, formaat en goedkeuringsstatus. Gebruik links naar een map waar het team al toegang toe heeft.",
+      "Vergelijk de beschikbare bestandsnamen en metadata met de checklist. Maak onderscheid tussen een mogelijke overeenkomst en een bevestigd, goedgekeurd bestand. Leid goedkeuring niet af uit een bestandsnaam.",
+      "Stop voor handmatige controle als de map niet toegankelijk is, versies elkaar tegenspreken of een vereiste goedkeuring ontbreekt. Kopieer bestanden met beperkte toegang niet naar een andere dienst.",
+      "Zet ontbrekende of onduidelijke bestanden op één interne lijst met projectreferentie. Vink een onderdeel pas af nadat een medewerker de juiste versie heeft bevestigd."
+    ],
+    "humanApprovalStep": "De projectverantwoordelijke controleert de bestanden en versies en beslist of er iets bij de klant moet worden opgevraagd. De workflow mailt de klant niet, wijzigt geen toegangsrechten en belooft geen startdatum.",
+    "exampleOutput": "Fictief voorbeeld: project A-021 | logo in SVG ontvangen, goedkeuring ontbreekt | Nederlandse homepagetekst goedgekeurd | Franse homepagetekst ontbreekt | controleren vóór de projectstart.",
+    "faq": [
+      {
+        "question": "Weet de workflow of een logo definitief is?",
+        "answer": "Niet op basis van de bestandsnaam alleen. Hij kan mogelijke bestanden signaleren, maar een medewerker bevestigt welke versie is goedgekeurd."
+      },
+      {
+        "question": "Wat als mijn klant bestanden via verschillende kanalen stuurt?",
+        "answer": "Werk met één afgesproken projectmap of leg de links naar goedgekeurde bestanden handmatig vast. Als een bestand niet betrouwbaar te koppelen is aan de checklist, blijft het open voor controle."
+      }
+    ]
+  },
+  "fr": {
+    "title": "Vérifier les fichiers clients manquants avant de lancer un projet",
+    "metaDescription": "Comparez le dossier partagé à la liste des éléments convenus. Vérifiez les fichiers manquants et les versions avant de solliciter le client.",
+    "summary": "Démarrez un projet web avec les bons logos, textes et visuels sans fouiller dans d’anciens échanges. Gardez une seule liste de contrôle par projet.",
+    "localContext": "Pour une petite agence travaillant en France, en Wallonie, à Bruxelles ou aux Pays-Bas, précisez les formats et les langues convenus pour chaque projet. Une page d’accueil en français et une autre en néerlandais peuvent nécessiter deux textes validés séparément.",
+    "theProblem": "Un client partage un dossier contenant plusieurs versions de son logo et un brouillon de la page d’accueil. Le graphiste commence le travail, puis découvre que le texte définitif n’a pas encore été fourni.",
+    "howTheWorkflowWorks": [
+      "Créez une liste à partir du brief convenu : fichiers nécessaires, langue, format et état de validation. Utilisez des liens vers un dossier auquel l’équipe a déjà accès.",
+      "Comparez les noms et métadonnées des fichiers disponibles à la liste. Distinguez une correspondance possible d’un fichier confirmé et validé. Ne déduisez pas la validation du nom de fichier.",
+      "Arrêtez le traitement pour vérification manuelle si le dossier est inaccessible, si plusieurs versions se contredisent ou si une validation nécessaire manque. Ne copiez pas les fichiers à accès restreint vers un autre service.",
+      "Préparez une liste interne des éléments manquants ou incertains avec la référence du projet. Cochez chaque élément uniquement lorsqu’une personne a confirmé la bonne version."
+    ],
+    "humanApprovalStep": "La personne responsable du projet vérifie les fichiers et leurs versions, puis décide s’il faut demander des éléments au client. Le flux n’envoie aucun courriel, ne modifie aucun droit d’accès et ne promet aucune date de démarrage.",
+    "exampleOutput": "Exemple fictif : projet A-021 | logo SVG reçu, validation en attente | texte néerlandais de la page d’accueil validé | texte français manquant | à vérifier avant le lancement.",
+    "faq": [
+      {
+        "question": "Le système sait-il si un logo est définitif ?",
+        "answer": "Pas à partir du seul nom du fichier. Il peut signaler des correspondances possibles, mais une personne confirme la version validée."
+      },
+      {
+        "question": "Que faire si le client envoie ses fichiers par plusieurs canaux ?",
+        "answer": "Utilisez un dossier de projet convenu ou notez manuellement les liens vers les fichiers validés. Si un rapprochement fiable est impossible, laissez l’élément à vérifier."
+      }
+    ]
+  }
+}
