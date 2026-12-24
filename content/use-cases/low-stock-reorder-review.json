@@ -1,0 +1,73 @@
+{
+  "slug": "low-stock-reorder-review",
+  "publishedAt": "2026-12-24",
+  "updatedAt": "2026-12-24",
+  "industry": "E-commerce & Retail",
+  "problem": "Admin & Proposals",
+  "regions": ["NL", "BE", "FR"],
+  "timeSavedPerWeek": 1,
+  "estimatedSetupCostEur": 350,
+  "difficulty": "Medium",
+  "toolsUsed": ["Inventory export", "Google Sheets", "n8n"],
+  "relatedWebelleOffer": "workflow-automation",
+  "en": {
+    "title": "Prepare a reorder list before stock runs out",
+    "metaDescription": "Compare stock levels and outstanding supplier orders to prepare a reorder list for human review, without placing orders automatically.",
+    "summary": "Give a small shop one list of products to check before ordering more stock. Any setup and time-saving estimates are illustrative, not promises or quoted prices.",
+    "localContext": "Shops in the Netherlands, Belgium and France can keep a shared list of supplier references and pack sizes, even when supplier catalogues use different languages. Around public holidays, check each supplier's actual lead time.",
+    "theProblem": "Low stock alerts alone do not tell you whether another delivery is already on its way. Staff may reorder the same product twice or overlook reserved stock.",
+    "howTheWorkflowWorks": [
+      "Export current usable on-hand stock (including reserved units), customer reservations and open supplier orders. Keep the report date and store or warehouse identifier with each row.",
+      "Maintain a reviewed reorder threshold and target stock level for each product reference. Match supplier pack sizes to the same units; only include confirmed incoming quantities due within the shop's planning window.",
+      "Calculate available stock after reservations and add confirmed incoming stock. Flag products below their threshold and suggest the quantity needed to reach the target, rounded to the supplier pack size.",
+      "Create an internal review list with the reference, current quantity, open order, suggested quantity and reason. Stop calculating for a product if the stock data is stale, units conflict, the reference is missing or incoming quantities cannot be verified."
+    ],
+    "humanApprovalStep": "A staff member checks the physical stock if needed, verifies supplier availability, prices and delivery dates, and approves or changes the quantity. The workflow never places an order, contacts a supplier or commits funds.",
+    "exampleOutput": "Fictional example: linen notebook SKU N-12. Eight usable units on hand, two of them reserved, four confirmed incoming; projected stock ten. Threshold twelve, target twenty, supplier pack size five. Suggested reorder ten units; waiting for staff review.",
+    "faq": [
+      {"question": "Can I start with a spreadsheet?", "answer": "Yes. A dated export and a maintained product list with thresholds, target levels and pack sizes are enough for a first internal review."},
+      {"question": "What if I sell in a shop and online?", "answer": "Use a single reliable stock figure or separate location records. If the channels disagree, flag the item for manual reconciliation before recommending a purchase."},
+      {"question": "Does it automatically order from suppliers?", "answer": "No. It prepares a proposal only. The owner checks demand, cash flow and supplier terms before deciding whether to order."}
+    ]
+  },
+  "nl": {
+    "title": "Maak een bestellijst voordat de voorraad opraakt",
+    "metaDescription": "Vergelijk voorraad en openstaande leveranciersbestellingen en maak een inkoopvoorstel ter controle, zonder automatisch te bestellen.",
+    "summary": "Geef je winkel één overzicht van artikelen die je mogelijk moet bijbestellen. De schattingen voor tijdwinst en inrichting zijn indicatief, geen garanties of offerteprijzen.",
+    "localContext": "Winkels in Nederland, Vlaanderen en Frankrijk kunnen één overzicht met leveranciersreferenties en verpakkingseenheden bijhouden, ook als prijslijsten in verschillende talen zijn opgesteld. Controleer rond feestdagen de werkelijke levertijd per leverancier.",
+    "theProblem": "Een melding over lage voorraad zegt niet of een nieuwe levering al onderweg is. Je kunt daardoor dubbel bestellen of gereserveerde artikelen over het hoofd zien.",
+    "howTheWorkflowWorks": [
+      "Exporteer de bruikbare fysieke voorraad (inclusief gereserveerde stuks), klantreserveringen en openstaande inkoopbestellingen. Bewaar bij elke regel de peildatum en de winkel- of magazijncode.",
+      "Leg per artikel een gecontroleerde bestelgrens en gewenste voorraad vast. Reken leveranciersverpakkingen om naar dezelfde eenheid; tel alleen bevestigde leveringen binnen je planningsperiode mee.",
+      "Trek reserveringen af van de bruikbare fysieke voorraad en tel bevestigde leveringen erbij op. Markeer artikelen onder de bestelgrens en bereken hoeveel je nodig hebt tot de gewenste voorraad, afgerond op volle leveranciersverpakkingen.",
+      "Maak een interne lijst met artikelcode, voorraad, openstaande bestelling, voorgesteld aantal en reden. Stop de berekening per artikel bij verouderde gegevens, afwijkende eenheden, ontbrekende codes of onzekere leveringen."
+    ],
+    "humanApprovalStep": "Een medewerker telt zo nodig de fysieke voorraad, controleert beschikbaarheid, prijzen en leverdata bij de leverancier en keurt het aantal goed of past het aan. De workflow bestelt niets, benadert geen leveranciers en gaat geen financiële verplichtingen aan.",
+    "exampleOutput": "Fictief voorbeeld: linnen notitieboek artikel N-12. Acht bruikbare stuks op voorraad, waarvan twee gereserveerd, vier bevestigd onderweg; verwachte voorraad tien. Bestelgrens twaalf, gewenste voorraad twintig, verpakking per vijf. Voorstel: tien stuks bijbestellen; wacht op controle.",
+    "faq": [
+      {"question": "Kan ik beginnen met een spreadsheet?", "answer": "Ja. Een gedateerde export en een onderhouden artikellijst met bestelgrenzen, gewenste voorraad en verpakkingseenheden volstaan voor een eerste interne controle."},
+      {"question": "Wat als ik in een winkel én online verkoop?", "answer": "Gebruik één betrouwbaar voorraadcijfer of houd de locaties afzonderlijk bij. Verschillen tussen verkoopkanalen worden eerst handmatig opgelost voordat er een inkoopvoorstel komt."},
+      {"question": "Bestelt dit automatisch bij leveranciers?", "answer": "Nee. Het maakt uitsluitend een voorstel. De zaakvoerder controleert de vraag, beschikbare middelen en leveranciersvoorwaarden voordat die besluit te bestellen."}
+    ]
+  },
+  "fr": {
+    "title": "Préparer une liste de réapprovisionnement avant la rupture de stock",
+    "metaDescription": "Comparez stocks et commandes fournisseurs en cours pour préparer une proposition de réapprovisionnement à valider, sans achat automatique.",
+    "summary": "Donnez à votre boutique une liste unique des articles à vérifier avant de recommander. Les estimations de temps gagné et de coût de mise en place sont indicatives, sans garantie ni devis.",
+    "localContext": "Les commerces en France, en Wallonie, à Bruxelles et aux Pays-Bas peuvent tenir une liste commune des références fournisseurs et des conditionnements, même avec des catalogues en plusieurs langues. Autour des jours fériés, vérifiez les délais réels de chaque fournisseur.",
+    "theProblem": "Une alerte de stock bas ne dit pas si une livraison est déjà prévue. On risque de commander deux fois le même article ou d'oublier des produits réservés.",
+    "howTheWorkflowWorks": [
+      "Exportez le stock physique utilisable (réservations incluses), les réservations clients et les commandes fournisseurs en cours. Conservez la date du relevé et le code du magasin ou de l'entrepôt sur chaque ligne.",
+      "Définissez, pour chaque référence, un seuil de réapprovisionnement et un stock cible vérifiés. Convertissez les conditionnements dans la même unité ; ne retenez que les livraisons confirmées dans votre période de planification.",
+      "Déduisez les réservations du stock physique utilisable et ajoutez les entrées confirmées. Signalez les articles sous le seuil et proposez la quantité nécessaire pour atteindre le stock cible, arrondie au conditionnement supérieur.",
+      "Préparez une liste interne avec la référence, le stock, la commande en cours, la quantité proposée et le motif. Suspendez le calcul si les données sont périmées, les unités incohérentes, la référence manquante ou la livraison incertaine."
+    ],
+    "humanApprovalStep": "Une personne de l'équipe vérifie le stock physique si nécessaire, confirme les disponibilités, les tarifs et les délais du fournisseur, puis valide ou corrige la quantité. Le processus ne commande rien, ne contacte aucun fournisseur et n'engage aucune dépense.",
+    "exampleOutput": "Exemple fictif : carnet en lin, référence N-12. Huit unités utilisables en stock, dont deux réservées, quatre en livraison confirmée ; stock prévisionnel dix. Seuil douze, stock cible vingt, colis de cinq. Proposition : commander dix unités ; en attente de validation.",
+    "faq": [
+      {"question": "Puis-je commencer avec un tableur ?", "answer": "Oui. Un export daté et une liste à jour des références, des seuils, des stocks cibles et des conditionnements suffisent pour un premier contrôle interne."},
+      {"question": "Et si je vends en boutique et en ligne ?", "answer": "Utilisez un stock fiable commun ou des relevés distincts par lieu. En cas d'écart entre les canaux, faites un rapprochement manuel avant toute proposition d'achat."},
+      {"question": "Le système commande-t-il automatiquement ?", "answer": "Non. Il prépare uniquement une proposition. Le responsable vérifie la demande, la trésorerie et les conditions du fournisseur avant de décider de commander."}
+    ]
+  }
+}
