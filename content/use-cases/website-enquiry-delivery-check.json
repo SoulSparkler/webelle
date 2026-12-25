@@ -1,0 +1,108 @@
+{
+  "slug": "website-enquiry-delivery-check",
+  "publishedAt": "2026-12-25",
+  "updatedAt": "2026-12-25",
+  "industry": "Trades & Local Services",
+  "problem": "Lead Tracking",
+  "regions": [
+    "NL",
+    "BE",
+    "FR"
+  ],
+  "timeSavedPerWeek": 1,
+  "estimatedSetupCostEur": 300,
+  "difficulty": "Medium",
+  "toolsUsed": [
+    "Website form log",
+    "Google Sheets",
+    "n8n"
+  ],
+  "relatedWebelleOffer": "workflow-automation",
+  "en": {
+    "title": "Check that every website enquiry reaches your lead list",
+    "metaDescription": "Compare accepted form submissions with your lead list to spot failed transfers before a customer is forgotten.",
+    "summary": "A website can accept a quote request even when its connection to the lead list fails. An internal check highlights missing records so someone can recover them.",
+    "localContext": "For local service businesses in the Netherlands, Belgium and France, keep the requested language and service area in the authorised source record. Use the same submission ID across systems.",
+    "theProblem": "The form confirms receipt, but a temporary integration error means the enquiry is not added to the shared lead list. The team has nothing to follow up.",
+    "howTheWorkflowWorks": [
+      "Record accepted form submissions in an access-restricted source with a unique ID and timestamp, independent of the transfer to the lead list.",
+      "Carry that ID into each lead record. Compare accepted submissions older than an agreed processing window with the destination list.",
+      "Flag missing IDs and confirmed transfer errors in an internal review queue. Show the ID, time and error category rather than copying the customer's message into another system.",
+      "If the source or destination is unavailable, the ID is ambiguous, or the destination already contains the record, stop and ask for review. Do not retry blindly."
+    ],
+    "humanApprovalStep": "A staff member checks the original enquiry, the transfer status and whether anyone has already responded. They decide whether to recover the record or fix the connection. The workflow never emails the customer or creates a duplicate lead automatically.",
+    "exampleOutput": "Fictional example: form request W-104, accepted at 09:12, still absent from the lead list at 09:30. Transfer error: connection timeout. Status: review required; no retry or customer message sent.",
+    "faq": [
+      {
+        "question": "What if the form has no submission log?",
+        "answer": "First arrange a reliable, restricted record of accepted submissions. A comparison cannot find records the source never retained."
+      },
+      {
+        "question": "Does the check send a reply to the customer?",
+        "answer": "No. It flags a missing record for an authorised staff member to inspect and recover."
+      },
+      {
+        "question": "What if the lead arrives late?",
+        "answer": "Check the destination again before recovery. If the ID is now present, close the alert without creating another record."
+      }
+    ]
+  },
+  "nl": {
+    "title": "Controleer of elke websiteaanvraag in je leadlijst belandt",
+    "metaDescription": "Vergelijk ontvangen formulierinzendingen met je leadlijst en ontdek mislukte overdrachten voordat je een aanvraag vergeet.",
+    "summary": "Een website kan een offerteaanvraag accepteren terwijl de koppeling met je leadlijst uitvalt. Een interne controle laat zien welke aanvragen ontbreken.",
+    "localContext": "Voor lokale dienstverleners in Nederland, Vlaanderen, Wallonië en Frankrijk: bewaar de gewenste antwoordtaal en het werkgebied in de afgeschermde bron. Gebruik in beide systemen dezelfde aanvraag-ID.",
+    "theProblem": "Het formulier bevestigt ontvangst, maar door een tijdelijke fout in de koppeling komt de aanvraag niet in de gedeelde leadlijst terecht. Niemand weet dat er nog een klant wacht.",
+    "howTheWorkflowWorks": [
+      "Leg geaccepteerde formulierinzendingen vast in een afgeschermde bron, met een unieke ID en tijdstip, onafhankelijk van de overdracht naar de leadlijst.",
+      "Neem die ID op in elke lead. Vergelijk inzendingen die ouder zijn dan de afgesproken verwerkingstijd met de leadlijst.",
+      "Zet ontbrekende ID's en bevestigde overdrachtsfouten op een interne controlelijst. Toon ID, tijdstip en foutcategorie zonder het bericht van de klant naar een extra systeem te kopiëren.",
+      "Stop bij een onbereikbare bron of leadlijst, een onduidelijke ID of een aanvraag die al is opgenomen. Laat iemand controleren en probeer de overdracht niet blind opnieuw."
+    ],
+    "humanApprovalStep": "Een medewerker bekijkt de oorspronkelijke aanvraag, de status van de overdracht en of iemand al heeft geantwoord. Diegene beslist of de aanvraag moet worden hersteld of de koppeling gerepareerd. De workflow mailt de klant niet en maakt niet automatisch een dubbele lead aan.",
+    "exampleOutput": "Fictief voorbeeld: aanvraag W-104, ontvangen om 09.12 uur, om 09.30 uur nog niet in de leadlijst. Overdrachtsfout: verbinding verlopen. Status: controle nodig; niet opnieuw verstuurd en geen klantbericht verzonden.",
+    "faq": [
+      {
+        "question": "Wat als mijn formulier geen inzendingen bewaart?",
+        "answer": "Zorg eerst voor een betrouwbare, afgeschermde registratie van ontvangen aanvragen. Je kunt niet vergelijken met gegevens die nooit zijn opgeslagen."
+      },
+      {
+        "question": "Krijgt de klant automatisch antwoord?",
+        "answer": "Nee, de controle signaleert alleen een ontbrekende aanvraag voor een bevoegde medewerker."
+      },
+      {
+        "question": "Wat als de aanvraag vertraagd alsnog binnenkomt?",
+        "answer": "Controleer de leadlijst opnieuw voordat je iets herstelt. Staat de ID er inmiddels in, sluit dan de melding zonder extra lead."
+      }
+    ]
+  },
+  "fr": {
+    "title": "Vérifier que chaque demande web arrive dans la liste des prospects",
+    "metaDescription": "Comparez les demandes acceptées par le formulaire à votre liste de prospects pour repérer les transferts qui ont échoué.",
+    "summary": "Un site peut accepter une demande de devis alors que la connexion à la liste de prospects échoue. Un contrôle interne signale les demandes manquantes.",
+    "localContext": "Pour les artisans et prestataires en France, en Wallonie, à Bruxelles et aux Pays-Bas, conservez la langue de réponse souhaitée et la zone d’intervention dans la source à accès restreint. Utilisez le même identifiant dans les deux systèmes.",
+    "theProblem": "Le formulaire confirme la réception, mais une erreur temporaire de connexion empêche l’ajout de la demande à la liste partagée. L’équipe ignore qu’un client attend.",
+    "howTheWorkflowWorks": [
+      "Enregistrez les demandes acceptées dans une source à accès restreint avec un identifiant unique et l’heure de réception, indépendamment du transfert vers la liste de prospects.",
+      "Reportez cet identifiant dans chaque fiche prospect. Comparez les demandes dont le délai de traitement convenu est dépassé avec la liste de destination.",
+      "Inscrivez les identifiants absents et les erreurs de transfert confirmées dans une liste de contrôle interne. Affichez l’identifiant, l’heure et le type d’erreur sans recopier le message du client dans un autre outil.",
+      "Arrêtez le traitement si la source ou la destination est inaccessible, si l’identifiant prête à confusion ou si la fiche existe déjà. Demandez une vérification au lieu de relancer le transfert à l’aveugle."
+    ],
+    "humanApprovalStep": "Un membre de l’équipe consulte la demande d’origine, le statut du transfert et vérifie si quelqu’un a déjà répondu. Il décide s’il faut récupérer la demande ou réparer la connexion. Le workflow n’envoie pas d’e-mail au client et ne crée pas automatiquement de fiche en double.",
+    "exampleOutput": "Exemple fictif : demande W-104, acceptée à 09 h 12, toujours absente de la liste à 09 h 30. Erreur de transfert : délai de connexion dépassé. Statut : à vérifier ; aucun nouvel envoi ni message au client.",
+    "faq": [
+      {
+        "question": "Et si le formulaire ne conserve pas les demandes ?",
+        "answer": "Commencez par mettre en place un registre fiable, à accès restreint. Le contrôle ne peut pas retrouver une donnée qui n’a jamais été enregistrée."
+      },
+      {
+        "question": "Le client reçoit-il une réponse automatique ?",
+        "answer": "Non. Le contrôle signale uniquement la demande manquante à une personne habilitée."
+      },
+      {
+        "question": "Et si la demande arrive avec du retard ?",
+        "answer": "Vérifiez de nouveau la destination avant toute récupération. Si l’identifiant est présent, clôturez l’alerte sans créer de fiche supplémentaire."
+      }
+    ]
+  }
+}
