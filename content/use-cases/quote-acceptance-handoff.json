@@ -1,0 +1,96 @@
+{
+  "slug": "quote-acceptance-handoff",
+  "publishedAt": "2026-12-26",
+  "updatedAt": "2026-12-26",
+  "industry": "Trades & Local Services",
+  "problem": "Quote Follow-Up",
+  "regions": [
+    "NL",
+    "BE",
+    "FR"
+  ],
+  "timeSavedPerWeek": 1,
+  "estimatedSetupCostEur": 250,
+  "difficulty": "Medium",
+  "toolsUsed": [
+    "Email",
+    "Google Sheets",
+    "n8n"
+  ],
+  "relatedWebelleOffer": "quote-chaser",
+  "en": {
+    "title": "Turn accepted quotes into a clear handover",
+    "metaDescription": "Prepare an internal checklist when a quote is accepted, so the team can check next steps before scheduling the job.",
+    "summary": "Once the customer accepts a quote, stop the follow-up sequence and make sure the right person knows what needs to happen next.",
+    "localContext": "A local installer in the Netherlands, a Flemish painter or a French joiner may receive an acceptance by email or through a quote tool. Keep the original confirmation and quote version available to the team.",
+    "theProblem": "The customer accepts the quote while you are on a job. The follow-up reminders stop, but nobody records who needs to check materials, availability or the next appointment.",
+    "howTheWorkflowWorks": [
+      "Record the quote reference, version, status and link to the original confirmation in one authorised shared list.",
+      "When a reply or status change arrives, pause the follow-up sequence for that quote. Treat a possible acceptance as awaiting review; do not infer acceptance from a positive tone.",
+      "After a team member confirms acceptance of the correct version, create one internal handover card per quote reference and version. Include the agreed scope, assigned owner, and outstanding checks for materials, availability or customer instructions.",
+      "Stop if the quote version is unclear, the response is conditional, or a handover card already exists. Flag changes for the owner instead of creating duplicates or scheduling work."
+    ],
+    "humanApprovalStep": "The responsible person checks the original acceptance, scope and availability before deciding the next step. The workflow never confirms dates, orders supplies, sends client messages or starts work automatically.",
+    "exampleOutput": "Fictional example: Quote Q-026 V2 | acceptance verified by team | follow-up paused | handover owner: planning | material availability and proposed appointment still to check.",
+    "faq": [
+      {
+        "question": "What if the customer says they like the quote but wants a different date?",
+        "answer": "Pause reminders and mark it for review. A person checks whether the date is a condition of acceptance and how to respond."
+      },
+      {
+        "question": "Does this book the work or send a confirmation?",
+        "answer": "No. It creates a handover card for the team only. A person confirms availability and decides whether to contact the customer."
+      }
+    ]
+  },
+  "nl": {
+    "title": "Maak van een geaccepteerde offerte een duidelijke overdracht",
+    "metaDescription": "Zet na akkoord op een offerte een interne takenlijst klaar. Controleer eerst de planning en de benodigde materialen.",
+    "summary": "Stop na akkoord van de klant met de opvolging van de offerte en zorg dat de juiste medewerker weet wat de volgende stap is.",
+    "localContext": "Een installateur in Nederland of een schilder in Vlaanderen kan een akkoord per mail of via een offertetoepassing ontvangen. Zorg dat het oorspronkelijke akkoord en de juiste offerteversie beschikbaar blijven voor het team.",
+    "theProblem": "Terwijl je op locatie werkt, gaat een klant akkoord met je offerte. De herinneringen stoppen, maar niemand legt vast wie de materialen, beschikbaarheid of volgende afspraak moet controleren.",
+    "howTheWorkflowWorks": [
+      "Noteer per offerte het referentienummer, de versie, status en link naar het oorspronkelijke akkoord in één gedeelde lijst waartoe het team toegang heeft.",
+      "Pauzeer de opvolgreeks zodra een reactie of statuswijziging binnenkomt. Zet een mogelijk akkoord op ‘te controleren’; een enthousiaste reactie is nog geen bevestigd akkoord.",
+      "Maak pas na controle door een medewerker één interne overdrachtskaart per offertenummer en versie. Noteer het afgesproken werk, de verantwoordelijke en wat nog gecontroleerd moet worden, zoals materialen, beschikbaarheid of klantinstructies.",
+      "Stop bij een onduidelijke offerteversie, een voorwaardelijke reactie of een bestaande overdrachtskaart. Leg wijzigingen voor aan de verantwoordelijke in plaats van dubbele taken aan te maken of werk in te plannen."
+    ],
+    "humanApprovalStep": "De verantwoordelijke controleert het oorspronkelijke akkoord, het afgesproken werk en de beschikbaarheid. De workflow bevestigt geen datums, bestelt niets, mailt geen klanten en start geen werkzaamheden automatisch.",
+    "exampleOutput": "Fictief voorbeeld: offerte Q-026 V2 | akkoord gecontroleerd | opvolging gepauzeerd | verantwoordelijke: planning | beschikbaarheid materialen en voorgestelde afspraak nog controleren.",
+    "faq": [
+      {
+        "question": "Wat als de klant de offerte goed vindt maar een andere datum wil?",
+        "answer": "Pauzeer de herinneringen en zet de reactie op de controlelijst. Een medewerker bepaalt of het akkoord afhankelijk is van die datum en hoe je reageert."
+      },
+      {
+        "question": "Plant dit het werk in of stuurt het een bevestiging?",
+        "answer": "Nee. Het zet alleen een overdrachtskaart klaar. Een medewerker controleert de beschikbaarheid en beslist of er contact met de klant nodig is."
+      }
+    ]
+  },
+  "fr": {
+    "title": "Préparer la transmission interne après acceptation d’un devis",
+    "metaDescription": "Créez une liste de tâches interne après validation d’un devis, pour vérifier les prochaines étapes avant de planifier le chantier.",
+    "summary": "Lorsqu’un client accepte un devis, arrêtez les relances et assurez-vous que la personne responsable connaît la suite à donner.",
+    "localContext": "Un menuisier en France, un peintre en Wallonie ou un installateur à Bruxelles peut recevoir un accord par mail ou via un logiciel de devis. Conservez la confirmation originale et la bonne version du devis à disposition de l’équipe.",
+    "theProblem": "Le client accepte le devis pendant que vous êtes sur un chantier. Les relances s’arrêtent, mais personne ne sait qui doit vérifier les matériaux, les disponibilités ou le prochain rendez-vous.",
+    "howTheWorkflowWorks": [
+      "Consignez la référence, la version, le statut du devis et le lien vers la confirmation originale dans un tableau partagé auquel l’équipe a déjà accès.",
+      "À la réception d’une réponse ou d’un changement de statut, mettez les relances en pause. Un accord possible reste à vérifier : une réponse enthousiaste ne suffit pas à confirmer l’acceptation.",
+      "Une fois l’accord sur la bonne version confirmé par un membre de l’équipe, créez une seule fiche de suivi interne par référence et version. Indiquez la prestation convenue, le responsable et les vérifications restantes : matériaux, disponibilités ou consignes du client.",
+      "Arrêtez le traitement en cas de version incertaine, de réponse conditionnelle ou de fiche déjà existante. Soumettez les modifications au responsable sans créer de doublon ni planifier le travail."
+    ],
+    "humanApprovalStep": "Le responsable vérifie l’accord original, la prestation convenue et les disponibilités avant de décider de la suite. Le flux ne confirme aucune date, ne commande rien, n’envoie aucun message au client et ne lance pas automatiquement les travaux.",
+    "exampleOutput": "Exemple fictif : devis Q-026 V2 | accord vérifié par l’équipe | relances suspendues | responsable : planning | disponibilité des matériaux et rendez-vous proposé à vérifier.",
+    "faq": [
+      {
+        "question": "Et si le client apprécie le devis mais souhaite une autre date ?",
+        "answer": "Suspendez les relances et placez la réponse dans la liste à vérifier. Une personne détermine si l’accord est conditionné par cette date et choisit la suite."
+      },
+      {
+        "question": "Le flux planifie-t-il les travaux ou envoie-t-il une confirmation ?",
+        "answer": "Non. Il prépare uniquement une fiche interne. Une personne vérifie les disponibilités et décide s’il faut contacter le client."
+      }
+    ]
+  }
+}
