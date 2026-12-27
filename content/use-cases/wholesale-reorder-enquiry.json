@@ -1,0 +1,93 @@
+{
+  "slug": "wholesale-reorder-enquiry",
+  "publishedAt": "2026-12-27",
+  "updatedAt": "2026-12-27",
+  "industry": "E-commerce & Retail",
+  "problem": "Inbox Overload",
+  "regions": [
+    "NL",
+    "BE",
+    "FR"
+  ],
+  "timeSavedPerWeek": 0.5,
+  "estimatedSetupCostEur": 200,
+  "difficulty": "Easy",
+  "toolsUsed": [
+    "Shared inbox",
+    "Product catalogue",
+    "Order spreadsheet"
+  ],
+  "relatedWebelleOffer": "inbox-copilot",
+  "en": {
+    "title": "Turn wholesale reorder emails into review-ready drafts",
+    "metaDescription": "Prepare a wholesale reorder reply without promising stock, price or delivery before a colleague checks.",
+    "summary": "Prepare a wholesale reorder reply without promising stock, price or delivery before a colleague checks.",
+    "localContext": "A small wholesaler serving the Netherlands, Belgium and France can keep the original product codes and reply in the buyer’s language.",
+    "theProblem": "Repeat buyers often reorder by email using old catalogue names, without saying whether a quantity means units or boxes.",
+    "howTheWorkflowWorks": [
+      "Extract the product code, quantity and unit from each line. Keep ambiguous items marked as questions.",
+      "Check product codes against the current catalogue and prepare a reply that asks only for missing details.",
+      "Put the draft and the original request side by side for review."
+    ],
+    "humanApprovalStep": "A colleague checks stock, prices and delivery terms before sending. Stop if the request has been cancelled or already entered as an order.",
+    "exampleOutput": "Fictional example: ‘For item A-12, did you mean six units or six boxes? I’ll confirm availability once we know the quantity.’",
+    "faq": [
+      {
+        "question": "Does this place an order?",
+        "answer": "No. It prepares a draft for a colleague to review."
+      },
+      {
+        "question": "What if a product code has changed?",
+        "answer": "Flag it for review. Do not silently substitute another item."
+      }
+    ]
+  },
+  "nl": {
+    "title": "Maak van herhaalbestellingen per mail een antwoordconcept",
+    "metaDescription": "Bereid een antwoord op een herhaalbestelling voor, zonder voorraad, prijs of levering toe te zeggen vóór controle.",
+    "summary": "Bereid een antwoord op een herhaalbestelling voor, zonder voorraad, prijs of levering toe te zeggen vóór controle.",
+    "localContext": "Een kleine groothandel in Nederland of Vlaanderen kan de oorspronkelijke artikelnummers behouden en antwoorden in de taal van de klant.",
+    "theProblem": "Vaste klanten bestellen soms opnieuw per mail met oude productnamen, zonder te vermelden of een aantal stuks of dozen betekent.",
+    "howTheWorkflowWorks": [
+      "Haal per regel het artikelnummer, het aantal en de eenheid uit de mail. Markeer onduidelijke regels als vraag.",
+      "Controleer de nummers in de actuele catalogus en maak een concept dat alleen naar ontbrekende gegevens vraagt.",
+      "Zet het concept naast het originele bericht voor controle."
+    ],
+    "humanApprovalStep": "Een collega controleert voorraad, prijzen en leveringsafspraken vóór verzending. Stop als de aanvraag is ingetrokken of al als bestelling is ingevoerd.",
+    "exampleOutput": "Fictief voorbeeld: ‘Bedoel je bij artikel A-12 zes stuks of zes dozen? Zodra we het aantal weten, bevestig ik de beschikbaarheid.’",
+    "faq": [
+      {
+        "question": "Plaats ik hiermee een bestelling?",
+        "answer": "Nee. Je krijgt een concept dat een collega controleert."
+      },
+      {
+        "question": "Wat als een artikelnummer is gewijzigd?",
+        "answer": "Markeer het voor controle. Vervang het artikel niet zomaar."
+      }
+    ]
+  },
+  "fr": {
+    "title": "Préparer une réponse aux réassorts demandés par e-mail",
+    "metaDescription": "Préparez un brouillon de réponse sans promettre de stock, de prix ni de délai avant vérification.",
+    "summary": "Préparez un brouillon de réponse sans promettre de stock, de prix ni de délai avant vérification.",
+    "localContext": "Un petit grossiste en France, en Wallonie ou à Bruxelles peut conserver les références d’origine et répondre dans la langue du client.",
+    "theProblem": "Les clients habituels utilisent parfois un ancien nom de produit sans préciser s’ils veulent des pièces ou des cartons.",
+    "howTheWorkflowWorks": [
+      "Relevez la référence, la quantité et l’unité sur chaque ligne. Signalez les lignes ambiguës.",
+      "Vérifiez les références dans le catalogue actuel et préparez un brouillon qui demande seulement les précisions manquantes.",
+      "Présentez le brouillon à côté de la demande d’origine pour relecture."
+    ],
+    "humanApprovalStep": "Une personne vérifie le stock, les tarifs et les modalités de livraison avant l’envoi. Arrêtez si la demande a été annulée ou déjà saisie comme commande.",
+    "exampleOutput": "Exemple fictif : « Pour la référence A-12, souhaitez-vous six pièces ou six cartons ? Je vous confirmerai la disponibilité une fois la quantité précisée. »",
+    "faq": [
+      {
+        "question": "L’outil passe-t-il la commande ?",
+        "answer": "Non. Il prépare un brouillon à faire relire."
+      },
+      {
+        "question": "Que faire si une référence a changé ?",
+        "answer": "Signalez-la pour vérification, sans remplacer le produit automatiquement."
+      }
+    ]
+  }
+}
