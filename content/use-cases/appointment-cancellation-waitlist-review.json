@@ -1,0 +1,93 @@
+{
+  "slug": "appointment-cancellation-waitlist-review",
+  "publishedAt": "2026-12-28",
+  "updatedAt": "2026-12-28",
+  "industry": "Trades & Local Services",
+  "problem": "Lead Tracking",
+  "regions": [
+    "NL",
+    "BE",
+    "FR"
+  ],
+  "timeSavedPerWeek": 0.5,
+  "estimatedSetupCostEur": 200,
+  "difficulty": "Easy",
+  "toolsUsed": [
+    "Shared calendar",
+    "Google Sheets",
+    "Shared inbox"
+  ],
+  "relatedWebelleOffer": "lead-desk",
+  "en": {
+    "title": "Fill cancelled appointments with a reviewed waiting-list offer",
+    "metaDescription": "Prepare a waiting-list offer for a cancelled appointment without automatically booking or contacting anyone.",
+    "summary": "A free slot appears. A shared waiting list shows which existing customer request might fit, so your team can prepare an offer rather than search old messages.",
+    "localContext": "A small hair salon or bicycle repair shop in the Netherlands, Belgium or France can keep preferred dates and the customer's language in its shared list.",
+    "theProblem": "When an appointment is cancelled, staff may not remember which customers explicitly asked for an earlier slot. Sending several offers for the same time can cause confusion.",
+    "howTheWorkflowWorks": [
+      "Record requested appointment length, preferred dates and whether the customer asked to be contacted about an opening.",
+      "When an appointment is cancelled, check the calendar and filter open requests that fit the available slot.",
+      "Choose one suitable request and prepare a draft that specifies the available time, without confirming a booking."
+    ],
+    "humanApprovalStep": "A colleague checks the request, contact preference and live calendar before sending. Stop if the slot has been filled, the request withdrawn or the customer has declined further contact. Wait for acceptance before updating the calendar.",
+    "exampleOutput": "Fictional example: Thursday 10:30, 45 minutes available. Candidate request: earlier bicycle service. Draft: ‘A slot has opened on Thursday at 10:30. Would that suit you? We’ll confirm after your reply.’",
+    "faq": [
+      {
+        "question": "Will it message the entire waiting list?",
+        "answer": "No. It proposes one draft for review; your team decides whom to contact."
+      },
+      {
+        "question": "Does it automatically book the appointment?",
+        "answer": "No. A colleague checks the reply and availability before making a booking."
+      }
+    ]
+  },
+  "nl": {
+    "title": "Vul vrijgekomen afspraken met een aanbod aan je wachtlijst",
+    "metaDescription": "Bereid bij een geannuleerde afspraak een aanbod aan de wachtlijst voor, zonder automatisch iemand te boeken of te benaderen.",
+    "summary": "Er komt een plek vrij. In een gedeelde wachtlijst ziet je team welke bestaande aanvraag mogelijk past, zonder oude berichten te doorzoeken.",
+    "localContext": "Een kleine kapsalon of fietsenmaker in Nederland of Vlaanderen kan de gewenste dagen en taal van de klant in de gedeelde lijst bewaren.",
+    "theProblem": "Bij een annulering weten medewerkers niet altijd meer welke klanten om een eerdere afspraak vroegen. Meerdere aanbiedingen voor hetzelfde tijdstip kunnen verwarring geven.",
+    "howTheWorkflowWorks": [
+      "Noteer de gewenste duur van de afspraak, voorkeursdagen en of de klant om een bericht bij een vrijgekomen plek heeft gevraagd.",
+      "Controleer bij een annulering de agenda en filter op open aanvragen die in de vrijgekomen tijd passen.",
+      "Kies één passende aanvraag en maak een concept met het beschikbare tijdstip, zonder een boeking te bevestigen."
+    ],
+    "humanApprovalStep": "Een collega controleert de aanvraag, contactvoorkeur en actuele agenda vóór verzending. Stop als de plek bezet is, de aanvraag is ingetrokken of de klant geen verdere berichten wil. Werk de agenda pas bij na akkoord.",
+    "exampleOutput": "Fictief voorbeeld: donderdag 10.30 uur, 45 minuten vrij. Aanvraag: eerder terecht voor fietsservice. Concept: ‘Er is donderdag om 10.30 uur een plek vrijgekomen. Komt dat uit? Na je antwoord bevestigen we de afspraak.’",
+    "faq": [
+      {
+        "question": "Krijgt de hele wachtlijst een bericht?",
+        "answer": "Nee. Het hulpmiddel stelt één concept voor; je team bepaalt wie het benadert."
+      },
+      {
+        "question": "Wordt de afspraak automatisch ingepland?",
+        "answer": "Nee. Een collega controleert het antwoord en de beschikbaarheid vóór het inplannen."
+      }
+    ]
+  },
+  "fr": {
+    "title": "Proposer un créneau libéré à un client sur liste d’attente",
+    "metaDescription": "Préparez une proposition après une annulation, sans réserver le créneau ni contacter automatiquement les clients.",
+    "summary": "Un créneau se libère. Une liste d’attente partagée montre quelles demandes pourraient convenir, sans relire tous les anciens messages.",
+    "localContext": "Un petit salon de coiffure ou atelier de réparation de vélos en France, en Wallonie ou à Bruxelles peut noter les jours souhaités et la langue du client dans la liste partagée.",
+    "theProblem": "Lors d’une annulation, l’équipe ne se souvient pas toujours des clients qui ont demandé un rendez-vous plus tôt. Plusieurs propositions pour le même créneau peuvent créer de la confusion.",
+    "howTheWorkflowWorks": [
+      "Notez la durée souhaitée, les jours préférés et si le client a demandé à être prévenu d’un désistement.",
+      "En cas d’annulation, consultez l’agenda et filtrez les demandes qui correspondent au créneau disponible.",
+      "Choisissez une demande adaptée et préparez un brouillon indiquant l’heure disponible, sans confirmer la réservation."
+    ],
+    "humanApprovalStep": "Une personne vérifie la demande, la préférence de contact et l’agenda à jour avant l’envoi. Arrêtez si le créneau est repris, la demande retirée ou si le client ne souhaite plus être contacté. Attendez son accord avant de mettre à jour l’agenda.",
+    "exampleOutput": "Exemple fictif : jeudi 10 h 30, 45 minutes disponibles. Demande : avancer une révision de vélo. Brouillon : « Un créneau s’est libéré jeudi à 10 h 30. Est-ce que cela vous conviendrait ? Nous confirmerons après votre réponse. »",
+    "faq": [
+      {
+        "question": "Toute la liste d’attente recevra-t-elle un message ?",
+        "answer": "Non. L’outil propose un brouillon ; votre équipe décide à qui l’envoyer."
+      },
+      {
+        "question": "Le rendez-vous est-il réservé automatiquement ?",
+        "answer": "Non. Une personne vérifie la réponse et les disponibilités avant de le réserver."
+      }
+    ]
+  }
+}
