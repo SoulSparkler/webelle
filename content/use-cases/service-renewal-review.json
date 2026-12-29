@@ -1,0 +1,93 @@
+{
+  "slug": "service-renewal-review",
+  "publishedAt": "2026-12-29",
+  "updatedAt": "2026-12-29",
+  "industry": "Agencies & B2B",
+  "problem": "Lead Tracking",
+  "regions": [
+    "NL",
+    "BE",
+    "FR"
+  ],
+  "timeSavedPerWeek": 0.5,
+  "estimatedSetupCostEur": 250,
+  "difficulty": "Easy",
+  "toolsUsed": [
+    "Google Sheets",
+    "Calendar",
+    "Email"
+  ],
+  "relatedWebelleOffer": "lead-desk",
+  "en": {
+    "title": "Prepare service renewal reviews before current agreements end",
+    "metaDescription": "Queue service agreements for internal review before their end dates, with draft check-in messages for authorised contacts.",
+    "summary": "A weekly review list helps small agencies and service providers see which current client relationships require a decision, without assuming that an agreement will renew.",
+    "localContext": "A web agency in the Netherlands, a Flemish IT provider or a French maintenance business can keep the service reference, current end date and customer language in a shared list.",
+    "theProblem": "An existing client’s service period can end before anyone has checked whether the client needs continued support. A hurried message may offer outdated terms or imply a renewal that has not been agreed.",
+    "howTheWorkflowWorks": [
+      "Record each current service reference, end date, responsible colleague and authorised review contact from verified records.",
+      "At the start of each week, flag service periods approaching their recorded end dates. Mark missing or conflicting dates for manual review.",
+      "For an eligible record, prepare a neutral check-in draft asking whether the customer wishes to discuss continued service; do not generate or promise prices or terms."
+    ],
+    "humanApprovalStep": "The responsible colleague checks the actual agreement, contact preferences and current client status before sending. Stop if the client has declined, the agreement is closed, the date is uncertain or the renewal is already handled. Never extend the service or create an invoice automatically.",
+    "exampleOutput": "Fictional example: Service S-18, recorded end date 15 February, owner: account manager. Draft: ‘Your current maintenance period is due to end on 15 February. Would you like to discuss support for the next period?’",
+    "faq": [
+      {
+        "question": "Will the workflow renew my client’s service automatically?",
+        "answer": "No. It creates a review item and a draft; the team handles any agreement separately."
+      },
+      {
+        "question": "What if the date or existing terms are unclear?",
+        "answer": "Mark the item for manual review and do not send a draft until the records have been checked."
+      }
+    ]
+  },
+  "nl": {
+    "title": "Bereid de evaluatie van lopende diensten vóór de einddatum voor",
+    "metaDescription": "Zet overeenkomsten die bijna aflopen op een interne controlelijst en maak conceptberichten voor bevoegde contactpersonen.",
+    "summary": "Een wekelijkse lijst laat kleine bureaus en dienstverleners zien voor welke bestaande klanten een beslissing nodig is, zonder ervan uit te gaan dat een overeenkomst wordt verlengd.",
+    "localContext": "Een webbureau in Nederland, een Vlaamse IT-dienstverlener of een onderhoudsbedrijf kan de referentie, actuele einddatum en taal van de klant in één gedeelde lijst bijhouden.",
+    "theProblem": "Een lopende dienst kan aflopen voordat iemand nagaat of de klant verdere ondersteuning nodig heeft. Een gehaast bericht kan oude voorwaarden noemen of een nog niet afgesproken verlenging suggereren.",
+    "howTheWorkflowWorks": [
+      "Neem de referentie van de lopende dienst, einddatum, verantwoordelijke collega en bevoegde contactpersoon over uit gecontroleerde gegevens.",
+      "Markeer aan het begin van de week diensten waarvan de vastgelegde einddatum nadert. Zet ontbrekende of tegenstrijdige data apart voor controle.",
+      "Maak voor geschikte dossiers een neutraal concept waarin je vraagt of de klant verdere ondersteuning wil bespreken. Bedenk of beloof geen prijzen of voorwaarden."
+    ],
+    "humanApprovalStep": "De verantwoordelijke collega controleert de overeenkomst, contactvoorkeur en actuele klantstatus vóór verzending. Stop als de klant heeft afgezien, de overeenkomst gesloten is, de datum onzeker is of de verlenging al is afgehandeld. Verleng de dienst niet automatisch en maak geen factuur aan.",
+    "exampleOutput": "Fictief voorbeeld: dienst S-18, einddatum 15 februari, verantwoordelijke: accountmanager. Concept: ‘Je huidige onderhoudsperiode loopt volgens onze gegevens af op 15 februari. Wil je ondersteuning voor de volgende periode bespreken?’",
+    "faq": [
+      {
+        "question": "Wordt de dienst van mijn klant automatisch verlengd?",
+        "answer": "Nee. Je krijgt een controlepunt en een concept; je team regelt een eventuele overeenkomst afzonderlijk."
+      },
+      {
+        "question": "Wat als de datum of huidige voorwaarden niet duidelijk zijn?",
+        "answer": "Markeer het dossier voor handmatige controle en verstuur niets voordat de gegevens zijn nagekeken."
+      }
+    ]
+  },
+  "fr": {
+    "title": "Préparer le point sur les services avant leur date de fin",
+    "metaDescription": "Repérez les prestations qui approchent de leur échéance et préparez un brouillon destiné au contact habilité.",
+    "summary": "Une liste hebdomadaire aide les petites agences et entreprises de services à identifier les dossiers clients qui nécessitent une décision, sans supposer de renouvellement.",
+    "localContext": "Une agence web en France, un prestataire informatique en Wallonie ou une entreprise de maintenance à Bruxelles peut conserver la référence de la prestation, sa date de fin et la langue du client dans un tableau partagé.",
+    "theProblem": "Une prestation peut arriver à son terme avant que l’équipe ait vérifié si le client souhaite poursuivre. Un message rédigé trop vite risque de mentionner d’anciennes conditions ou de laisser croire qu’un renouvellement est acquis.",
+    "howTheWorkflowWorks": [
+      "Relevez la référence de la prestation en cours, la date de fin, le responsable et le contact habilité à partir des informations vérifiées.",
+      "En début de semaine, signalez les prestations dont la date de fin approche. Isolez les dates manquantes ou contradictoires pour vérification.",
+      "Pour les dossiers éligibles, préparez un brouillon neutre proposant d’échanger sur la suite du service, sans inventer ni promettre de tarifs ou de conditions."
+    ],
+    "humanApprovalStep": "Le responsable vérifie les conditions existantes, la préférence de contact et la situation actuelle du client avant l’envoi. Arrêtez si le client a refusé, si la prestation est clôturée, si la date est incertaine ou si le renouvellement est déjà traité. Ne prolongez aucune prestation et n’émettez aucune facture automatiquement.",
+    "exampleOutput": "Exemple fictif : prestation S-18, date de fin notée au 15 février, responsable : chargé de clientèle. Brouillon : « Votre période de maintenance actuelle doit se terminer le 15 février. Souhaitez-vous échanger sur l’assistance pour la période suivante ? »",
+    "faq": [
+      {
+        "question": "Le service de mon client sera-t-il renouvelé automatiquement ?",
+        "answer": "Non. Le système propose un dossier à vérifier et un brouillon ; l’équipe gère séparément tout accord."
+      },
+      {
+        "question": "Et si la date ou les conditions en cours ne sont pas claires ?",
+        "answer": "Signalez le dossier pour vérification manuelle et n’envoyez rien avant d’avoir contrôlé les informations."
+      }
+    ]
+  }
+}
