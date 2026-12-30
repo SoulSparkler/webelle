@@ -1,0 +1,93 @@
+{
+  "slug": "return-request-triage",
+  "publishedAt": "2026-12-30",
+  "updatedAt": "2026-12-30",
+  "industry": "E-commerce & Retail",
+  "problem": "Inbox Overload",
+  "regions": [
+    "NL",
+    "BE",
+    "FR"
+  ],
+  "timeSavedPerWeek": 0.5,
+  "estimatedSetupCostEur": 250,
+  "difficulty": "Easy",
+  "toolsUsed": [
+    "Shared inbox",
+    "Order list",
+    "Approved reply templates"
+  ],
+  "relatedWebelleOffer": "inbox-copilot",
+  "en": {
+    "title": "Prepare return-request replies for review",
+    "metaDescription": "Organise incoming return requests and draft responses without deciding eligibility or issuing a refund.",
+    "summary": "A small shop can collect the information needed for a return enquiry in one place, so the owner can review the case before it moves forward.",
+    "localContext": "A Dutch webshop, a Flemish retailer or a French online shop may receive messages in different languages. Keep the buyer’s own wording, original order reference and applicable approved instructions available to the reviewer.",
+    "theProblem": "Return enquiries often arrive without the order reference or the specific item. Staff may spend time searching emails or respond before they have the right information.",
+    "howTheWorkflowWorks": [
+      "Record the order reference, item and requested outcome from the message; mark information that is missing or unclear.",
+      "Match the reference against the authorised order list. If no unique match exists, prepare a draft asking for the missing information.",
+      "Create a review item with an owner and a draft based only on approved reply templates. Keep the original request attached for the reviewer."
+    ],
+    "humanApprovalStep": "A colleague checks the records and applicable policy before deciding what to offer or send. Stop if the return is already handled, the buyer withdraws the request or the records disagree. Never approve or reject a return, change an order, create a shipping label or issue a refund automatically.",
+    "exampleOutput": "Fictional example: order R-42, buyer requested a return, product reference missing. Draft: ‘Could you confirm which item from order R-42 you would like to return? We’ll check your request and get back to you.’",
+    "faq": [
+      {
+        "question": "Can the system decide whether a return is eligible?",
+        "answer": "No. It flags the request for a human decision using the relevant information."
+      },
+      {
+        "question": "Will it automatically refund the purchase?",
+        "answer": "No. It prepares a review item and a draft; any refund is a separate authorised action."
+      }
+    ]
+  },
+  "nl": {
+    "title": "Maak antwoordconcepten voor retouraanvragen",
+    "metaDescription": "Orden binnenkomende retouraanvragen en bereid antwoorden voor, zonder automatisch een retour te beoordelen of geld terug te storten.",
+    "summary": "Een kleine winkel kan de benodigde informatie per retouraanvraag op één plek verzamelen, zodat de ondernemer het dossier kan beoordelen voordat het verdergaat.",
+    "localContext": "Een Nederlandse webshop, Vlaamse winkel of Franse webwinkel kan berichten in verschillende talen ontvangen. Houd de oorspronkelijke formulering van de klant, het bestelnummer en de goedgekeurde instructies beschikbaar voor controle.",
+    "theProblem": "Bij een retouraanvraag ontbreekt soms het bestelnummer of het betreffende artikel. Medewerkers verliezen tijd met zoeken in hun inbox of antwoorden zonder de juiste gegevens.",
+    "howTheWorkflowWorks": [
+      "Noteer het bestelnummer, artikel en gewenste uitkomst uit het bericht. Markeer ontbrekende of onduidelijke gegevens.",
+      "Vergelijk het nummer met de geautoriseerde bestellijst. Als er geen unieke overeenkomst is, maak dan een concept waarin je naar de ontbrekende gegevens vraagt.",
+      "Maak een controlepunt met een verantwoordelijke en een antwoordconcept op basis van goedgekeurde sjablonen. Bewaar het oorspronkelijke verzoek bij het dossier."
+    ],
+    "humanApprovalStep": "Een collega controleert de gegevens en het toepasselijke retourbeleid voordat er iets wordt aangeboden of verstuurd. Stop als de retour al is afgehandeld, de klant het verzoek intrekt of gegevens niet overeenkomen. Keur nooit automatisch iets goed of af, wijzig geen bestelling, maak geen verzendlabel aan en stort geen geld terug.",
+    "exampleOutput": "Fictief voorbeeld: bestelling R-42, retour gevraagd, artikelnummer ontbreekt. Concept: ‘Kun je aangeven welk artikel uit bestelling R-42 je wilt retourneren? We bekijken je aanvraag en komen erop terug.’",
+    "faq": [
+      {
+        "question": "Kan het systeem bepalen of een retour is toegestaan?",
+        "answer": "Nee. Het zet de aanvraag met de relevante gegevens klaar voor een menselijke beslissing."
+      },
+      {
+        "question": "Wordt het aankoopbedrag automatisch teruggestort?",
+        "answer": "Nee. Er wordt alleen een controlepunt en een concept voorbereid. Terugbetalen is een afzonderlijke geautoriseerde handeling."
+      }
+    ]
+  },
+  "fr": {
+    "title": "Préparer des brouillons de réponse aux demandes de retour",
+    "metaDescription": "Organisez les demandes de retour et préparez les réponses, sans décider de leur recevabilité ni lancer de remboursement.",
+    "summary": "Une petite boutique peut centraliser les informations nécessaires à chaque demande de retour afin que le responsable vérifie le dossier avant de poursuivre.",
+    "localContext": "Une boutique en ligne en France, un commerce en Wallonie ou une boutique à Bruxelles peut recevoir des messages dans plusieurs langues. Conservez les mots du client, la référence de commande et les consignes validées à disposition du responsable.",
+    "theProblem": "Les demandes de retour arrivent parfois sans numéro de commande ou sans référence de l’article concerné. L’équipe risque de perdre du temps à chercher les messages ou de répondre avec des informations incomplètes.",
+    "howTheWorkflowWorks": [
+      "Relevez le numéro de commande, l’article et la demande du client. Indiquez les informations manquantes ou ambiguës.",
+      "Comparez la référence à la liste de commandes autorisée. Sans correspondance unique, préparez un brouillon demandant les précisions nécessaires.",
+      "Créez un dossier à vérifier, attribué à une personne, et un brouillon fondé sur les modèles de réponse validés. Gardez le message d’origine dans le dossier."
+    ],
+    "humanApprovalStep": "Une personne vérifie les informations et la politique applicable avant de décider de la réponse à envoyer. Arrêtez si le retour est déjà traité, si le client retire sa demande ou si les données se contredisent. N’acceptez ni ne refusez automatiquement les retours, ne modifiez aucune commande, ne créez pas de bordereau et ne lancez pas de remboursement.",
+    "exampleOutput": "Exemple fictif : commande R-42, retour demandé, référence de l’article manquante. Brouillon : « Pourriez-vous préciser quel article de la commande R-42 vous souhaitez retourner ? Nous examinerons votre demande et reviendrons vers vous. »",
+    "faq": [
+      {
+        "question": "Le système décide-t-il si un retour est recevable ?",
+        "answer": "Non. Il présente les informations utiles à une personne qui prend la décision."
+      },
+      {
+        "question": "Le remboursement est-il automatique ?",
+        "answer": "Non. Seuls le dossier et le brouillon sont préparés. Le remboursement fait l’objet d’une autorisation distincte."
+      }
+    ]
+  }
+}
