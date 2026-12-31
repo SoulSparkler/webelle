@@ -1,0 +1,93 @@
+{
+  "slug": "custom-product-proof-review",
+  "publishedAt": "2026-12-31",
+  "updatedAt": "2026-12-31",
+  "industry": "E-commerce & Retail",
+  "problem": "Admin & Proposals",
+  "regions": [
+    "NL",
+    "BE",
+    "FR"
+  ],
+  "timeSavedPerWeek": 0.5,
+  "estimatedSetupCostEur": 250,
+  "difficulty": "Easy",
+  "toolsUsed": [
+    "Shared inbox",
+    "Order list",
+    "Proof checklist"
+  ],
+  "relatedWebelleOffer": "workflow-automation",
+  "en": {
+    "title": "Track design proofs for personalised orders",
+    "metaDescription": "Keep the latest design proof and customer response together before a personalised product goes into production.",
+    "summary": "A shared checklist helps a small maker distinguish a proof that is awaiting customer review from one that has been explicitly approved.",
+    "localContext": "A Dutch sign maker, a Flemish engraving studio or a French print shop can record the exact requested spelling, design version and preferred customer language in its existing order list.",
+    "theProblem": "A customer asks for a personalised item and then requests a spelling or colour change. If a team member works from an older attachment, the wrong version could go into production.",
+    "howTheWorkflowWorks": [
+      "Record the order reference, the requested customisation and current proof version, with a link to the original request in the authorised order system.",
+      "When the customer replies, flag any requested changes and mark the version as requiring review. A general positive reaction is not treated as approval.",
+      "Prepare one internal checklist showing the current proof, the customer’s response and anything still to verify. Keep older versions distinguishable and mark them obsolete only after a reviewer checks."
+    ],
+    "humanApprovalStep": "A team member checks the exact wording, current proof, order reference and explicit customer approval before releasing the order for production. Stop if the version changes, the response is ambiguous, the order is cancelled or the proof already has an active review. Do not send customer messages or release production automatically.",
+    "exampleOutput": "Fictional example: order P-37, proof V2, requested spelling change recorded. Status: awaiting customer review. Next step: verify corrected artwork and prepare proof for approval; production remains on hold.",
+    "faq": [
+      {
+        "question": "Does it generate the artwork?",
+        "answer": "No. It organises proof versions and the review status; the maker still creates and checks the design."
+      },
+      {
+        "question": "What if the customer requests another change after approval?",
+        "answer": "Put the order back into review and confirm the revised proof before production."
+      }
+    ]
+  },
+  "nl": {
+    "title": "Houd ontwerpgoedkeuringen voor gepersonaliseerde bestellingen bij",
+    "metaDescription": "Bewaar het nieuwste ontwerp en de reactie van de klant bij elkaar voordat een gepersonaliseerd product in productie gaat.",
+    "summary": "Een gedeelde checklist helpt een kleine maker onderscheid te maken tussen ontwerpen die wachten op een reactie en ontwerpen die expliciet zijn goedgekeurd.",
+    "localContext": "Een Nederlandse signmaker, Vlaamse graveerstudio of Franse drukkerij kan de gewenste spelling, ontwerpversie en taal van de klant in de bestaande bestellijst opnemen.",
+    "theProblem": "Een klant bestelt een gepersonaliseerd product en vraagt daarna om een andere spelling of kleur. Als iemand met een oudere bijlage werkt, kan de verkeerde versie in productie gaan.",
+    "howTheWorkflowWorks": [
+      "Noteer het bestelnummer, de gevraagde personalisatie en de actuele ontwerpversie, met een link naar het oorspronkelijke verzoek in het geautoriseerde bestelsysteem.",
+      "Markeer wijzigingen zodra de klant reageert en zet de versie op ‘wacht op controle’. Een algemene positieve reactie geldt niet als goedkeuring.",
+      "Maak één interne checklist met het actuele ontwerp, de reactie van de klant en de openstaande controles. Houd oudere versies herkenbaar en markeer ze pas als vervallen na controle."
+    ],
+    "humanApprovalStep": "Een collega controleert de exacte tekst, het actuele ontwerp, het bestelnummer en de expliciete klantgoedkeuring vóór vrijgave voor productie. Stop als de versie verandert, de reactie onduidelijk is, de bestelling wordt geannuleerd of het ontwerp al in behandeling is. Verstuur niets naar de klant en start de productie niet automatisch.",
+    "exampleOutput": "Fictief voorbeeld: bestelling P-37, ontwerp V2, gevraagde spellingswijziging vastgelegd. Status: wacht op klantcontrole. Volgende stap: controleer het aangepaste ontwerp en maak het klaar voor goedkeuring; productie blijft gepauzeerd.",
+    "faq": [
+      {
+        "question": "Maakt het hulpmiddel ook het ontwerp?",
+        "answer": "Nee. Het ordent de versies en de controlestatus; de maker maakt en controleert het ontwerp zelf."
+      },
+      {
+        "question": "Wat als de klant na goedkeuring nog een wijziging vraagt?",
+        "answer": "Zet de bestelling opnieuw op controle en bevestig het aangepaste ontwerp vóór productie."
+      }
+    ]
+  },
+  "fr": {
+    "title": "Suivre la validation des maquettes de commandes personnalisées",
+    "metaDescription": "Retrouvez la dernière maquette et la réponse du client avant de lancer la fabrication d’un produit personnalisé.",
+    "summary": "Une liste de contrôle partagée aide un petit atelier à distinguer les maquettes en attente de retour de celles que le client a explicitement validées.",
+    "localContext": "Un atelier de signalétique aux Pays-Bas, un graveur en Wallonie ou un imprimeur en France peut noter l’orthographe exacte demandée, la version de la maquette et la langue du client dans son registre de commandes.",
+    "theProblem": "Un client commande un article personnalisé puis demande un changement d’orthographe ou de couleur. Si une personne utilise une ancienne pièce jointe, la mauvaise version risque d’être fabriquée.",
+    "howTheWorkflowWorks": [
+      "Notez la référence de commande, la personnalisation demandée et la version actuelle de la maquette, avec un lien vers la demande d’origine dans l’outil de commande autorisé.",
+      "À réception de la réponse du client, signalez les modifications demandées et marquez la version comme restant à vérifier. Une réaction positive ne vaut pas validation.",
+      "Préparez une seule liste de contrôle interne regroupant la maquette actuelle, la réponse du client et les points restant à vérifier. Distinguez les anciennes versions et ne les marquez comme obsolètes qu’après vérification."
+    ],
+    "humanApprovalStep": "Une personne contrôle le texte exact, la version actuelle, la référence de commande et la validation explicite du client avant de lancer la fabrication. Arrêtez si la version change, si la réponse est ambiguë, si la commande est annulée ou si la maquette est déjà en cours de vérification. N’envoyez aucun message au client et ne lancez aucune fabrication automatiquement.",
+    "exampleOutput": "Exemple fictif : commande P-37, maquette V2, correction orthographique demandée et enregistrée. Statut : en attente de validation du client. Vérifier la maquette corrigée et la préparer pour validation ; fabrication suspendue.",
+    "faq": [
+      {
+        "question": "L’outil crée-t-il la maquette ?",
+        "answer": "Non. Il organise les versions et le suivi de validation ; le fabricant crée et vérifie lui-même la maquette."
+      },
+      {
+        "question": "Et si le client demande une modification après validation ?",
+        "answer": "Remettez la commande en attente de vérification et faites valider la version corrigée avant fabrication."
+      }
+    ]
+  }
+}
