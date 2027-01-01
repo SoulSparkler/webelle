@@ -1,5 +1,12 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  async redirects() {
+    return [
+      { source: "/kits", destination: "/", permanent: false },
+      { source: "/results/:path*", destination: "/", permanent: false },
+      { source: "/prompts/business-in-a-box", destination: "/", permanent: false },
+    ]
+  },
   typescript: {
     ignoreBuildErrors: true,
   },

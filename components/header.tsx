@@ -12,7 +12,6 @@ interface HeaderProps {
 
 const kitNavigation: Array<{ label: string; href: string; view: ViewType }> = [
   { label: "Find Your Business", href: getViewPath("quiz"), view: "quiz" },
-  { label: "Browse Kits", href: getViewPath("kits"), view: "kits" },
   { label: "The Starter", href: getViewPath("newsletter"), view: "newsletter" },
   { label: "Blog", href: getViewPath("blog"), view: "blog" },
 ]

@@ -12,7 +12,6 @@ export function Footer() {
         </p>
         <div className="flex gap-4 flex-wrap justify-center text-sm">
           <a className="underline underline-offset-4" href="mailto:hello@webelle.store">Contact</a>
-          <a className="underline underline-offset-4" href="/kits">Starter kits</a>
           <a className="underline underline-offset-4" href="/quiz">Business quiz</a>
           <a className="underline underline-offset-4" href="/meta-ads">Meta Ads &amp; tracking</a>
           <a className="underline underline-offset-4" href="/use-cases">Use Cases</a>
