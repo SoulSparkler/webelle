@@ -1,0 +1,93 @@
+{
+  "slug": "supplier-delivery-delay-review",
+  "publishedAt": "2027-01-01",
+  "updatedAt": "2027-01-01",
+  "industry": "E-commerce & Retail",
+  "problem": "Inbox Overload",
+  "regions": [
+    "NL",
+    "BE",
+    "FR"
+  ],
+  "timeSavedPerWeek": 0.5,
+  "estimatedSetupCostEur": 250,
+  "difficulty": "Easy",
+  "toolsUsed": [
+    "Shared inbox",
+    "Order list",
+    "Spreadsheet"
+  ],
+  "relatedWebelleOffer": "workflow-automation",
+  "en": {
+    "title": "Spot customer orders affected by supplier delays",
+    "metaDescription": "Flag customer orders that need review when a supplier reports a delay, without promising new delivery dates.",
+    "summary": "A shared checklist helps a small retailer see which open orders might be affected by a supplier update and prepare an honest response for review.",
+    "localContext": "A Dutch furniture shop, a Flemish specialist retailer or a French homewares business can keep its own article references, supplier order references and customer language in a shared order list.",
+    "theProblem": "A supplier announces a postponed delivery in an email. The team must work out which customer orders depend on the missing goods, but that information may be scattered across several spreadsheets.",
+    "howTheWorkflowWorks": [
+      "Record the supplier reference, affected product and any stated delivery window from the original message. Leave uncertain dates blank.",
+      "Compare the affected product and supplier reference with open customer orders. Flag only matching records and any ambiguous matches for review.",
+      "Create one internal checklist per affected order with a responsible colleague and a draft status update; do not invent delivery dates."
+    ],
+    "humanApprovalStep": "A colleague verifies the supplier update, current stock and customer order before deciding what to send. Stop when the order is cancelled, goods have arrived, the supplier update is obsolete or the match is uncertain. Never send updates, reorder goods or change customer orders automatically.",
+    "exampleOutput": "Fictional example: Supplier order S-81 moved to a later date; customer order C-42 may be affected. Draft: ‘Our supplier has reported a delay. We are checking the impact on your order and will update you once we have verified information.’",
+    "faq": [
+      {
+        "question": "Can it promise a replacement delivery date?",
+        "answer": "No. It flags the possible delay for review and uses only verified information."
+      },
+      {
+        "question": "Will it automatically order replacement stock?",
+        "answer": "No. Any purchasing decision remains with the responsible person."
+      }
+    ]
+  },
+  "nl": {
+    "title": "Signaleer klantbestellingen die door leveranciersvertraging worden geraakt",
+    "metaDescription": "Markeer klantbestellingen die controle nodig hebben bij een leveranciersvertraging, zonder nieuwe levertijden te beloven.",
+    "summary": "Met een gedeelde checklist ziet een kleine winkel welke open bestellingen mogelijk geraakt worden door een leveranciersbericht en kan het team een eerlijk antwoord voorbereiden.",
+    "localContext": "Een Nederlandse meubelzaak, Vlaamse speciaalzaak of Franse woonwinkel kan de eigen artikelnummers, leveranciersreferenties en taal van de klant in een gedeelde bestellijst bijhouden.",
+    "theProblem": "Een leverancier meldt per e-mail een uitgestelde levering. Medewerkers moeten uitzoeken welke klantbestellingen afhankelijk zijn van de ontbrekende artikelen, terwijl de informatie verspreid kan staan over meerdere lijsten.",
+    "howTheWorkflowWorks": [
+      "Noteer de leveranciersreferentie, het artikel en de eventueel genoemde leverperiode uit het oorspronkelijke bericht. Laat onzekere datums leeg.",
+      "Vergelijk het artikel en de leveranciersreferentie met open klantbestellingen. Markeer overeenkomende dossiers en onduidelijke matches voor controle.",
+      "Maak per mogelijk getroffen bestelling één interne checklist met een verantwoordelijke en een conceptstatusbericht. Verzin geen levertijden."
+    ],
+    "humanApprovalStep": "Een collega controleert het leveranciersbericht, de actuele voorraad en de klantbestelling voordat iets wordt verstuurd. Stop als de bestelling is geannuleerd, de goederen zijn binnengekomen, het bericht verouderd is of de match onzeker is. Verstuur niets, bestel geen voorraad bij en wijzig geen klantbestelling automatisch.",
+    "exampleOutput": "Fictief voorbeeld: leveranciersbestelling S-81 uitgesteld; klantbestelling C-42 mogelijk geraakt. Concept: ‘Onze leverancier heeft een vertraging gemeld. We bekijken wat dit voor je bestelling betekent en laten iets weten zodra we betrouwbare informatie hebben.’",
+    "faq": [
+      {
+        "question": "Kan het een nieuwe leverdatum beloven?",
+        "answer": "Nee. Het markeert de mogelijke vertraging voor controle en gebruikt alleen geverifieerde informatie."
+      },
+      {
+        "question": "Wordt er automatisch vervangende voorraad besteld?",
+        "answer": "Nee. De verantwoordelijke beslist afzonderlijk over inkopen."
+      }
+    ]
+  },
+  "fr": {
+    "title": "Repérer les commandes clients touchées par un retard fournisseur",
+    "metaDescription": "Signalez les commandes à vérifier lorsqu’un fournisseur annonce un retard, sans promettre de nouvelle date de livraison.",
+    "summary": "Une liste de contrôle partagée aide un petit commerce à repérer les commandes susceptibles d’être concernées et à préparer une réponse honnête à faire relire.",
+    "localContext": "Un magasin de meubles aux Pays-Bas, un commerce spécialisé en Wallonie ou une boutique de décoration en France peut conserver ses références d’articles, celles du fournisseur et la langue du client dans un registre partagé.",
+    "theProblem": "Un fournisseur annonce par e-mail un report de livraison. L’équipe doit déterminer quelles commandes clients dépendent des articles manquants alors que les informations peuvent être réparties entre plusieurs tableaux.",
+    "howTheWorkflowWorks": [
+      "Relevez la référence fournisseur, l’article concerné et la période de livraison éventuellement indiquée dans le message d’origine. Laissez les dates incertaines vides.",
+      "Comparez l’article et la référence fournisseur aux commandes clients en cours. Signalez les correspondances et les rapprochements incertains pour vérification.",
+      "Préparez une seule liste de contrôle par commande potentiellement concernée, avec un responsable et un brouillon de message d’information. N’inventez aucune date de livraison."
+    ],
+    "humanApprovalStep": "Une personne vérifie le message du fournisseur, le stock actuel et la commande du client avant de décider de la réponse à envoyer. Arrêtez si la commande est annulée, si les marchandises sont arrivées, si le message est obsolète ou si le rapprochement est incertain. N’envoyez aucun message, ne commandez aucun stock et ne modifiez aucune commande automatiquement.",
+    "exampleOutput": "Exemple fictif : commande fournisseur S-81 reportée ; commande client C-42 potentiellement concernée. Brouillon : « Notre fournisseur nous signale un retard. Nous vérifions les conséquences pour votre commande et reviendrons vers vous dès que nous disposerons d’informations confirmées. »",
+    "faq": [
+      {
+        "question": "L’outil peut-il promettre une nouvelle date de livraison ?",
+        "answer": "Non. Il signale le retard possible pour vérification et n’utilise que des informations confirmées."
+      },
+      {
+        "question": "Commande-t-il automatiquement du stock de remplacement ?",
+        "answer": "Non. Toute décision d’achat reste du ressort du responsable."
+      }
+    ]
+  }
+}
