@@ -1,0 +1,67 @@
+{
+  "slug": "job-completion-invoice-checklist",
+  "publishedAt": "2027-01-02",
+  "updatedAt": "2027-01-02",
+  "industry": "Trades & Local Services",
+  "problem": "Admin & Proposals",
+  "regions": ["NL", "BE", "FR"],
+  "timeSavedPerWeek": 0.5,
+  "estimatedSetupCostEur": 250,
+  "difficulty": "Easy",
+  "toolsUsed": ["Job register", "Shared inbox", "Spreadsheet"],
+  "relatedWebelleOffer": "workflow-automation",
+  "en": {
+    "title": "Check completed jobs before preparing invoices",
+    "metaDescription": "Bring job completion notes and agreed quote details into one review checklist before preparing an invoice.",
+    "summary": "A small trades business can spot completed jobs awaiting administrative review and identify missing information before preparing an invoice.",
+    "localContext": "A Dutch decorator, a Belgian joiner or a French repair business can keep its own job references, accepted quote versions and work completion records in a shared register.",
+    "theProblem": "Work is finished, but the office still needs to check which quote was accepted, whether any approved extras were recorded and whether the completion note is available. Jobs can remain stuck in the administrative queue.",
+    "howTheWorkflowWorks": [
+      "Read the job register and find jobs explicitly marked completed by the responsible colleague.",
+      "Match each job reference to the accepted quote and any separately approved changes; list missing or conflicting records without guessing amounts.",
+      "Create one internal review checklist per job with the source references, outstanding information and an assigned colleague. Mark reviewed jobs so they do not return to the queue."
+    ],
+    "humanApprovalStep": "The responsible colleague checks the records and decides whether and how to prepare the invoice. Stop if completion is disputed, the accepted quote is missing, amounts conflict, the job is cancelled or an invoice already exists. Never create or send invoices, change prices or charge customers automatically.",
+    "exampleOutput": "Fictional example: job J-24 is marked complete; accepted quote Q-17 is linked; approval for an extra item is missing. Status: hold for review. Suggested task: verify the approved scope before preparing anything for billing.",
+    "faq": [
+      {"question": "Can this issue invoices automatically?", "answer": "No. It prepares an internal checklist; the responsible person decides whether an invoice should be issued."},
+      {"question": "What happens when the final amount is unclear?", "answer": "The job remains on hold until someone checks the original quote and approved changes."}
+    ]
+  },
+  "nl": {
+    "title": "Controleer afgeronde klussen vóór het opstellen van een factuur",
+    "metaDescription": "Breng werkbonnen en goedgekeurde offertes samen in één controlelijst voordat je een factuur opstelt.",
+    "summary": "Een klein klusbedrijf ziet welke afgeronde opdrachten nog administratieve controle nodig hebben en welke informatie ontbreekt voordat de factuur wordt opgesteld.",
+    "localContext": "Een Nederlandse schilder, Vlaamse schrijnwerker of Franse reparateur kan eigen werkbonnummers, goedgekeurde offerteversies en oplevergegevens bijhouden in een gedeeld overzicht.",
+    "theProblem": "Het werk is klaar, maar op kantoor moet nog worden nagegaan welke offerte is geaccepteerd, of goedgekeurd meerwerk is vastgelegd en of de werkbon compleet is. Daardoor kan een opdracht onnodig blijven liggen.",
+    "howTheWorkflowWorks": [
+      "Lees het opdrachtenoverzicht en selecteer alleen klussen die de verantwoordelijke als afgerond heeft gemarkeerd.",
+      "Koppel het opdrachtkenmerk aan de geaccepteerde offerte en eventueel afzonderlijk goedgekeurd meerwerk. Signaleer ontbrekende of tegenstrijdige gegevens zonder bedragen te verzinnen.",
+      "Maak per opdracht één interne controlelijst met bronverwijzingen, ontbrekende informatie en een verantwoordelijke collega. Markeer gecontroleerde opdrachten zodat ze niet opnieuw in de werklijst belanden."
+    ],
+    "humanApprovalStep": "De verantwoordelijke controleert de documenten en beslist of en hoe de factuur wordt opgesteld. Stop bij betwiste oplevering, ontbrekende akkoordverklaring, tegenstrijdige bedragen, annulering of een reeds bestaande factuur. Maak of verstuur nooit automatisch facturen, wijzig geen prijzen en breng niets automatisch in rekening.",
+    "exampleOutput": "Fictief voorbeeld: opdracht J-24 is afgerond; offerte Q-17 is gekoppeld; akkoord voor een extra onderdeel ontbreekt. Status: wachten op controle. Voorgestelde taak: verifieer de afgesproken werkzaamheden voordat de factuur wordt voorbereid.",
+    "faq": [
+      {"question": "Kan dit automatisch facturen versturen?", "answer": "Nee. Het maakt een interne controlelijst; de verantwoordelijke beslist over de factuur."},
+      {"question": "Wat als het eindbedrag onduidelijk is?", "answer": "De opdracht blijft in afwachting totdat iemand de oorspronkelijke offerte en goedgekeurd meerwerk heeft gecontroleerd."}
+    ]
+  },
+  "fr": {
+    "title": "Vérifier les interventions terminées avant de préparer les factures",
+    "metaDescription": "Regroupez les bons d’intervention et les devis acceptés dans une liste de contrôle avant la préparation des factures.",
+    "summary": "Une petite entreprise artisanale peut repérer les interventions terminées qui attendent une vérification administrative et les informations manquantes avant la préparation d’une facture.",
+    "localContext": "Un peintre aux Pays-Bas, un menuisier en Wallonie ou un réparateur indépendant en France peut conserver ses propres références de chantier, versions des devis acceptés et comptes rendus d’intervention dans un registre partagé.",
+    "theProblem": "Les travaux sont terminés, mais il reste à vérifier le devis accepté, les éventuels travaux supplémentaires validés et le bon d’intervention. Le dossier peut rester en attente faute de ces vérifications.",
+    "howTheWorkflowWorks": [
+      "Consultez le registre et sélectionnez uniquement les interventions déclarées terminées par le responsable.",
+      "Rapprochez la référence du dossier du devis accepté et des modifications validées séparément. Signalez les pièces manquantes ou les incohérences sans inventer de montants.",
+      "Créez une seule liste de contrôle interne par dossier, avec les références des documents, les éléments manquants et un responsable. Marquez les dossiers vérifiés pour éviter leur réapparition dans la liste."
+    ],
+    "humanApprovalStep": "Le responsable vérifie les pièces et décide s’il convient de préparer une facture et de quelle manière. Arrêtez en cas de réception contestée, de devis accepté manquant, de montants incohérents, d’annulation ou de facture existante. Ne créez ni n’envoyez de facture automatiquement, ne modifiez aucun prix et ne débitez aucun client.",
+    "exampleOutput": "Exemple fictif : intervention J-24 terminée ; devis Q-17 associé ; accord pour une prestation supplémentaire manquant. Statut : en attente de vérification. Tâche proposée : confirmer le périmètre accepté avant de préparer la facturation.",
+    "faq": [
+      {"question": "L’outil peut-il émettre les factures automatiquement ?", "answer": "Non. Il prépare une liste de contrôle interne ; le responsable décide de l’émission de la facture."},
+      {"question": "Que se passe-t-il si le montant final est incertain ?", "answer": "Le dossier reste en attente jusqu’à vérification du devis initial et des travaux supplémentaires validés."}
+    ]
+  }
+}
